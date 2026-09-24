@@ -3,6 +3,9 @@ main:
   - title: "Publication"
     url: /pub/
 
+  - title: "Demos"
+    url: /slides/
+
   # - title: "Talks"
   #   url: /talks/    
 
