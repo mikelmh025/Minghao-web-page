@@ -9,7 +9,7 @@ redirect_from:
 
 {% include base_path %}
 
-Updated on: 20260617 [Download here](https://mikelmh025.github.io/Minghao-web-page/files/Minghao_Liu_CV_20260617.pdf)
+Updated on: 20260923 [Download here](https://mikelmh025.github.io/Minghao-web-page/files/Minghao_Liu_CV_20260923.pdf)
 
 If I have missed any latest updates, please refer to my [LinkedIn](https://www.linkedin.com/in/minghao-liu-mliu40/) and [Google Scholar](https://scholar.google.com/citations?user=Th8DIfYAAAAJ&hl=en) for the most recent information.
 

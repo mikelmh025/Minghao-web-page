@@ -20,7 +20,7 @@ ICML 2026 (International Conference on Machine Learning) -- Accenture \
 
 * Reward-Free Evolving Agents via Pairwise Validator. \
 **Minghao Liu**, Yu Wang, Jiayu Wang, Wei Wei \
-NeurIPS 2026 (submission) -- Accenture \
+ICLR (submission) -- Accenture \
 [[paper coming soon]]() [Category: Self-evolving agents]
 
 * Physical AI: The Next Frontier in AI and Robotics to Build Truly Autonomous Machines. \
