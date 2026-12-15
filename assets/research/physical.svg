@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="220" viewBox="0 0 600 220" font-family="Georgia,serif" font-size="23" fill="#174d45" text-anchor="middle">
+<title>Simulation, training and deployment</title>
+<defs><marker id="a" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#467e72"/></marker></defs>
+<rect width="600" height="220" fill="#f2f6f3"/>
+<g stroke="#467e72" fill="none" stroke-width="2.5" marker-end="url(#a)"><path d="M148 89H228"/><path d="M363 89H438"/><path d="M503 162v27H95v-25"/></g>
+<g fill="#e4eee9" stroke="#397766" stroke-width="2"><path d="M52 66l43-24 43 24v45l-43 24-43-24Z"/><path d="M52 66l43 24 43-24M95 90v45M73 54l44 24v45M73 123V78l44-24M52 88l43 24 43-24" fill="none"/></g>
+<path d="M259 58l82 30-82 30 41-82 41 82-82-30 82-30-41 82Z M259 58l82 60M259 118l82-60" stroke="#537f8d" stroke-width="2" fill="none"/>
+<g fill="#396f7e"><circle cx="259" cy="58" r="7"/><circle cx="259" cy="88" r="7"/><circle cx="259" cy="118" r="7"/><circle cx="341" cy="58" r="7"/><circle cx="341" cy="88" r="7"/><circle cx="341" cy="118" r="7"/><circle cx="300" cy="36" r="7"/><circle cx="300" cy="140" r="7"/><circle cx="300" cy="88" r="7"/></g>
+<path d="M461 129h48m-25-7-12-56 47-23 18 35m-10 12 10-12 12 4" fill="none" stroke-linecap="round" stroke-width="10" stroke="#286a5b"/>
+<g fill="#edc89a" stroke="#326554" stroke-width="3"><circle cx="472" cy="66" r="11"/><circle cx="519" cy="43" r="10"/><rect x="527" y="101" width="24" height="26"/></g>
+<text x="95" y="159">Simulate</text><text x="300" y="164">Train</text><text x="503" y="159">Deploy</text></svg>

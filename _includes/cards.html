@@ -1,0 +1,21 @@
+<div class="selected">
+{% assign picks = "cdg,faces,genir" | split: "," %}
+{% for key in picks %}
+{% assign paper = site.data.papers | where: "id", key | first %}
+<article class="work">
+<a class="plate" href="{{ '/research/' | relative_url }}#{{ key }}" aria-label="Research notes on {{ paper.title | escape }}">
+{% if key == 'cdg' %}
+<img src="{{ '/assets/research/traces.png' | relative_url }}" alt="Confidence along correct and incorrect reasoning traces for DeepSeek-R1-8B and Gemma-3-27B, Figure 2.">
+{% else %}
+<img src="{{ '/assets/research/' | relative_url }}{{ paper.image }}" alt="{{ paper.alt }}">
+{% endif %}
+</a>
+<div>
+<h3><a href="{{ paper.url }}">{{ paper.title | escape }}</a></h3>
+<p class="authors">{{ paper.authors | escape | replace: "Minghao Liu", "<strong>Minghao Liu</strong>" }}</p>
+<div class="citation"><span>{{ paper.venue }} {{ paper.year }}</span>{% if paper.role == 'Co-first author' %}<small>Shared first authorship</small>{% endif %}</div>
+{% include paper-links.html paper=paper %}
+</div>
+</article>
+{% endfor %}
+</div>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LLM Foundations — 39 Papers, Fast-Forward</title>
+<title>LLM Foundations — Interactive Reading Notes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -124,8 +124,6 @@ h1.ptitle{font-size:clamp(24px,3.1vw,36px); font-weight:800; letter-spacing:-.01
 .panel li{font-size:14.5px; line-height:1.52; padding-left:16px; position:relative; color:var(--fg)}
 .panel li::before{content:""; position:absolute; left:0; top:.55em; width:6px; height:6px;
   border-radius:50%; background:var(--accent); opacity:.7}
-.active .panel li{opacity:0; transform:translateY(8px); animation:rise .45s forwards}
-@keyframes rise{to{opacity:1; transform:none}}
 .tl{font-size:15.5px; color:var(--muted); font-style:italic; margin:-10px 0 20px}
 
 .chiprow{display:flex; gap:8px; margin-top:20px; flex-wrap:wrap}
@@ -233,12 +231,48 @@ table.neat tbody tr:hover{background:var(--card)}
 #helpbox h2{font-size:18px; margin-bottom:16px}
 #helpbox .row{display:flex; justify-content:space-between; padding:7px 0; font-size:14px; border-bottom:1px solid var(--line)}
 #helpbox kbd{font:600 11.5px "JetBrains Mono"; background:var(--code-bg); border:1px solid var(--line); border-radius:5px; padding:2px 8px}
+
+.slide.lead {justify-content:safe center}
+.slide.lead .mini {text-align:left}
+.slide.lead .mini:focus-visible, .slide.lead .mini:hover {outline:2px solid var(--accent)}
+.lab .dhead {letter-spacing:.04em;text-transform:none;font-size:14px}
+.lab .dhead:before {display:none}
+.lab .dbar {gap:0;height:12px}
+.lab .dstat {flex:1;min-width:136px}
+.lab .dnote {max-width:88ch}
+.lag-rows {display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;font:14px monospace}
+.lag-rows span {padding:5px;flex:1;text-align:center;white-space:nowrap}
+.slide .chip {overflow-wrap:anywhere;white-space:normal}
+.slide a.chip {text-decoration:underline;text-underline-offset:3px}
+@media(max-width:720px){
+  .slide {width:96vw; padding:22px 17px; max-height:calc(100dvh - 124px); border-radius:10px; overflow-wrap:anywhere}
+  .slide.lead {min-height:0}
+  .slide.lead .minis {margin-top:15px;gap:6px}
+  .slide.lead .mini {max-width:100%;white-space:normal; font-size:11px}
+  #topbar .brand,#topbar kbd,#secname {display:none}
+  #topbar {justify-content:center; gap:5px; padding:8px 4px}
+  #topbar .spacer {display:none}
+  #topbar .btn {padding:7px 9px;font-size:12px}
+  .slide .panel, .slide .demo {padding:13px;min-width:0}
+  .slide .drow {gap:10px}
+  .slide .lab .dctl,.slide .lab input[type=range] {width:100%}
+  .slide .lab .dctl {display:grid;grid-template-columns:1fr auto}
+  .slide .lab input {grid-column:1/-1; grid-row:2}
+  .slide .lab output {grid-row:1;grid-column:2}
+  .slide .lab .dstat {padding:8px;min-width:90px}
+  .slide .lab .v {font-size:15px}
+  .slide .lab .dstats {gap:5px}
+  .slide .lab .k {font-size:9px}
+  .slide table.neat {display:block;overflow:auto}
+  .slide table.neat tr>* {min-width:105px}
+}
+@media(prefers-reduced-motion:reduce){.slide,.dbar>div{transition:none!important}.slide.prev{transform:none}}
 </style>
 </head>
 <body>
 <div id="progress"></div>
 <div id="topbar">
-  <span class="brand">LLM <b>Foundations</b> · 39 papers · <a class="author" href="https://mikelmh025.github.io/Minghao-web-page/" target="_blank" rel="noopener">Minghao Liu</a></span>
+  <span class="brand">LLM <b>Foundations</b> · <span id="paper-count"></span> papers · <a class="author" href="https://mikelmh025.github.io/Minghao-web-page/" target="_blank" rel="noopener">Minghao Liu</a></span>
   <div class="spacer"></div>
   <button class="btn" id="b-toc">☰ Contents</button>
   <button class="btn" id="b-search">Search <kbd>/</kbd></button>
@@ -250,9 +284,9 @@ table.neat tbody tr:hover{background:var(--card)}
 <div id="stage"></div>
 
 <div id="navbar">
-  <button class="navbtn" id="b-prev">←</button>
+  <button class="navbtn" aria-label="Previous slide" id="b-prev">←</button>
   <span id="counter">1 / 1</span>
-  <button class="navbtn" id="b-next">→</button>
+  <button class="navbtn" aria-label="Next slide" id="b-next">→</button>
 </div>
 <div id="secname"></div>
 
@@ -423,8 +457,8 @@ P(18,"FlashAttention",2022,"2205.14135",
 P(19,"FlashAttention-2",2023,"2307.08691",
 ["Three fixes = three GPU lessons: non-matmul FLOPs cost ~16× (defer rescaling) · parallelize over <em>sequence length</em> · <strong>split-Q</strong> warp layout kills inter-warp sync",
 "Causal block skipping (~1.7×); native MQA/GQA; receipts: 72% MFU GPT training"],
-["The workhorse; FA-3 extends to Hopper (async TMA, FP8) — know which your hardware runs",
-"The asymmetry it sharpened drives serving design: <strong>prefill = compute-bound, decode = bandwidth-bound</strong> → disaggregated serving"],
+["FA-3 targets Hopper. See #42 for the pipeline changes on Blackwell.",
+"Long prefills often stress compute. Small-batch decode often stresses memory bandwidth. Measure each at the target batch size."],
 "Rework parallelism and warp partitioning; ~2× FA-1; 50–73% of A100 peak."),
 P(20,"RoPE — Rotary Position Embedding",2021,"2104.09864",
 ["The derivation: demand ⟨f(q,m), f(k,n)⟩ depend only on m−n ⇒ rotation is <em>the</em> solution",
@@ -517,11 +551,11 @@ P(31,"ORPO",2024,"2403.07691",
 "Single-stage: SFT loss on chosen + odds-ratio penalty against rejected. No reference model."),
 P(32,"GRPO / DeepSeekMath",2024,"2402.03300",
 ["<strong>Data:</strong> iterative fastText mining → 120B math tokens; produced most of the capability; reusable for any domain corpus",
-"<strong>GRPO:</strong> group-mean baseline replaces the critic (halves memory); KL in the loss, not the reward; iterative RM retraining",
-"<strong>§5.2 unified paradigm:</strong> SFT/RFT/DPO/PPO/GRPO as one gradient framework + “RL lifts pass@1, not pass@k” — RL <em>reranks</em> what the model can already sample"],
+"<strong>GRPO:</strong> a group baseline removes the separate critic network; KL in the loss, not the reward; iterative RM retraining",
+"<strong>§5.2 unified paradigm:</strong> SFT/RFT/DPO/PPO/GRPO as one gradient framework + compare changes in pass@1 and pass@k at a fixed sample budget"],
 ["The workhorse of the reasoning era (R1). Setup: verifiable rule-based rewards, G≈8–64",
 "Know the fixes: Dr. GRPO (length/std bias), DAPO (clip-higher, dynamic sampling)",
-"The meta-rule: <strong>verifiability determines the method</strong> — checkable → GRPO; preferences → DPO-family; demos → SFT"],
+"Compare verifiable rewards in #38 with the difficulty-sensitive sampling in #39 and #41"],
 "Drop PPO's critic; advantage = group-standardized reward. Plus a 7B math model at 51.7% MATH.")
 ]},
 {title:"§10 · Mixture of Experts", sub:"33–34 — Switch Transformer · DeepSeekMoE", slides:[
@@ -545,8 +579,8 @@ P(35,"KV Cache Optimization Survey",2026,"2603.20397",
 ["Sizing math: KV/token = 2 × L × H_kv × d_h × bytes → 7B-MHA ≈ 0.5 MB/token ≈ <strong>64 GB @ 128K</strong>",
 "<strong>Evict</strong> (H2O, SnapKV, RocketKV, KVzip) · <strong>Compress</strong> (KIVI, KVQuant, PALU) · <strong>Tier memory</strong> (Paged, InfiniGen, INF2) · <strong>Change the math</strong> (linear, Kimi Linear) · <strong>Combine</strong> (ShadowKV, TailorKV)"],
 ["Selection by scenario: long docs → SnapKV/RocketKV · multi-turn → eviction is <em>irreversible</em>, prefer KVzip/quant · datacenter → paged+GQA+fp8 · edge → KIVI/KVQuant · agentic → hybrid linear",
-"Gotchas: quantize keys <strong>pre-RoPE</strong>; attention sinks need full precision; offloading = PCIe math",
-"Broader 2024 taxonomy: <code>35b</code> in this folder (arXiv 2412.19442)"],
+"Check whether the kernel quantizes keys before or after RoPE. Measure the effect on accuracy and the cost of moving cache blocks.",
+"See #43 for a concrete example of cross-layer reuse and low-precision KV storage."],
 "The full KV-cache landscape in 5 categories, mapped to 7 deployment scenarios."),
 P(36,"Compute-Optimal Test-Time Scaling",2024,"2408.03314",
 ["Two mechanisms dissected: PRM <strong>search</strong> (beam wins small budgets & hard Qs; over-search Goodharts the PRM) vs <strong>revisions</strong> (sequential when nearly-right; parallel for diverse restarts)",
@@ -571,6 +605,52 @@ P(37,"Muon Is Scalable for LLM Training",2025,"2502.16982",
 "2-D matrices only — embeddings, norms, unembedding stay AdamW",
 "Theory: steepest descent under the spectral norm; ties to µP — active research"],
 "Orthogonalized momentum + weight decay + RMS matching = ~2× AdamW's compute efficiency.")
+]},
+{title:"§12 · Learning from rollouts", sub:"38–41 · Reasoning, sparse rewards, voting and adaptive tasks", slides:[
+P(38,"DeepSeek-R1 — What can a verifier teach?",2025,"2501.12948",
+["<strong>R1-Zero</strong> starts RL from a base model. Rules check the final answer and the output format. The model sometimes revisits an earlier step before answering.",
+"<strong>R1</strong> adds cold-start examples and later supervised and RL stages to improve readability and general capabilities."],
+["Freeze the grader before training. Test it on equivalent answers, malformed responses and partial solutions.",
+"Report pass@1 and the number of generated tokens together. Give both systems the same sampling budget."],
+"A correct final answer can provide a training signal even when no one labels the intermediate steps."),
+P(39,"DAPO — When does a group teach anything?",2025,"2503.14476",
+["If every rollout passes or every rollout fails, subtracting the group mean gives each one zero reward advantage.",
+"<strong>Dynamic sampling</strong> fills the batch with mixed groups. DAPO also adjusts clipping, weights losses by token and shapes the reward near the length limit."],
+["Log the fraction of usable groups and the cost of sampling them. Very easy and very hard prompts can both be expensive.",
+"Try a pass rate near 0 or 1 below. Which change buys more signal per generated answer?"],
+"For binary rewards, a group needs at least one pass and one failure to create a ranking."),
+P(40,"Confidence dynamics — Choosing among answers",2026,"2605.25244",
+["For the same problem, sample several reasoning traces. Correct traces often gain confidence as the solution develops.",
+"Confidence Dynamic Gain (CDG) uses the change along each trace to weight the final vote. The authors test four models on four math benchmarks."],
+["Compare voting rules on the <strong>same saved traces</strong>. Resampling for each rule mixes up selection quality and sampling luck.",
+"Inspect confidently wrong traces separately. A rising score alone cannot verify a proof."],
+"Two answers can end at the same confidence after very different paths."),
+P(41,"ArtRL — Rewriting tasks as agents improve",2026,"2612.21970",
+["A coding agent inspects rollouts. It can add a hint when all attempts fail or add a realistic requirement when all succeed.",
+"A separate agent writes a verifier without seeing the reference solution. Task refresh runs alongside policy training."],
+["Keep a fixed, unseen evaluation set. A changing training pass rate mixes task difficulty with policy progress.",
+"Audit rewritten graders with alternate valid solutions. Compare against resampling from a fixed pool at equal total cost."],
+"December 2026 preprint. DAPO resamples groups. ArtRL changes the task that produced them.")
+]},
+{title:"§13 · Hardware and training systems", sub:"42–44 · Attention kernels, KV storage and asynchronous RL", slides:[
+P(42,"FlashAttention-4 — Beyond the matrix multiply",2026,"2603.05451",
+["On Blackwell, matrix multiplication throughput grew faster than shared-memory bandwidth and exponential throughput.",
+"The kernel overlaps work with asynchronous matrix operations, uses polynomial approximations for some exponentials and skips unnecessary softmax rescaling."],
+["Profile forward and backward separately. Record head size, mask, dtype, GPU and sequence length.",
+"The paper reports up to <strong>1.3× over cuDNN 9.13</strong> on B200 in BF16. That comparison covers a kernel, not a complete training step."],
+"A faster matrix engine can leave softmax and data movement on the critical path."),
+P(43,"DeepSeek-V4.1-Flash — Two KV budgets",2026,"2609.19969",
+["Compressed Sparse Attention 2 shares cache entries across layers and uses FP4 KV storage. The report gives <strong>890 bytes per token</strong> for global KV resident in HBM.",
+"Bounded replay reconstructs sliding-window state, reducing how much data needs to persist on the host or SSD."],
+["At 100,000 tokens the reported global component is 89 MB in decimal units. Add local windows, allocator overhead, weights and workspaces separately.",
+"Measure time to resume a conversation alongside memory use. Rebuilding state consumes compute."],
+"Model-specific report. The GPU and the persistent conversation store retain different state."),
+P(44,"StaleFlow — Keeping asynchronous training on track",2026,"2601.12784",
+["Rollout, reward and training workers run independently. A slow response may reach the optimizer after several policy updates.",
+"StaleFlow tracks trajectories through the pipeline and separates data management from scheduling to balance batches under a freshness constraint."],
+["Record the generating policy version, length, start and consume times. Plot lag by length and task type.",
+"Compare wall time to a held-out score. A strict lag limit may systematically exclude long, difficult tasks."],
+"Balancing token counts and keeping rollouts fresh are coupled scheduling problems.")
 ]}
 ];
 
@@ -583,7 +663,9 @@ const CHAINS = [
 ["Positions & kernels","20 vs 21 · 18 → 19",[18,19,20,21]],
 ["Inference","22 (roofline) → 23 → 24 → 25 → 35",[22,23,24,25,35]],
 ["Reasoning & agents","27 → 28 → 29 → 36 → 32/36b",[27,28,29,36,32,'36b']],
-["Sparsity & training","33 → 34 · 37",[33,34,37]]
+["Sparsity & training","33 → 34 · 37",[33,34,37]],
+["Agent training","GRPO → R1 → DAPO → adaptive tasks · compare with voting",[32,38,39,41,40]],
+["Systems","FlashAttention → Blackwell · KV compression → policy lag",[18,19,42,35,43,44]]
 ];
 
 /* ===== inline SVG diagrams (keyed by paper number) ===== */
@@ -767,6 +849,12 @@ ${[[70,104],[130,84],[196,56],[262,41],[330,30],[388,27]].map(p=>`<circle cx="${
 
 /* ===== interactive playgrounds (keyed by paper number) ===== */
 const DEMO = {
+"39":`<div class="demo lab" data-demo="mix"><div class="dhead">Why do some groups have no signal?</div>
+<div class="drow"><div class="dctl"><label for="mix-p">Pass rate (%)</label><input type="range" id="mix-p" min="0" max="100" step="1" value="50"><output id="mix-po"></output></div>
+<div class="dctl"><label for="mix-g">Samples per group</label><input type="range" id="mix-g" min="2" max="16" step="1" value="4"><output id="mix-go"></output></div></div>
+<div class="dbar" aria-hidden="true"><div id="mix-bar0" style="background:var(--c1)"></div><div id="mix-bar1" style="background:var(--c2)"></div><div id="mix-bar2" style="background:var(--c3)"></div></div>
+<div class="dstats" aria-live="polite"><div class="dstat"><div class="v" id="mix-v0"></div><div class="k">All fail</div></div><div class="dstat"><div class="v" id="mix-v1"></div><div class="k">Mixed group</div></div><div class="dstat"><div class="v" id="mix-v2"></div><div class="k">All pass</div></div></div>
+<div class="dnote">Blue, green and orange show the three outcomes in order. Assume independent binary outcomes with the same pass probability p. A mixed group has probability 1 − pᴳ − (1 − p)ᴳ. Correlated samples can change this estimate.</div></div>`,
 "8":`<div class="demo" data-demo="chin"><div class="dhead">Playground — compute-optimal calculator (C = 6ND, D = 20N)</div>
 <div class="drow">
 <div class="dctl"><label>Compute budget C (FLOPs)</label><input type="range" id="ch-c" min="21" max="26" step="0.05" value="24"><output id="ch-co"></output></div>
@@ -854,6 +942,13 @@ const DEMO = {
 };
 
 const UPDF = {
+mix(){
+  const p=+$('mix-p').value; $('mix-po').textContent=p;
+  const g=+$('mix-g').value; $('mix-go').textContent=g;
+  const fail=(1-p/100)**g, pass=(p/100)**g;
+  const parts=[fail,Math.max(0,1-fail-pass),pass];
+  parts.forEach((v,i)=>{$('mix-bar'+i).style.width=100*v+'%'; $('mix-v'+i).textContent=(100*v).toFixed(2)+'%';});
+},
 s1(){
   const w=+$('s1-w').value;
   $('s1-wo').textContent=w+' × Wait';
@@ -947,6 +1042,9 @@ SLIDES.push({type:'howto'});
 SECTIONS.forEach((s,i)=>{ SLIDES.push({type:'lead',sec:s,idx:i}); s.slides.forEach(p=>{p.secTitle=s.title; SLIDES.push(p);}); });
 SLIDES.push({type:'map'});
 
+const paperCount=SLIDES.filter(s=>s.type==='paper').length;
+document.getElementById('paper-count').textContent=paperCount;
+document.title='LLM Foundations · '+paperCount+' papers';
 /* clickable timeline built from the data */
 function timelineSVG(){
   const y0=2017, y1=2026, W=640, X=y=>36+(y-y0)*(W-70)/(y1-y0);
@@ -954,7 +1052,7 @@ function timelineSVG(){
   let dots='';
   SECTIONS.forEach(sec=>sec.slides.forEach(p=>{
     const yr=p.year, i=(perYear[yr]=(perYear[yr]||0)+1);
-    const x=X(yr), y=96-(i-1)*8.5;
+    const x=X(yr), y=96-(i-1)*Math.min(8.5,68/Math.max(1,SLIDES.filter(s=>s.year===yr).length-1));
     dots+=`<g data-goto-paper="${p.no}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="4" fill="var(--accent)" opacity=".85"><title>#${p.no} · ${p.title} (${yr})</title></circle><circle cx="${x}" cy="${y}" r="8" fill="transparent"/></g>`;
   }));
   return `<svg viewBox="0 0 ${W} 130">
@@ -972,35 +1070,32 @@ const els = SLIDES.map((s,i)=>{
   d.className='slide '+(s.type==='lead'||s.type==='cover'?'lead':'content');
   d.dataset.i=i;
   if(s.type==='cover'){
-    d.innerHTML=`<div class="kicker">Fast-forward · practical & complete</div>
-    <h1>LLM Foundations</h1><h2>39 papers, for readers who already know the concepts</h2>
-    <p>Each paper gets two lenses — <strong>In the paper</strong> (the ablations and appendix material everyone skips)
-    and <strong>In practice (2026)</strong> (current defaults, gotchas, what superseded what).
-    Two spines run through everything: <strong>decode is bandwidth-bound</strong> (#22) and
-    <strong>verifiability determines the post-training method</strong> (#32).</p>
+    d.innerHTML=`<div class="kicker">Reading notes · December 2026</div>
+    <h1>LLM Foundations</h1><h2>${paperCount} papers from attention to agent training</h2>
+    <p>Follow an idea across papers or pick a section below. The new chapters ask when rollouts give a useful learning signal and how hardware shapes the training loop.</p>
     <p style="margin-top:16px;font-weight:600">by <a href="https://mikelmh025.github.io/Minghao-web-page/" target="_blank" rel="noopener" style="color:var(--accent)">Minghao Liu</a></p>
-    <div class="minis">${SECTIONS.map((s,ix)=>`<span class="mini" data-go="${s.title}">${s.title.replace(/§\d+ · /,'')}</span>`).join('')}</div>`;
+    <div class="minis">${SECTIONS.map((s,ix)=>`<button class="mini" type="button" data-go="${s.title}">${s.title.replace(/§\d+ · /,'')}</button>`).join('')}</div>`;
   } else if(s.type==='howto'){
     d.innerHTML=`<h1 class="gt">How to read this deck</h1>
     <table class="neat"><tbody>
-    <tr><td style="width:210px"><strong>One slide per paper</strong></td><td>numbered to match the PDFs in this folder — the arXiv chip links to the paper</td></tr>
+    <tr><td style="width:210px"><strong>One slide per paper</strong></td><td>Use the paper number to search. Follow the arXiv link for the original.</td></tr>
     <tr><td><strong>In the paper</strong></td><td>secondary contributions, ablations, appendix material</td></tr>
-    <tr><td><strong>In practice (2026)</strong></td><td>current defaults, gotchas, what superseded what</td></tr>
+    <tr><td><strong>In practice (2026)</strong></td><td>engineering choices, assumptions and measurements</td></tr>
     <tr><td><strong>Navigate</strong></td><td><code>←</code>/<code>→</code> slides · <code>G</code> overview grid · <code>/</code> search · <code>T</code> contents · <code>D</code> dark mode</td></tr>
     </tbody></table>
-    <div class="callout">Two spines to watch: ① decode is <em>bandwidth-bound</em> (#22 → #23/24/25/35) · ② post-training method = f(<em>verifiability</em>) (#13 → #30/31/32).</div>
+    <div class="callout">Follow cache design from #22 to #43, or compare the cost of sampling more responses (#39) with adapting the task (#41).</div>
     <div class="viz" style="margin-top:16px">${timelineSVG()}</div>`;
   } else if(s.type==='lead'){
     d.innerHTML=`<div class="kicker">Section ${s.idx+1} of ${SECTIONS.length}</div>
     <h1>${s.sec.title.replace(/§\d+ · /,'')}</h1><h2>${s.sec.sub}</h2>
-    <div class="minis">${s.sec.slides.map(p=>`<span class="mini" data-goto-paper="${p.no}">${p.no} · ${p.title.split('—')[0].trim()}</span>`).join('')}</div>`;
+    <div class="minis">${s.sec.slides.map(p=>`<button class="mini" type="button" data-goto-paper="${p.no}">${p.no} · ${p.title.split('—')[0].trim()}</button>`).join('')}</div>`;
   } else if(s.type==='map'){
-    d.innerHTML=`<h1 class="gt">Reading map — nine chains</h1>
+    d.innerHTML=`<h1 class="gt">Reading map</h1>
     <table class="neat"><thead><tr><th style="width:190px">Chain</th><th>Path</th><th style="width:230px">Jump</th></tr></thead><tbody>
     ${CHAINS.map(c=>`<tr><td><strong>${c[0]}</strong></td><td>${c[1]}</td>
       <td>${c[2].map(n=>`<span class="mapchip" data-goto-paper="${n}">${n}</span>`).join('')}</td></tr>`).join('')}
     </tbody></table>
-    <div class="callout">Bandwidth-bound decoding (#22) explains every inference paper; verifiability (#32) explains every post-training choice.</div>`;
+    <div class="callout">Try #39 with a 95% pass rate. Then ask how the task rewrite in #41 would affect that batch.</div>`;
   } else {
     const ax = s.arxiv ? `<a class="chip" href="https://arxiv.org/abs/${s.arxiv}" target="_blank" rel="noopener">arXiv ${s.arxiv}</a>` : `<span class="chip">OpenAI PDF · no arXiv</span>`;
     d.innerHTML=`<div class="pno"><span class="num">${s.no}</span><span class="yr">${s.year}</span></div>
@@ -1008,8 +1103,8 @@ const els = SLIDES.map((s,i)=>{
     ${s.tl?`<p class="tl">${s.tl}</p>`:''}
     ${VIZ[String(s.no)]?`<div class="viz">${VIZ[String(s.no)]}</div>`:''}
     <div class="cols">
-      <div class="panel"><h3>In the paper</h3><ul>${s.paper.map((b,ix)=>`<li style="animation-delay:${ix*70}ms">${b}</li>`).join('')}</ul></div>
-      <div class="panel"><h3>In practice (2026)</h3><ul>${s.practice.map((b,ix)=>`<li style="animation-delay:${(ix+s.paper.length)*70}ms">${b}</li>`).join('')}</ul></div>
+      <div class="panel"><h3>In the paper</h3><ul>${s.paper.map(b=>`<li>${b}</li>`).join('')}</ul></div>
+      <div class="panel"><h3>In practice (2026)</h3><ul>${s.practice.map(b=>`<li>${b}</li>`).join('')}</ul></div>
     </div>
     ${DEMO[String(s.no)]||''}
     <div class="chiprow">${ax}</div>`;
@@ -1023,7 +1118,7 @@ let cur = 0;
 const counter=document.getElementById('counter'), progress=document.getElementById('progress'), secname=document.getElementById('secname');
 function show(i,push=true){
   i=Math.max(0,Math.min(SLIDES.length-1,i));
-  els.forEach((e,ix)=>{e.classList.toggle('active',ix===i); e.classList.toggle('prev',ix<i);});
+  els.forEach((e,ix)=>{e.inert=ix!==i; e.setAttribute("aria-hidden",ix!==i); e.classList.toggle('active',ix===i); e.classList.toggle('prev',ix<i);});
   cur=i;
   counter.textContent=(i+1)+" / "+SLIDES.length;
   progress.style.width=((i)/(SLIDES.length-1)*100)+"%";
@@ -1120,6 +1215,8 @@ document.addEventListener('keydown',e=>{
   if(e.key==='/' || ((e.metaKey||e.ctrlKey)&&e.key==='k')){e.preventDefault(); openSearch(); return;}
   if(e.key==='Escape'){ if(toc.classList.contains('open')||help.classList.contains('open')){closeAll();} else toggleOv(!overview.classList.contains('open')); return;}
   if(overview.classList.contains('open') && (e.key==='g'||e.key==='G')){toggleOv(false); return;}
+  if (e.target.closest('input,select,textarea')) return;
+  if (e.key===' ' && e.target.closest('button,a')) return;
   switch(e.key){
     case 'ArrowRight': case ' ': case 'PageDown': e.preventDefault(); closeAll(); show(cur+1); break;
     case 'ArrowLeft': case 'PageUp': e.preventDefault(); closeAll(); show(cur-1); break;
@@ -1134,14 +1231,19 @@ document.addEventListener('keydown',e=>{
 
 /* touch swipe */
 let tx=null;
-document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+document.addEventListener('touchstart',e=>{tx=e.target.closest('.demo,button,a,input,select,table')?null:e.touches[0].clientX;},{passive:true});
 document.addEventListener('touchend',e=>{
   if(tx===null)return; const dx=e.changedTouches[0].clientX-tx; tx=null;
   if(Math.abs(dx)>60){ dx<0?show(cur+1):show(cur-1); }
 },{passive:true});
 
 /* init from hash */
-const h=parseInt(location.hash.slice(1)); show(isNaN(h)?0:h-1,false);
+function showLocation(){
+  const h=Number.parseInt(location.hash.slice(1),10);
+  show(Number.isNaN(h)?0:h-1,false);
+}
+window.addEventListener('hashchange',showLocation);
+showLocation();
 Object.values(UPDF).forEach(f=>f());
 document.querySelectorAll('.dctl').forEach(c=>{const l=c.querySelector('label'),i=c.querySelector('input,select'); if(l&&i&&!i.getAttribute('aria-label'))i.setAttribute('aria-label',l.textContent);});
 </script>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{% capture title %}{% if page.url == '/' %}Minghao Liu | AI Research Scientist{% else %}{{ page.title }} | Minghao Liu{% endif %}{% endcapture %}
+<title>{{ title | escape }}</title>
+<meta name="description" content="{{ page.description | default: site.description | escape }}">
+<meta name="theme-color" content="#075b51">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:title" content="{{ title | escape }}">
+<meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{{ '/assets/site/minghao.jpg' | absolute_url }}">
+<meta property="og:image:alt" content="Portrait of Minghao Liu">
+<link rel="icon" href="{{ '/assets/site/mark.svg' | relative_url }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ '/assets/site/apple-touch.png' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/site/research.css' | relative_url }}?v={{ site.time | date: "%s" }}">
+<script defer src="{{ '/assets/site/research.js' | relative_url }}?v={{ site.time | date: "%s" }}"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+<nav class="wrap" aria-label="Main">
+{% for pair in site.data.navigation %}
+<a href="{{ pair[1] | relative_url }}"{% if page.url == pair[1] %} aria-current="page"{% endif %}>{% if pair[0] == "CV" %}{% include icon.html name="cv" %}{% endif %}{{ pair[0] }}</a>
+{% endfor %}
+</nav>
+</header>
+<main id="main">{{ content }}</main>
+<footer><div class="wrap"><span>© {{ site.time | date: '%Y' }} Minghao Liu</span><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a><a href="{{ '/sitemap/' | relative_url }}">Sitemap</a></div></footer>
+</body></html>

@@ -1,0 +1,28 @@
+{% assign paper = include.item %}
+{% assign fig = site.data.figures[paper.id] %}
+{% assign names = paper.authors | split: ', ' %}
+{% assign byline = paper.authors | escape | replace: "Minghao Liu", "<strong>Minghao Liu</strong>" %}
+<article id="{{ paper.id }}" data-topic="{{ paper.group | escape }}" data-year="{{ paper.year }}"{% if fig %} class="illustrated"{% endif %}>
+{% if fig %}
+{% assign thumbnail = fig.preview | default: fig.file %}
+<a class="paper-figure" href="{{ '/assets/research/' | append: fig.file | relative_url }}" aria-label="Enlarge figure from {{ paper.title | escape }}">
+<img loading="lazy" width="{{ fig.width }}" height="{{ fig.height }}" src="{{ '/assets/research/' | append: thumbnail | relative_url }}" alt="{{ fig.caption | escape }}">
+</a>
+{% endif %}
+<div>
+<div class="citation"><span>{{ paper.venue | escape }}{% if paper.secondary %} · {{ paper.year }}{% endif %}</span>{% if paper.role %}<small>{{ paper.role }}</small>{% endif %}</div>
+<h3>{% if paper.url != "" %}<a href="{{ paper.url }}">{{ paper.title | escape }}</a>{% else %}{{ paper.title | escape }}{% endif %}</h3>
+{% if names.size > 4 %}
+<details class="byline">
+<summary><span class="short-list">
+{% assign first_two = names | slice: 0, 2 %}
+{% if first_two contains "Minghao Liu" %}{{ first_two | join: ", " | escape | replace: "Minghao Liu", "<strong>Minghao Liu</strong>" }} <span>+ {{ names.size | minus: 2 }} authors</span>
+{% else %}{{ names.first | escape }}, …, <strong>Minghao Liu</strong>, … <span>All {{ names.size }} authors</span>{% endif %}
+</span><span class="fold">Hide authors</span></summary>
+<p>{{ byline }}</p>
+{% if paper.note %}<small>{{ paper.note }}</small>{% endif %}
+</details>
+{% else %}<p>{{ byline }}</p>{% endif %}
+{% include paper-links.html paper=paper %}
+</div>
+</article>

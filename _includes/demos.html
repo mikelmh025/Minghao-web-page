@@ -1,0 +1,11 @@
+<div class="demos{% if include.compact %} compact{% endif %}">
+{% for demo in site.data.demos %}
+{% if include.compact and demo.featured != true %}{% continue %}{% endif %}
+{% if demo.game %}<h2>Side projects</h2>{% endif %}
+{% capture demo_url %}{{ demo.path | relative_url }}{% if demo.jump %}?v={{ site.time | date: "%s" }}{% endif %}{% endcapture %}
+<article class="demo">
+<a href="{{ demo_url }}" aria-label="{{ demo.title }}"><img loading="lazy" alt="" src="{% if demo.artwork %}{{ demo.artwork | relative_url }}{% else %}{{ '/assets/site/slides-' | relative_url }}{{ demo.image }}{% endif %}"></a>
+<div><h3><a href="{{ demo_url }}">{{ demo.title }}</a></h3>
+<small>{{ demo.label }}</small><p>{{ demo.text }}</p>
+{% if demo.jump and include.compact != true %}<a class="jump" href="{{ demo_url }}#{{ demo.jump }}">{{ demo.action }} {% include icon.html name="arrow" %}</a>{% endif %}</div>
+</article>{% endfor %}</div>

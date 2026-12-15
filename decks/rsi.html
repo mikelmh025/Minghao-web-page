@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recursive Self-Improvement · Minghao Liu</title><link rel="stylesheet" href="notes.css?v=6">
+<script defer src="notes.js?v=6"></script>
+</head>
+<body class="rsi">
+<header><a href="../slides/index.html">← Demos</a><strong>Recursive Self-Improvement</strong>
+<button id="contents" aria-haspopup="dialog">Contents</button><button id="theme" aria-label="Change color theme">◐</button></header>
+<main>
+<section class="page" id="overview"><div class="chapter">Minghao Liu · Research notes</div><h1>Recursive self-improvement</h1>
+<div class="body"><div class="notes"><p>Suppose a coding agent writes a faster solver. Tomorrow it gets a new problem. <strong>What did it keep?</strong></p><p>These notes separate improvements to one solution from changes to the agent that does the improving.</p></div>
+<div class="plate"><ol class="sequence"><li><b>Harness</b><span>Change what the agent sees and does.</span></li><li><b>Training</b><span>Change the policy or the tasks it learns from.</span></li><li><b>Systems</b><span>Change the cost of running the next experiment.</span></li><li><b>Recursion</b><span>Change the process that proposes the next change.</span></li></ol><small>Follow the object that survives each round.</small></div></div>
+<footer><a href="https://arxiv.org/abs/2505.22954" target="_blank" rel="noopener">Darwin Gödel Machine</a> <a href="https://arxiv.org/abs/2609.26457" target="_blank" rel="noopener">AIDE² · 2026 preprint</a></footer></section>
+
+<section class="page" id="criterion"><div class="chapter">01 · The loop</div><h1>What makes a loop recursive?</h1>
+<div class="body"><div class="notes"><p>A fixed optimizer can keep improving an artifact. I use <strong>RSI</strong> in a narrower sense. An accepted change alters how future improvements are found.</p><p>Test that claim by giving the revised agent a new task and the same search budget. Can it find a better change?</p></div>
+<div class="plate"><figure><a class="enlarge" href="figures/inner.jpg" target="_blank" rel="noopener" aria-label="Enlarge AIDE² outer research agent search and inner optimization runs"><img loading="lazy" src="figures/inner.jpg" alt="AIDE² outer research agent search and inner optimization runs"></a><figcaption><a href="https://arxiv.org/pdf/2609.26457#page=2" target="_blank" rel="noopener">AIDE² · 2026 preprint · Fig. 1</a> &nbsp; Each outer node is a researcher. Each inner node is a solution it tried.</figcaption></figure></div></div>
+<footer><a href="https://arxiv.org/abs/2609.26457" target="_blank" rel="noopener">AIDE² · 2026 preprint</a> <a href="https://arxiv.org/abs/2505.22954" target="_blank" rel="noopener">Darwin Gödel Machine</a></footer></section>
+
+<section class="page" id="outer"><div class="chapter">01 · The loop</div><h1>Score a researcher by the search it runs</h1>
+<div class="body"><div class="notes"><p>Let U be a search procedure and B a budget that includes proposing, training and validating. The outer score measures the artifact selected by U on a fresh task τ.</p><p><span class="equation">J<sub>B</sub>(U) = E<sub>τ,seed</sub>[test<sub>τ</sub>(U(τ, B))]</span></p><p>A better starting checkpoint changes the initial condition. To isolate the search procedure, reset that checkpoint before comparing two versions of U.</p></div>
+<div class="plate"><pre><code>for task in held_out_tasks:
+    for agent in [parent, child]:
+        state = fresh_copy(task.start)
+        while can_afford_trial(state, B):
+            edit = agent.propose(state.log)
+            state = run_and_charge(state, edit)
+        score(agent, task, state.incumbent)</code></pre><small>Evaluation sketch. Enforce a hard cap, account for failed trials and reveal the final test score only after selection.</small></div></div>
+<footer><a href="https://arxiv.org/abs/2505.22954" target="_blank" rel="noopener">Darwin Gödel Machine</a> <a href="https://arxiv.org/abs/2609.26457" target="_blank" rel="noopener">AIDE² · 2026 preprint</a></footer></section>
+
+<section class="page" id="attribution"><div class="chapter">01 · The loop</div><h1>Separate solver gains from proposer gains</h1>
+<div class="body"><div class="notes"><p>Cross the versions of the proposer and solver. Reusing the new solver alone explains six of the fourteen points between the diagonal cells.</p><p><span class="equation">Interaction = (54 − 46) − (43 − 40) = 5 pp</span></p><p>The proposer helps more with the new solver. To claim a robust effect, repeat the entire search across seeds and task families.</p></div>
+<div class="plate"><table><thead><tr><th>Matched trials</th><th>Old solver</th><th>New solver</th></tr></thead><tbody><tr><td>Old proposer</td><td>40</td><td>46</td></tr><tr><td>New proposer</td><td>43</td><td>54</td></tr><tr><td>Proposer gain</td><td>+3</td><td>+8</td></tr></tbody></table><small>Illustrative success rates in percent. Use the same task instances, initial state and search budget in every cell.</small></div></div>
+<footer><a href="https://arxiv.org/abs/2609.26457" target="_blank" rel="noopener">AIDE² · 2026 preprint</a></footer></section>
+
+<section class="page" id="harness"><div class="chapter">02 · Harness optimization</div><h1>The model sees what its harness keeps</h1>
+<div class="body"><div class="notes"><p>A harness chooses tools, stores observations, builds context and decides when to stop. A long test log can push the first useful error out of view.</p><p>Switch the retention rule. Keep the same model, task, log and context budget. The difference in evidence comes entirely from code around the model.</p></div>
+<div class="plate"><div class="lab"><h2>Which error reaches the next attempt?</h2><pre class="trace" id="trace"></pre><div class="knobs"><label>Context budget in lines <output for="context"></output><input type="range" aria-label="Context budget in lines" id="context" min="2" max="12" step="1" value="5"></label><label>Retention rule<select id="memory"><option value="last">Most recent lines</option><option value="focus">Keep the first error</option></select></label></div><div class="answer" aria-live="polite"></div><small>Illustrative run with 12 log lines and one root cause. The language model stays fixed.</small></div></div></div>
+<footer><a href="https://arxiv.org/abs/2603.28052" target="_blank" rel="noopener">Meta-Harness</a> <a href="https://arxiv.org/abs/2303.11366" target="_blank" rel="noopener">Reflexion</a></footer></section>
+
+<section class="page" id="prompt"><div class="chapter">02 · Harness optimization</div><h1>From editing a prompt to editing a program</h1>
+<div class="body"><div class="notes"><p><strong>Example.</strong> A retriever returns the right document but the answer omits a unit. Read the trace before changing retrieval.</p><p>GEPA can revise the instruction using that failure. A harness search can change what evidence is retained, how it is formatted or when to call the retriever again.</p></div>
+<div class="plate"><table><thead><tr><th>Method</th><th>What changes</th><th>Feedback</th></tr></thead><tbody><tr><td>DSPy</td><td>LM program settings</td><td>Task metric</td></tr><tr><td>GEPA</td><td>Instructions</td><td>Scores and execution traces</td></tr><tr><td>Meta-Harness</td><td>Harness code</td><td>Code, scores and traces from past runs</td></tr></tbody></table><small>These methods offer different places to intervene. None requires a recursive claim.</small></div></div>
+<footer><a href="https://arxiv.org/abs/2310.03714" target="_blank" rel="noopener">DSPy</a> <a href="https://arxiv.org/abs/2507.19457" target="_blank" rel="noopener">GEPA</a> <a href="https://arxiv.org/abs/2603.28052" target="_blank" rel="noopener">Meta-Harness</a></footer></section>
+
+<section class="page" id="gepa"><div class="chapter">02 · Harness optimization</div><h1>GEPA uses a failed trace to edit one module</h1>
+<div class="body"><div class="notes"><p>Choose a parent and a module, run a minibatch and retain the inputs, outputs and evaluator feedback. Ask a reflection model for a revised instruction.</p><p>Rerun the same examples with only that module changed. A positive minibatch delta admits a candidate for broader scoring. Reusing that batch makes it a development signal.</p></div>
+<div class="plate"><figure><a class="enlarge" href="figures/gepa.jpg" target="_blank" rel="noopener" aria-label="Enlarge GEPA candidate selection, trace feedback and mutation"><img loading="lazy" src="figures/gepa.jpg" alt="GEPA candidate selection, trace feedback and mutation"></a><figcaption><a href="https://arxiv.org/pdf/2507.19457#page=5" target="_blank" rel="noopener">GEPA · Fig. 3</a> &nbsp; Follow a single proposal from the candidate pool through the minibatch gate.</figcaption></figure></div></div>
+<footer><a href="https://arxiv.org/abs/2507.19457" target="_blank" rel="noopener">GEPA</a></footer></section>
+
+<section class="page" id="frontier"><div class="chapter">02 · Harness optimization</div><h1>The best average can lose a useful specialist</h1>
+<div class="body"><div class="notes"><p>GEPA tracks task leaders and removes dominated programs. A candidate’s chance of becoming a parent depends on how many cases it leads.</p><p><span class="equation">P(pᵢ) ∝ ∑ⱼ I[sᵢⱼ = maxₖ sₖⱼ]</span></p><p>With no ties, p₁ receives one third of the probability. A mean-only rule would never revisit its approach to A.</p></div>
+<div class="plate"><table><thead><tr><th>Candidate</th><th>A</th><th>B</th><th>C</th><th>Mean</th></tr></thead><tbody><tr><td>p₁</td><td>1.0</td><td>0.5</td><td>0.2</td><td>0.57</td></tr><tr><td>p₂</td><td>0.6</td><td>0.8</td><td>0.8</td><td>0.73</td></tr><tr><td>p₃</td><td>0.5</td><td>0.7</td><td>0.6</td><td>0.60</td></tr></tbody></table><small>Toy per-task scores. p₂ dominates p₃. p₁ leads A and p₂ leads B and C.</small></div></div>
+<footer><a href="https://arxiv.org/abs/2507.19457" target="_blank" rel="noopener">GEPA</a></footer></section>
+
+<section class="page" id="gepa-cost"><div class="chapter">02 · Harness optimization</div><h1>What does a rollout count leave out?</h1>
+<div class="body"><div class="notes"><p>A rollout is an execution, with variable length and cost. GEPA also pays for reflection and candidate evaluation. GRPO pays for policy updates.</p><p><span class="equation">Cost = ∑ⱼ tokensⱼ × rateⱼ + training + tools</span></p><p>Measure total tokens by model, optimizer GPU-hours, evaluation calls and elapsed time before translating the ratio into dollar savings.</p></div>
+<div class="plate"><table><thead><tr><th>Qwen3 8B · IFBench</th><th>Rollouts</th><th>Test score</th></tr></thead><tbody><tr><td>GEPA</td><td>678</td><td>38.61%</td></tr><tr><td>GRPO</td><td>24,000</td><td>35.88%</td></tr><tr><td>Difference</td><td>35.4× in count</td><td>2.73 pp</td></tr></tbody></table><small>GEPA, Table 1. These rows concern IFBench. The ranking changes on AIME.</small></div></div>
+<footer><a href="https://arxiv.org/abs/2507.19457" target="_blank" rel="noopener">GEPA</a> <a href="https://arxiv.org/abs/2402.03300" target="_blank" rel="noopener">DeepSeekMath</a></footer></section>
+
+<section class="page" id="filesystem"><div class="chapter">02 · Harness optimization</div><h1>Meta-Harness lets the proposer query past failures</h1>
+<div class="body"><div class="notes"><p>Persist source, per-example scores and traces for every candidate. Retrieve just the cases where a child regressed. The proposer can inspect those traces before editing executable harness code.</p><p>On online text classification, the authors report a 7.7-point gain over ACE with roughly a quarter of the context tokens. Include the cost of discovering that harness when estimating break-even volume.</p></div>
+<div class="plate"><figure><a class="enlarge" href="figures/harness.jpg" target="_blank" rel="noopener" aria-label="Enlarge Meta-Harness search trajectory and coding results"><img loading="lazy" src="figures/harness.jpg" alt="Meta-Harness search trajectory and coding results"></a><figcaption><a href="https://arxiv.org/pdf/2603.28052#page=1" target="_blank" rel="noopener">Meta-Harness · Fig. 1</a> &nbsp; The left plot counts harness evaluations. The right plot compares agent configurations.</figcaption></figure></div></div>
+<footer><a href="https://arxiv.org/abs/2603.28052" target="_blank" rel="noopener">Meta-Harness</a></footer></section>
+
+<section class="page" id="validator"><div class="chapter">02 · Selection · Work in progress</div><h1>Which candidate would you keep?</h1>
+<div class="body"><div class="notes"><p>In our manuscript, we separate accepting a proposed change from selecting the next parent. A validator compares alternatives under a rubric.</p><p><strong>Adaptive Focus</strong> keeps reward-based selection. <strong>Soft Elo</strong> also uses comparisons to choose parents. An independent evaluation still has to check progress.</p></div>
+<div class="plate"><figure><a href="../assets/research/pairwise.jpg" target="_blank" rel="noopener"><img src="../assets/research/pairwise.jpg" alt="Pairwise validator comparison"></a><figcaption>Reward-Free Evolving Agents via Pairwise Validator · manuscript, Fig. 1. Open for detail.</figcaption></figure></div></div>
+<footer><a href="../assets/research/pairwise.jpg" target="_blank" rel="noopener">Pairwise Validator · Fig. 1</a></footer></section>
+
+<section class="page" id="preferences"><div class="chapter">02 · Selection · Work in progress</div><h1>How much should one comparison change a rating?</h1>
+<div class="body"><div class="notes"><p>Use a logistic model for the expected score of A against B. An upset produces a larger residual than a predictable result.</p><p><span class="equation">p = 1 / (1 + 10<sup>−(Rᴬ−Rᴮ)/400</sup>)<br>ΔRᴬ = K(y − p)</span></p><p>A scalar rating assumes a common ordering. Audit cyclic preferences and compare both presentation orders before using it for parent sampling.</p></div>
+<div class="plate"><div class="lab"><h2>Pairwise update</h2><svg class="plot" id="elo-plot" viewBox="0 0 480 170" aria-hidden="true"></svg><div class="knobs"><label>Rating gap A − B <output for="gap"></output><input type="range" aria-label="Rating gap A − B" id="gap" min="-600" max="600" step="25" value="200"></label><label>Observed result<select id="outcome"><option value="0">B wins</option><option value="1">A wins</option><option value="0.5">Tie</option></select></label><label>K factor <output for="kfactor"></output><input type="range" aria-label="K factor" id="kfactor" min="4" max="64" step="4" value="24"></label></div><div class="answer" aria-live="polite"></div><small>Classic Elo teaching example. This is a baseline for discussion, separate from our manuscript’s specific selection rule.</small></div></div></div>
+<footer><a href="../assets/research/pairwise.jpg" target="_blank" rel="noopener">Pairwise Validator · Fig. 1</a></footer></section>
+
+<section class="page" id="audit"><div class="chapter">02 · Selection · Work in progress</div><h1>A judge can prefer whichever answer comes first</h1>
+<div class="body"><div class="notes"><p>Among 80 pairs, 23 change winner when order is reversed. On 18 of those pairs, the first answer wins both judgments.</p><p><span class="equation">Flip rate = (18 + 5) / 80 = 28.75%</span></p><p>Retain the task ID across both judgments. Inspect the discordant pairs and compare agreement with an independent rubric on a held-out sample.</p></div>
+<div class="plate"><table><thead><tr><th>A first / A second</th><th>A wins second</th><th>B wins second</th></tr></thead><tbody><tr><td>A wins first</td><td>29</td><td>18</td></tr><tr><td>B wins first</td><td>5</td><td>28</td></tr></tbody></table><small>Constructed paired audit. Each cell counts the same answer pair judged twice. Ties are excluded.</small></div></div>
+<footer><a href="../assets/research/pairwise.jpg" target="_blank" rel="noopener">Pairwise Validator · Fig. 1</a></footer></section>
+
+<section class="page" id="archive"><div class="chapter">02 · Self-editing agents</div><h1>An older agent can be a better parent</h1>
+<div class="body"><div class="notes"><p>Darwin Gödel Machine maintains a collection of coding agents. A new variant can descend from a previous branch, including one that lost on the current benchmark.</p><p>Save each parent, edit and test record. Rerun a descendant with its parent’s proposal rule to isolate the value of the change.</p></div>
+<div class="plate"><figure><a class="enlarge" href="figures/archive.jpg" target="_blank" rel="noopener" aria-label="Enlarge Darwin Gödel Machine evolutionary tree and score history"><img loading="lazy" src="figures/archive.jpg" alt="Darwin Gödel Machine evolutionary tree and score history"></a><figcaption><a href="https://arxiv.org/pdf/2505.22954#page=7" target="_blank" rel="noopener">Darwin Gödel Machine · Fig. 3</a> &nbsp; Trace a high-scoring descendant back through lower-scoring ancestors.</figcaption></figure></div></div>
+<footer><a href="https://arxiv.org/abs/2505.22954" target="_blank" rel="noopener">Darwin Gödel Machine</a></footer></section>
+
+<section class="page" id="ablation"><div class="chapter">02 · Self-editing agents</div><h1>Which part of the archive earns its cost?</h1>
+<div class="body"><div class="notes"><p>Darwin Gödel Machine lets a selected coding agent edit its own implementation. Freeze the editor to test whether self-editing helps. Restrict parent choice to test the value of alternative branches.</p><p>After 80 iterations the paper reports 20% → 50% on its SWE-bench Verified subset. Polyglot goes from 14% → 38% on the 50-task subset and 14.2% → 30.7% on the full benchmark.</p></div>
+<div class="plate"><figure><a class="enlarge" href="figures/branches.jpg" target="_blank" rel="noopener" aria-label="Enlarge Darwin Gödel Machine ablations on two coding benchmarks"><img loading="lazy" src="figures/branches.jpg" alt="Darwin Gödel Machine ablations on two coding benchmarks"></a><figcaption><a href="https://arxiv.org/pdf/2505.22954#page=7" target="_blank" rel="noopener">Darwin Gödel Machine · Fig. 2</a> &nbsp; The baselines remove self-improvement or open-ended exploration.</figcaption></figure></div></div>
+<footer><a href="https://arxiv.org/abs/2505.22954" target="_blank" rel="noopener">Darwin Gödel Machine</a></footer></section>
+
+<section class="page" id="training"><div class="chapter">03 · RSI with training</div><h1>What changes when the weights move?</h1>
+<div class="body"><div class="notes"><p>An RL update can improve a solver. For a stronger test, let the updated policy also propose tasks or research edits for the next round.</p><p>Separate the effects with two runs. Update the solver in both, then freeze the proposer in one.</p></div>
+<div class="plate"><table><thead><tr><th>Stage</th><th>Input</th><th>Saved output</th></tr></thead><tbody><tr><td>Rollout</td><td>A task and policy πₜ</td><td>Attempts with log probabilities</td></tr><tr><td>Verification</td><td>Attempts and tests</td><td>Scores and failures</td></tr><tr><td>Training</td><td>Scored attempts</td><td>Updated policy πₜ₊₁</td></tr><tr><td>Transfer</td><td>Fresh tasks</td><td>Independent score</td></tr></tbody></table><small>Version the task set, policy, verifier and harness independently.</small></div></div>
+<footer><a href="https://arxiv.org/abs/2402.03300" target="_blank" rel="noopener">DeepSeekMath</a> <a href="https://arxiv.org/abs/2505.03335" target="_blank" rel="noopener">Absolute Zero</a></footer></section>
+
+<section class="page" id="grpo"><div class="chapter">03 · RSI with training</div><h1>One rollout supplies three log probabilities</h1>
+<div class="body"><div class="notes"><p>The behavior policy b generated the data. The trainable policy π supplies gradients. A fixed reference constrains drift over a longer timescale.</p><p><span class="equation">ρₜ = πθ(yₜ | hₜ) / b(yₜ | hₜ)</span></p><p>The nonnegative KL estimator on the right has expectation KL(π ‖ ref) under current-policy samples with common support. Stale samples change that expectation.</p></div>
+<div class="plate"><pre><code>log_b = rollout.logp.detach()
+log_p = policy.logp(tokens, prefix)
+log_r = reference.logp(tokens, prefix).detach()
+
+ratio = exp(log_p - log_b)
+d = log_r - log_p
+kl_est = exp(d) - d - 1</code></pre><small>Token-level sketch. Use the same sampled token and prefix in every term. Mask prompt and padding positions before reducing.</small></div></div>
+<footer><a href="https://arxiv.org/abs/2402.03300" target="_blank" rel="noopener">DeepSeekMath</a> <a href="https://arxiv.org/abs/1707.06347" target="_blank" rel="noopener">PPO</a></footer></section>
+
+<section class="page" id="surrogate"><div class="chapter">03 · RSI with training</div><h1>Clipping depends on the sign of the advantage</h1>
+<div class="body"><div class="notes"><p>Maximize the smaller of two terms. One uses the actual ratio ρ. The other clips it to the interval [1 − εₗ, 1 + εₕ].</p><p><span class="equation">ℓ = min(ρA, clip(ρ)A)</span></p><p>When A is positive the upper tail goes flat. Switch the sign. Increasing the probability of a bad token still hurts, even above the upper threshold.</p></div>
+<div class="plate"><div class="lab"><h2>One token’s surrogate</h2><svg class="plot" id="clip-plot" viewBox="0 0 480 170" aria-hidden="true"></svg><div class="knobs"><label>Probability ratio × 100 <output for="probRatio"></output><input type="range" aria-label="Probability ratio × 100" id="probRatio" min="30" max="190" step="5" value="135"></label><label>Advantage<select id="advSign"><option value="1">+1</option><option value="-1">−1</option></select></label><label>Upper margin (%) <output for="clipHigh"></output><input type="range" aria-label="Upper margin (%)" id="clipHigh" min="10" max="50" step="2" value="28"></label></div><div class="answer" aria-live="polite"></div><small>Lower margin 0.20. The default upper margin 0.28 follows DAPO. The curve omits the KL penalty.</small></div></div></div>
+<footer><a href="https://arxiv.org/abs/1707.06347" target="_blank" rel="noopener">PPO</a> <a href="https://arxiv.org/abs/2402.03300" target="_blank" rel="noopener">DeepSeekMath</a> <a href="https://arxiv.org/abs/2503.14476" target="_blank" rel="noopener">DAPO</a></footer></section>
+
+<section class="page" id="advantages"><div class="chapter">03 · RSI with training</div><h1>Why an easy task stops teaching</h1>
+<div class="body"><div class="notes"><p>Group-relative methods compare each answer with other answers to the same prompt. A group with identical rewards has no within-group preference signal.</p><p>Move the slider to either end. DAPO’s dynamic sampling seeks groups with reward variation. Account for the attempts that get discarded.</p></div>
+<div class="plate"><div class="lab"><h2>A group of eight attempts</h2><svg class="plot" id="advantages-plot" viewBox="0 0 480 170" aria-hidden="true"></svg><div class="knobs"><label>Passing attempts <output for="passes"></output><input type="range" aria-label="Passing attempts" id="passes" min="0" max="8" step="1" value="3"></label></div><div class="answer" aria-live="polite"></div><small>Toy binary rewards. Bars show reward minus group mean before standardization. Any other loss terms are omitted.</small></div></div></div>
+<footer><a href="https://arxiv.org/abs/2402.03300" target="_blank" rel="noopener">DeepSeekMath</a> <a href="https://arxiv.org/abs/2503.14476" target="_blank" rel="noopener">DAPO</a></footer></section>
+
+<section class="page" id="standardize"><div class="chapter">03 · RSI with training</div><h1>A rare success carries a larger advantage</h1>
+<div class="body"><div class="notes"><p>With binary rewards and a pass fraction p strictly between zero and one, standardizing gives a closed-form weight.</p><p><span class="equation">Aᵢ = (rᵢ − p) / √(p(1 − p))</span></p><p>Each completion shares its outcome advantage across tokens. Longer completions can therefore change the update even when the group scores are identical.</p></div>
+<div class="plate"><table><thead><tr><th>Passes / 8</th><th>A(pass)</th><th>A(fail)</th></tr></thead><tbody><tr><td>1</td><td>+2.646</td><td>−0.378</td></tr><tr><td>4</td><td>+1.000</td><td>−1.000</td></tr><tr><td>7</td><td>+0.378</td><td>−2.646</td></tr><tr><td>8</td><td>No contrast</td><td>—</td></tr></tbody></table><small>Population standard deviation for this example. A zero-variance group is skipped or handled with a guarded denominator.</small></div></div>
+<footer><a href="https://arxiv.org/abs/2402.03300" target="_blank" rel="noopener">DeepSeekMath</a> <a href="https://arxiv.org/abs/2503.14476" target="_blank" rel="noopener">DAPO</a></footer></section>
+
+<section class="page" id="length"><div class="chapter">03 · RSI with training</div><h1>Whose gradient gets more weight?</h1>
+<div class="body"><div class="notes"><p>Sequence averaging normalizes each response before averaging the batch. Token averaging divides once by the total number of valid tokens.</p><p><span class="equation">L<sub>seq</sub> = ½ (mean ℓᴬ + mean ℓᴮ)<br>L<sub>tok</sub> = (∑ ℓᴬ + ∑ ℓᴮ) / (nᴬ + nᴮ)</span></p><p>With a long failed chain, these two reductions can differ even in sign once token magnitudes differ. Log lengths separately for successes and failures.</p></div>
+<div class="plate"><div class="lab"><h2>Two completions, opposite token signals</h2><svg class="plot" id="length-plot" viewBox="0 0 480 170" aria-hidden="true"></svg><div class="knobs"><label>Length A (+1) <output for="shortLen"></output><input type="range" aria-label="Length A (+1)" id="shortLen" min="16" max="256" step="16" value="64"></label><label>Length B (−1) <output for="longLen"></output><input type="range" aria-label="Length B (−1)" id="longLen" min="16" max="1024" step="16" value="512"></label></div><div class="answer" aria-live="polite"></div><small>Bars show B’s fraction of the aggregate. Assume constant scalar contributions within each response. The final number is the signed aggregate.</small></div></div></div>
+<footer><a href="https://arxiv.org/abs/2402.03300" target="_blank" rel="noopener">DeepSeekMath</a> <a href="https://arxiv.org/abs/2503.14476" target="_blank" rel="noopener">DAPO</a></footer></section>
+
+<section class="page" id="dynamic"><div class="chapter">03 · RSI with training</div><h1>Dynamic sampling spends rollouts to save updates</h1>
+<div class="body"><div class="notes"><p>DAPO keeps prompts whose sampled answers include both success and failure. With G independent Bernoulli trials and success probability p, the group survives with probability</p><p><span class="equation">q = 1 − pᴳ − (1 − p)ᴳ</span></p><p>At p = 0.01 and G = 8 only 7.7% survive. That is about 12.9 groups per retained group. Real prompts have different p, shifting the retained distribution toward the frontier.</p></div>
+<div class="plate"><figure><a class="enlarge" href="figures/sampling.jpg" target="_blank" rel="noopener" aria-label="Enlarge DAPO training accuracy with and without dynamic sampling"><img loading="lazy" src="figures/sampling.jpg" alt="DAPO training accuracy with and without dynamic sampling"></a><figcaption><a href="https://arxiv.org/pdf/2503.14476#page=8" target="_blank" rel="noopener">DAPO · Fig. 6</a> &nbsp; The horizontal axis is optimizer steps. Discarded groups also cost generation time.</figcaption></figure></div></div>
+<footer><a href="https://arxiv.org/abs/2503.14476" target="_blank" rel="noopener">DAPO</a></footer></section>
+
+<section class="page" id="dapo-results"><div class="chapter">03 · RSI with training</div><h1>Read a cumulative ablation in order</h1>
+<div class="body"><div class="notes"><p>The last row gains eight points over a recipe that already changed clipping, length penalties and reduction.</p><p>To estimate the interaction, cross dynamic sampling with token reduction in four runs. Match generated tokens as well as reporting optimizer steps.</p></div>
+<div class="plate"><table><thead><tr><th>Qwen2.5-32B · cumulative recipe</th><th>AIME24 avg@32</th></tr></thead><tbody><tr><td>Naive GRPO</td><td>30</td></tr><tr><td>+ Overlong filtering</td><td>36</td></tr><tr><td>+ Clip-Higher</td><td>38</td></tr><tr><td>+ Soft overlong penalty</td><td>41</td></tr><tr><td>+ Token-level loss</td><td>42</td></tr><tr><td>+ Dynamic sampling</td><td>50</td></tr></tbody></table><small>DAPO, Table 1. Values follow the paper’s metric. avg@32 averages repeated samples, unlike success on any one of 32 tries.</small></div></div>
+<footer><a href="https://arxiv.org/abs/2503.14476" target="_blank" rel="noopener">DAPO</a></footer></section>
+
+<section class="page" id="curriculum"><div class="chapter">03 · RSI with training</div><h1>The agent can change the assignment</h1>
+<div class="body"><div class="notes"><p>Absolute Zero trains a model to propose and solve code reasoning problems. ArtRL uses failed or saturated tasks as starting points for rewrites.</p><p>A stronger curriculum should help on untouched tasks. Audit whether the verifier accepts alternative correct answers.</p></div>
+<div class="plate"><table><thead><tr><th>Approach</th><th>Source of tasks</th><th>Check</th></tr></thead><tbody><tr><td>Fixed pool</td><td>Prewritten prompts</td><td>Original test cases</td></tr><tr><td>Absolute Zero</td><td>Self-proposed code tasks</td><td>Executor checks</td></tr><tr><td>ArtRL</td><td>Rewritten tasks from traces</td><td>Separately authored verifier</td></tr></tbody></table><small>A moving curriculum needs a fixed, untouched transfer set.</small></div></div>
+<footer><a href="https://arxiv.org/abs/2505.03335" target="_blank" rel="noopener">Absolute Zero</a> <a href="https://arxiv.org/abs/2612.21970" target="_blank" rel="noopener">ArtRL · 2026 preprint</a></footer></section>
+
+<section class="page" id="rewrite"><div class="chapter">03 · RSI with training</div><h1>Who checks a task the agent has just rewritten?</h1>
+<div class="body"><div class="notes"><p>ArtRL revisits tasks with uniform rewards. When every attempt fails, add scaffolding at the point where the traces break down. When every attempt passes, introduce another requirement.</p><p>A separate agent builds a verifier without seeing the reference solution. Run it against the reference, alternative valid answers and deliberately broken solutions.</p></div>
+<div class="plate"><figure><a class="enlarge" href="figures/rewrite.jpg" target="_blank" rel="noopener" aria-label="Enlarge ArtRL task history and independent verifier generation"><img loading="lazy" src="figures/rewrite.jpg" alt="ArtRL task history and independent verifier generation"></a><figcaption><a href="https://arxiv.org/pdf/2612.21970#page=4" target="_blank" rel="noopener">ArtRL · 2026 preprint · Fig. 2</a> &nbsp; The writer sees failed attempts. The verifier author works from the revised specification.</figcaption></figure></div></div>
+<footer><a href="https://arxiv.org/abs/2612.21970" target="_blank" rel="noopener">ArtRL · 2026 preprint</a></footer></section>
+
+<section class="page" id="refresh"><div class="chapter">03 · RSI with training</div><h1>How much does task rewriting add over fixed-task RL?</h1>
+<div class="body"><div class="notes"><p>The ArtRL preprint starts with 1,235 tasks. On Terminal-Bench 2.1, the 9B policy starts at 22.2% avg@5. Fixed-task RL reaches 31.0% and ArtRL reaches 40.2%.</p><p><span class="equation">Increment over fixed tasks = 9.2 pp</span></p><p>The comparison bundles task selection, rewriting and verification. A compute-matched control would spend the rewrite budget on extra attempts at unchanged tasks.</p></div>
+<div class="plate"><figure><a class="enlarge" href="figures/refresh.jpg" target="_blank" rel="noopener" aria-label="Enlarge ArtRL training curves and final pass at five"><img loading="lazy" src="figures/refresh.jpg" alt="ArtRL training curves and final pass at five"></a><figcaption><a href="https://arxiv.org/pdf/2612.21970#page=7" target="_blank" rel="noopener">ArtRL · 2026 preprint · Fig. 4</a> &nbsp; The first three panels average five attempts. Panel d counts success on at least one attempt.</figcaption></figure></div></div>
+<footer><a href="https://arxiv.org/abs/2612.21970" target="_blank" rel="noopener">ArtRL · 2026 preprint</a></footer></section>
+
+<section class="page" id="curriculum-cost"><div class="chapter">03 · RSI with training</div><h1>Why medium difficulty dominates a mixed batch</h1>
+<div class="body"><div class="notes"><p>For task family i, weight the proposal fraction wᵢ by its chance qᵢ of generating a mixed group. Normalize across families.</p><p><span class="equation">P(i | kept) = wᵢ qᵢ / ∑ⱼ wⱼ qⱼ</span></p><p>If the proposer also learns from kept groups, the filter changes its data. Log proposed, accepted and solved proportions separately.</p></div>
+<div class="plate"><div class="lab"><h2>Filter a two-family task pool</h2><svg class="plot" id="retain-plot" viewBox="0 0 480 170" aria-hidden="true"></svg><div class="knobs"><label>Easy prompts (%) <output for="easyShare"></output><input type="range" aria-label="Easy prompts (%)" id="easyShare" min="0" max="100" step="5" value="80"></label><label>Samples per prompt <output for="attempts"></output><input type="range" aria-label="Samples per prompt" id="attempts" min="2" max="32" step="2" value="8"></label></div><div class="answer" aria-live="polite"></div><small>Toy independent draws. Success probabilities are 0.99 for easy tasks and 0.50 for medium tasks. Keep groups with both outcomes.</small></div></div></div>
+<footer><a href="https://arxiv.org/abs/2505.03335" target="_blank" rel="noopener">Absolute Zero</a> <a href="https://arxiv.org/abs/2503.14476" target="_blank" rel="noopener">DAPO</a></footer></section>
+
+<section class="page" id="kernels"><div class="chapter">04 · RSI for infrastructure</div><h1>A faster kernel changes one part of the loop</h1>
+<div class="body"><div class="notes"><p>An agent can propose implementations and let tests reject wrong answers before timing. KernelBench makes both correctness and speed relevant.</p><p>AlphaEvolve illustrates algorithm search for infrastructure. To close a recursive loop, use the savings for subsequent search and measure the extra progress.</p></div>
+<div class="plate"><div class="lab"><h2>How much time can a kernel save?</h2><svg class="plot" id="speed-plot" viewBox="0 0 480 170" aria-hidden="true"></svg><div class="knobs"><label>Step time in kernel (%) <output for="share"></output><input type="range" aria-label="Step time in kernel (%)" id="share" min="0" max="100" step="1" value="30"></label><label>Kernel speedup (×) <output for="speed"></output><input type="range" aria-label="Kernel speedup (×)" id="speed" min="1" max="8" step="0.25" value="2"></label></div><div class="answer" aria-live="polite"></div><small>Amdahl’s law. The other work stays fixed and does not overlap the optimized kernel.</small></div></div></div>
+<footer><a href="https://arxiv.org/abs/2502.10517" target="_blank" rel="noopener">KernelBench</a> <a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" target="_blank" rel="noopener">AlphaEvolve</a></footer></section>
+
+<section class="page" id="fastp"><div class="chapter">04 · RSI for infrastructure</div><h1>Correctness belongs in the denominator</h1>
+<div class="body"><div class="notes"><p>KernelBench scores the fraction of all tasks with a correct implementation faster than p times the baseline. Treat invalid outputs as failures.</p><p><span class="equation">fast<sub>p</sub> = N⁻¹ ∑ᵢ I[correctᵢ ∧ tᵢ<sup>base</sup>/tᵢ &gt; p]</span></p><p>In a toy batch of 100 tasks, 80 valid and 30 faster gives fast₁ = 30%. Reporting 30/80 would condition away the broken kernels.</p></div>
+<div class="plate"><figure><a class="enlarge" href="figures/kernel.jpg" target="_blank" rel="noopener" aria-label="Enlarge KernelBench fast-p curves by task difficulty"><img loading="lazy" src="figures/kernel.jpg" alt="KernelBench fast-p curves by task difficulty"></a><figcaption><a href="https://arxiv.org/pdf/2502.10517#page=6" target="_blank" rel="noopener">KernelBench · Fig. 3</a> &nbsp; Read each curve at thresholds zero, one and two.</figcaption></figure></div></div>
+<footer><a href="https://arxiv.org/abs/2502.10517" target="_blank" rel="noopener">KernelBench</a></footer></section>
+
+<section class="page" id="timing"><div class="chapter">04 · RSI for infrastructure</div><h1>Can the timing survive an independent rerun?</h1>
+<div class="body"><div class="notes"><p>Asynchronous launches can make host timers measure dispatch time. Record device events around repeated calls, then wait for completion.</p><p>Use unseen shapes, non-contiguous inputs and dtype-specific tolerances. Pair timings on the same hardware. Recheck the winner with a fresh input distribution.</p></div>
+<div class="plate"><pre><code>check_against_reference(held_out_shapes)
+warm_up(baseline, candidate)
+for shape in shuffled(shapes):
+    for impl in random_order(pair):
+        start.record(stream)
+        repeat(impl, shape, n)
+        end.record(stream)
+        end.synchronize()
+        save(start.elapsed_time(end) / n)</code></pre><small>Single-stream timing sketch. Include auxiliary streams via explicit dependencies. Report compile cost separately from steady state.</small></div></div>
+<footer><a href="https://arxiv.org/abs/2502.10517" target="_blank" rel="noopener">KernelBench</a> <a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" target="_blank" rel="noopener">AlphaEvolve</a></footer></section>
+
+<section class="page" id="pipeline"><div class="chapter">05 · Infrastructure for RSI</div><h1>Which worker is the bottleneck?</h1>
+<div class="body"><div class="notes"><p>Separate generation, verification and training into queues. Generation benefits from parallel attempts. An overloaded trainer can leave the fast workers producing stale data.</p><p>Increase rollout capacity. Once another stage saturates, a faster generator mainly grows the queue.</p></div>
+<div class="plate"><div class="lab"><h2>Completed batches per minute</h2><svg class="plot" id="pipe-plot" viewBox="0 0 480 170" aria-hidden="true"></svg><div class="knobs"><label>Rollout seconds per batch <output for="gen"></output><input type="range" aria-label="Rollout seconds per batch" id="gen" min="2" max="60" step="1" value="30"></label><label>Rollout workers <output for="workers"></output><input type="range" aria-label="Rollout workers" id="workers" min="1" max="10" step="1" value="2"></label><label>Training seconds per batch <output for="train"></output><input type="range" aria-label="Training seconds per batch" id="train" min="2" max="30" step="1" value="10"></label></div><div class="answer" aria-live="polite"></div><small>Ideal steady state with one verifier taking 6 s per batch, one trainer, no transfer cost and independent workers.</small></div></div></div>
+<footer><a href="https://arxiv.org/abs/2409.19256" target="_blank" rel="noopener">HybridFlow</a> <a href="https://arxiv.org/abs/2601.12784" target="_blank" rel="noopener">StaleFlow</a> <a href="https://arxiv.org/abs/llm-infra.html#42" target="_blank" rel="noopener">Policy lag lab</a></footer></section>
+
+<section class="page" id="placement"><div class="chapter">05 · Infrastructure for RSI</div><h1>The actor changes layout between phases</h1>
+<div class="body"><div class="notes"><p>Generation benefits from KV-cache capacity. Training needs optimizer state and saved activations. A shared GPU pool may have to redistribute actor weights between layouts.</p><p><span class="equation">T<sub>switch</sub> ≳ bytes crossing link / bandwidth</span></p><p>Moving 32 GB through a single 200 GB/s bottleneck takes at least 160 ms. Charge the transfers to each switch before comparing a shared pool with dedicated rollout workers.</p></div>
+<div class="plate"><figure><a class="enlarge" href="figures/flow.jpg" target="_blank" rel="noopener" aria-label="Enlarge HybridFlow dataflow for PPO, Safe-RLHF and ReMax"><img loading="lazy" src="figures/flow.jpg" alt="HybridFlow dataflow for PPO, Safe-RLHF and ReMax"></a><figcaption><a href="https://arxiv.org/pdf/2409.19256#page=3" target="_blank" rel="noopener">HybridFlow · Fig. 1</a> &nbsp; Generation, forward and training calls impose different memory and communication demands.</figcaption></figure></div></div>
+<footer><a href="https://arxiv.org/abs/2409.19256" target="_blank" rel="noopener">HybridFlow</a></footer></section>
+
+<section class="page" id="stale"><div class="chapter">05 · Infrastructure for RSI</div><h1>A few high ratios can dominate an old batch</h1>
+<div class="body"><div class="notes"><p>A rollout may wait while the policy changes. Record the behavior log probabilities and version lag. Summarize importance-weight concentration with a diagnostic.</p><p><span class="equation">ESS = (∑ᵢ wᵢ)² / ∑ᵢ wᵢ²</span></p><p>Identical weights give N. One dominant weight pushes ESS toward one. Clipping raises this diagnostic without recovering the exact on-policy expectation.</p></div>
+<div class="plate"><div class="lab"><h2>Effective sample size</h2><svg class="plot" id="ess-plot" viewBox="0 0 480 170" aria-hidden="true"></svg><div class="knobs"><label>One importance weight <output for="outlier"></output><input type="range" aria-label="One importance weight" id="outlier" min="1" max="100" step="1" value="20"></label><label>Batch size <output for="batch"></output><input type="range" aria-label="Batch size" id="batch" min="8" max="128" step="8" value="32"></label></div><div class="answer" aria-live="polite"></div><small>N − 1 weights equal one. The last weight is adjustable. The clipped comparison caps that weight at two and introduces bias.</small></div></div></div>
+<footer><a href="https://arxiv.org/abs/2601.12784" target="_blank" rel="noopener">StaleFlow</a> <a href="https://arxiv.org/abs/2402.03300" target="_blank" rel="noopener">DeepSeekMath</a> <a href="https://arxiv.org/abs/llm-infra.html#42" target="_blank" rel="noopener">Policy lag lab</a></footer></section>
+
+<section class="page" id="budget"><div class="chapter">05 · Infrastructure for RSI</div><h1>How many changes can you actually check?</h1>
+<div class="body"><div class="notes"><p>Each candidate needs a proposal, a run and a check. Keep the last evaluation separate from development.</p><p>Try making checks expensive. Doubling proposal speed rarely doubles the number of verified candidates. More trials can also increase selection bias.</p></div>
+<div class="plate"><div class="lab"><h2>Two plans for one serial compute budget</h2><svg class="plot" id="budget-plot" viewBox="0 0 480 170" aria-hidden="true"></svg><div class="knobs"><label>Budget in GPU-hours <output for="hours"></output><input type="range" aria-label="Budget in GPU-hours" id="hours" min="1" max="24" step="1" value="8"></label><label>Proposal and run (GPU-min) <output for="trial"></output><input type="range" aria-label="Proposal and run (GPU-min)" id="trial" min="2" max="45" step="1" value="12"></label><label>Verification (GPU-min) <output for="check"></output><input type="range" aria-label="Verification (GPU-min)" id="check" min="1" max="30" step="1" value="8"></label></div><div class="answer" aria-live="polite"></div><small>Plan B halves proposal and run cost. Both pay full verification cost. Reserve 20% of the total budget for final evaluation.</small></div></div></div>
+<footer><a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" target="_blank" rel="noopener">AlphaEvolve</a> <a href="https://arxiv.org/abs/2409.19256" target="_blank" rel="noopener">HybridFlow</a></footer></section>
+
+<section class="page" id="payback"><div class="chapter">05 · Infrastructure for RSI</div><h1>When does optimizing the harness pay for itself?</h1>
+<div class="body"><div class="notes"><p>Suppose the revised harness reduces cost per verified run by Δc. Its own search costs C. Savings become available to the next iteration only after recovering that expense.</p><p><span class="equation">N<sub>break-even</sub> = ⌈C / Δc⌉</span></p><p>Compare the break-even count with the lifetime of the model and workload. A short-lived deployment can lose money despite cheaper inference.</p></div>
+<div class="plate"><div class="lab"><h2>Amortize a one-time search</h2><svg class="plot" id="payback-plot" viewBox="0 0 480 170" aria-hidden="true"></svg><div class="knobs"><label>Search cost ($) <output for="setup"></output><input type="range" aria-label="Search cost ($)" id="setup" min="100" max="5000" step="100" value="1200"></label><label>Saving per accepted run (¢) <output for="saving"></output><input type="range" aria-label="Saving per accepted run (¢)" id="saving" min="5" max="200" step="5" value="40"></label><label>Future runs <output for="volume"></output><input type="range" aria-label="Future runs" id="volume" min="500" max="20000" step="500" value="5000"></label></div><div class="answer" aria-live="polite"></div><small>Assumes equal output quality and constant unit cost. Include retries and verification in the per-run cost.</small></div></div></div>
+<footer><a href="https://arxiv.org/abs/2603.28052" target="_blank" rel="noopener">Meta-Harness</a> <a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" target="_blank" rel="noopener">AlphaEvolve</a></footer></section>
+
+<section class="page" id="model-dev"><div class="chapter">06 · Model development</div><h1>Can the agent improve a training recipe?</h1>
+<div class="body"><div class="notes"><p>A twelve-week AutoResearch study ran over 220 experiments on recommendation embeddings. A search can keep improving its chosen metric while losing track of other product constraints.</p><p>Evaluate the winning model and the search agent separately. Give the latter a new model family and a fixed budget.</p></div>
+<div class="plate"><ol class="sequence"><li><b>Baseline</b><span>Freeze the data split and training budget.</span></li><li><b>Proposal</b><span>Change one optimizer or data setting.</span></li><li><b>Small run</b><span>Screen with a short training job.</span></li><li><b>Confirmation</b><span>Repeat the finalist at full scale on new seeds.</span></li></ol><small>Example protocol. Track wall time and GPU-hours for every failed run.</small></div></div>
+<footer><a href="https://arxiv.org/abs/2609.30541" target="_blank" rel="noopener">AutoResearch at Production Scale</a> <a href="https://arxiv.org/abs/2609.26457" target="_blank" rel="noopener">AIDE² · 2026 preprint</a></footer></section>
+
+<section class="page" id="fidelity"><div class="chapter">06 · Model development</div><h1>A short run can reverse the ranking</h1>
+<div class="body"><div class="notes"><p>Use a short run as a screening measurement. Estimate its rank correlation with full runs on a random audit sample, including rejected candidates.</p><p><span class="equation">Recall@k = |top<sub>k</sub>(short) ∩ top<sub>k</sub>(full)| / k</span></p><p>At k = 1 the example has zero recall. Reserve a promotion slot for an uncertain configuration or extend warmup before the first cut.</p></div>
+<div class="plate"><table><thead><tr><th>Validation loss ↓</th><th>1k steps</th><th>10k steps</th><th>50k steps</th></tr></thead><tbody><tr><td>A · short warmup</td><td>3.10</td><td>2.60</td><td>2.48</td></tr><tr><td>B · long warmup</td><td>3.28</td><td>2.57</td><td>2.35</td></tr><tr><td>C · high peak LR</td><td>3.07</td><td>2.78</td><td>2.66</td></tr></tbody></table><small>Illustrative learning curves. Use the same token order and evaluation stream. At 1k steps the eventual winner ranks last.</small></div></div>
+<footer><a href="https://arxiv.org/abs/2609.30541" target="_blank" rel="noopener">AutoResearch at Production Scale</a> <a href="https://arxiv.org/abs/2609.26457" target="_blank" rel="noopener">AIDE² · 2026 preprint</a></footer></section>
+
+<section class="page" id="researcher"><div class="chapter">06 · Model development</div><h1>Test the researcher on its next project</h1>
+<div class="body"><div class="notes"><p>Over eight days, AIDE² accepted seven changes to its research agent. A new search policy or context-management rule persists when the agent starts its next task.</p><p>The transfer study uses 10 ALE-Bench tasks, 22 MLE-Bench tasks, 18 FML-Bench tasks and one weather forecasting task. Three seeds on one weather task measure run-to-run variation, leaving task diversity untested in that domain.</p></div>
+<div class="plate"><figure><a class="enlarge" href="figures/transfer.jpg" target="_blank" rel="noopener" aria-label="Enlarge AIDE² transfer results across four benchmarks"><img loading="lazy" src="figures/transfer.jpg" alt="AIDE² transfer results across four benchmarks"></a><figcaption><a href="https://arxiv.org/pdf/2609.26457#page=7" target="_blank" rel="noopener">AIDE² · 2026 preprint · Fig. 3</a> &nbsp; Read each axis separately. Panels a and b use truncated scales.</figcaption></figure></div></div>
+<footer><a href="https://arxiv.org/abs/2609.26457" target="_blank" rel="noopener">AIDE² · 2026 preprint</a></footer></section>
+
+<section class="page" id="lineage"><div class="chapter">06 · Model development</div><h1>Reproduce the improvement from an empty workspace</h1>
+<div class="body"><div class="notes"><p>Carry the revised research code across tasks. Reset the solution archive, cached traces and optimizer state. Run a second transfer condition with the archive restored.</p><p>If the gain only appears with memory restored, inspect whether it comes from reusable experience or overlap with evaluation tasks. Report the discovery budget separately.</p></div>
+<div class="plate"><pre><code>lock = (base_model, data_hash, task_split,
+        hardware, total_budget, judge)
+for U in [original, revised]:
+    for task, seed in matched_pairs:
+        reset_cache_and_logs()
+        result = search(U, task, seed, lock)
+        save(result.trace, result.cost)
+        seal(result.selected_artifact)</code></pre><small>Run the final evaluator on sealed artifacts. Retain failed trials, model versions, search code and every parent link.</small></div></div>
+<footer><a href="https://arxiv.org/abs/2609.26457" target="_blank" rel="noopener">AIDE² · 2026 preprint</a> <a href="https://arxiv.org/abs/2505.22954" target="_blank" rel="noopener">Darwin Gödel Machine</a></footer></section>
+
+<section class="page" id="evaluation"><div class="chapter">07 · Evidence</div><h1>How often does a lucky run win?</h1>
+<div class="body"><div class="notes"><p>If every candidate were equally good, the highest observed score could still look impressive. The risk grows with the number of attempts.</p><p>Real runs often share data and errors. Treat this as a thought experiment. Confirm the winner on independent tasks and seeds.</p></div>
+<div class="plate"><div class="lab"><h2>Searching across noisy evaluations</h2><svg class="plot" id="luck-plot" viewBox="0 0 480 170" aria-hidden="true"></svg><div class="knobs"><label>Independent candidates <output for="tries"></output><input type="range" aria-label="Independent candidates" id="tries" min="1" max="100" step="1" value="20"></label><label>Chance of a false win per trial (%) <output for="falsewin"></output><input type="range" aria-label="Chance of a false win per trial (%)" id="falsewin" min="1" max="20" step="1" value="5"></label></div><div class="answer" aria-live="polite"></div><small>Under the null, each trial has the same independent false-win probability p. The chance of at least one is 1 − (1 − p)ⁿ.</small></div></div></div></section>
+
+<section class="page" id="paired-test"><div class="chapter">07 · Evidence</div><h1>Count the tasks on which the agents disagree</h1>
+<div class="body"><div class="notes"><p>A ten-point lift comes from 17 wins and 7 losses. Under a symmetric null with independent task pairs, condition on the 24 disagreements.</p><p><span class="equation">W ∼ Binomial(24, ½)<br>p = 2 P(W ≤ 7)</span></p><p>If many tasks share one repository, resample entire repositories. If the best child was selected on these tasks, use a fresh evaluation before interpreting the result.</p></div>
+<div class="plate"><table><thead><tr><th>100 matched tasks</th><th>Child passes</th><th>Child fails</th></tr></thead><tbody><tr><td>Parent passes</td><td>51</td><td>7</td></tr><tr><td>Parent fails</td><td>17</td><td>25</td></tr></tbody></table><small>Constructed paired outcomes. The parent passes 58 tasks, the child 68. The exact two-sided sign test gives p ≈ 0.064.</small></div></div></section>
+
+<section class="page" id="test"><div class="chapter">07 · Evidence</div><h1>Did the next experiment get better?</h1>
+<div class="body"><div class="notes"><p>A simulator can become more accurate after an agent repairs a collision rule. That is a useful result on its own.</p><p>For evidence of RSI, ask whether what the agent learned helps it design a better experiment in a different world. Keep the cost of observation in the score.</p></div>
+<div class="plate"><table><thead><tr><th>Question</th><th>Evidence to keep</th></tr></thead><tbody><tr><td>What changed?</td><td>Policy, code, data or memory diff</td></tr><tr><td>What did it cost?</td><td>All attempts and evaluation compute</td></tr><tr><td>Who improved?</td><td>Solver, proposer or both</td></tr><tr><td>Does it transfer?</td><td>Fresh tasks with a frozen evaluator</td></tr></tbody></table><small>Try a different domain in the companion world models deck.</small></div></div>
+<footer><a href="https://arxiv.org/abs/world-models.html#p23" target="_blank" rel="noopener">World models · P23</a> <a href="https://arxiv.org/abs/2609.26457" target="_blank" rel="noopener">AIDE² · 2026 preprint</a></footer></section>
+</main>
+<nav aria-label="Slide navigation"><span>Minghao Liu</span><button id="prev" aria-label="Previous slide">←</button><output id="counter" aria-live="polite"></output><button id="next" aria-label="Next slide">→</button><span>Use ← → or swipe</span></nav>
+<dialog id="toc" aria-label="Slide contents"><form method="dialog"><input aria-label="Search slides" type="search" placeholder="Search titles, text or papers"><button>Close</button></form>
+<div class="filters" role="group" aria-label="Filter by slide type"><button data-filter="" aria-pressed="true">All</button><button data-filter="img" aria-pressed="false">Figures</button><button data-filter=".lab" aria-pressed="false">Labs</button></div>
+<ol><li><a href="#overview">Recursive self-improvement</a></li>
+<li><a href="#criterion">What makes a loop recursive?</a></li>
+<li><a href="#outer">Score a researcher by the search it runs</a></li>
+<li><a href="#attribution">Separate solver gains from proposer gains</a></li>
+<li><a href="#harness">The model sees what its harness keeps</a></li>
+<li><a href="#prompt">From editing a prompt to editing a program</a></li>
+<li><a href="#gepa">GEPA uses a failed trace to edit one module</a></li>
+<li><a href="#frontier">The best average can lose a useful specialist</a></li>
+<li><a href="#gepa-cost">What does a rollout count leave out?</a></li>
+<li><a href="#filesystem">Meta-Harness lets the proposer query past failures</a></li>
+<li><a href="#validator">Which candidate would you keep?</a></li>
+<li><a href="#preferences">How much should one comparison change a rating?</a></li>
+<li><a href="#audit">A judge can prefer whichever answer comes first</a></li>
+<li><a href="#archive">An older agent can be a better parent</a></li>
+<li><a href="#ablation">Which part of the archive earns its cost?</a></li>
+<li><a href="#training">What changes when the weights move?</a></li>
+<li><a href="#grpo">One rollout supplies three log probabilities</a></li>
+<li><a href="#surrogate">Clipping depends on the sign of the advantage</a></li>
+<li><a href="#advantages">Why an easy task stops teaching</a></li>
+<li><a href="#standardize">A rare success carries a larger advantage</a></li>
+<li><a href="#length">Whose gradient gets more weight?</a></li>
+<li><a href="#dynamic">Dynamic sampling spends rollouts to save updates</a></li>
+<li><a href="#dapo-results">Read a cumulative ablation in order</a></li>
+<li><a href="#curriculum">The agent can change the assignment</a></li>
+<li><a href="#rewrite">Who checks a task the agent has just rewritten?</a></li>
+<li><a href="#refresh">How much does task rewriting add over fixed-task RL?</a></li>
+<li><a href="#curriculum-cost">Why medium difficulty dominates a mixed batch</a></li>
+<li><a href="#kernels">A faster kernel changes one part of the loop</a></li>
+<li><a href="#fastp">Correctness belongs in the denominator</a></li>
+<li><a href="#timing">Can the timing survive an independent rerun?</a></li>
+<li><a href="#pipeline">Which worker is the bottleneck?</a></li>
+<li><a href="#placement">The actor changes layout between phases</a></li>
+<li><a href="#stale">A few high ratios can dominate an old batch</a></li>
+<li><a href="#budget">How many changes can you actually check?</a></li>
+<li><a href="#payback">When does optimizing the harness pay for itself?</a></li>
+<li><a href="#model-dev">Can the agent improve a training recipe?</a></li>
+<li><a href="#fidelity">A short run can reverse the ranking</a></li>
+<li><a href="#researcher">Test the researcher on its next project</a></li>
+<li><a href="#lineage">Reproduce the improvement from an empty workspace</a></li>
+<li><a href="#evaluation">How often does a lucky run win?</a></li>
+<li><a href="#paired-test">Count the tasks on which the agents disagree</a></li>
+<li><a href="#test">Did the next experiment get better?</a></li></ol><p hidden>No matching slides.</p></dialog>
+<dialog id="viewer" aria-label="Enlarged figure"><form method="dialog"><span></span><button>Close</button></form><img alt=""></dialog>
+</body></html>

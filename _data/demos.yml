@@ -1,0 +1,37 @@
+- title: Recursive Self-Improvement
+  path: /decks/rsi.html
+  label: 42 slides · 12 interactive experiments
+  artwork: /assets/research/pairwise-thumb.jpg
+  text: Trace a GEPA mutation, inspect a clipped policy gradient and measure the cost of keeping an agent’s training data fresh.
+  jump: budget
+  action: Compare two research budgets
+- title: World Models
+  path: /decks/world-models.html
+  label: 51 slides · 8 videos · 10 interactive experiments
+  artwork: /assets/research/p23-poster.png
+  text: Follow a prediction from latent dynamics to robot control. Inspect paper figures, watch the authors’ demos and test a barrier edit in P23.
+  jump: p23
+  action: Replay the barrier experiment
+- title: LLM Infrastructure
+  featured: true
+  label: 19 interactive experiments
+  path: /decks/llm-infra.html
+  image: llm-infra.svg
+  text: Plan a GPU mesh, estimate KV transfer time or see which rollouts a policy lag cutoff drops.
+  jump: 40
+  action: Try the KV transfer calculator
+- title: LLM Foundations
+  featured: true
+  label: 45 papers
+  path: /decks/llm-foundations.html
+  image: llm-foundations.svg
+  text: Trace the path from attention to agent training. Explore how task difficulty changes the learning signal in a group of rollouts.
+  jump: 54
+  action: Try the DAPO experiment
+- title: The Arcade
+  game: true
+  label: 31 browser games
+  path: /arcade/arcade.html
+  image: arcade.png
+  text: Hunt by sonar in Echo Hunter, watch an ant colony organize itself, or launch a planet into orbit in Star Forge. Progress stays in your browser.
+  action: Enter the arcade

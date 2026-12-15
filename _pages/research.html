@@ -1,0 +1,50 @@
+---
+permalink: /research/
+title: Research
+description: Self-improving agents, world models and selected work on reasoning, human interaction and computer vision.
+---
+<div class="wrap inner research">
+<div class="heading"><h1>Research</h1><a href="{{ '/pub/' | relative_url }}">All publications {% include icon.html name="arrow" %}</a></div>
+<div class="topics">
+<section id="agents">
+<a class="study-media" href="{{ '/assets/research/pairwise.jpg' | relative_url }}" aria-label="Open Figure 1 of the Pairwise Validator manuscript">
+<img src="{{ '/assets/research/pairwise.jpg' | relative_url }}" alt="The full-reward baseline, Adaptive Focus and Soft Elo differ in how they decide which candidate to keep." width="1498" height="665">
+</a>
+<small>Pairwise Validator · Manuscript, Fig. 1</small>
+<h2>Self-improving agents</h2>
+<p>Can an agent improve its own code without a reward for every attempt? We use pairwise judgments to decide which changes to keep.</p>
+<a class="study-link" href="{{ '/decks/rsi.html' | relative_url }}">Recursive self-improvement slides {% include icon.html name="arrow" %}</a>
+</section>
+<section id="worlds">
+<div class="study-media replay">
+<video controls playsinline muted preload="metadata" width="1238" height="528" poster="{{ '/assets/research/p23-poster.png' | relative_url }}" aria-label="Two simulated ball trajectories after moving a barrier" aria-describedby="p23-caption">
+<source src="{{ '/assets/research/p23.mp4' | relative_url }}" type="video/mp4">
+<a href="{{ '/assets/research/p23.mp4' | relative_url }}">Watch the simulation</a>
+</video>
+<button type="button" class="play" aria-label="Play P23 simulation" hidden><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2 18 10 5 18Z" fill="currentColor"/></svg></button>
+</div>
+<small id="p23-caption">Code World Model · P23 simulation, 9 s · <a href="{{ '/decks/world-models.html#p23' | relative_url }}">Step through</a></small>
+<h2>World models</h2>
+<p>I’m building a program that predicts motion from video. When I shift the barrier, the ball rolls past it. Dashes show the forecast and solid lines trace the simulation.</p>
+<a class="study-link" href="{{ '/decks/world-models.html' | relative_url }}">World models slides {% include icon.html name="arrow" %}</a>
+</section>
+</div>
+<h2 class="projects-title">Selected projects</h2>
+{% assign keys = 'cdg,faces,genir,avatar' | split: ',' %}
+{% for key in keys %}{% assign p = site.data.papers | where: "id", key | first %}
+{% assign fig = site.data.figures[key] %}
+<article class="project" id="{{ key }}">
+<a class="plate" href="{{ p.url }}" aria-label="{{ p.title | escape }}">
+{% if key == 'cdg' %}<img src="{{ '/assets/research/cdg.svg' | relative_url }}" alt="{{ p.alt }}" width="750" height="330">
+{% else %}<img src="{{ '/assets/research/' | append: fig.file | relative_url }}" loading="lazy" width="{{ fig.width }}" height="{{ fig.height }}" alt="{{ fig.caption | escape }}">{% endif %}
+</a>
+<div><span class="venue">{{ p.venue }} {{ p.year }}</span>
+<h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
+{% case key %}
+{% when 'cdg' %}<p>We used changes in confidence to choose between answers. Across four models and four math benchmarks, mean accuracy rose from 69.2% with majority voting to 74.6% (<a href="https://arxiv.org/pdf/2605.25244#page=6">Table 1</a>).</p>
+{% when 'faces' %}<p>At Meta Reality Labs, I trained a diffusion model on skin measurements so artists could adjust melanin and blood content in a rendered face.</p>
+{% when 'genir' %}<p>When you can picture an image but struggle to describe it, GenIR shows you its best guess. You can correct that picture as you search.</p>
+{% when 'avatar' %}<p>At ByteDance, we built a system that turns a single portrait into a 3D avatar and leaves the facial features editable.</p>
+{% endcase %}{% include paper-links.html paper=p %}</div>
+</article>{% endfor %}
+</div>

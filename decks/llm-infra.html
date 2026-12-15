@@ -109,8 +109,6 @@ h1.ptitle{font-size:clamp(24px,3vw,34px); font-weight:800; letter-spacing:-.015e
 .body li{font-size:15px; line-height:1.56; padding-left:18px; position:relative}
 .body li::before{content:""; position:absolute; left:0; top:.58em; width:7px; height:7px;
   border-radius:2px; background:var(--accent); opacity:.75}
-.active .body li{opacity:0; transform:translateY(8px); animation:rise .45s forwards}
-@keyframes rise{to{opacity:1; transform:none}}
 
 table.neat{width:100%; border-collapse:collapse; font-size:13.5px; margin:8px 0 14px}
 table.neat th{text-align:left; font-size:10.5px; text-transform:uppercase; letter-spacing:.08em;
@@ -199,6 +197,42 @@ table.neat tbody tr:hover{background:var(--card)}
 #helpbox h2{font-size:18px; margin-bottom:16px}
 #helpbox .row{display:flex; justify-content:space-between; padding:7px 0; font-size:14px; border-bottom:1px solid var(--line)}
 #helpbox kbd{font:600 11.5px "JetBrains Mono"; background:var(--code-bg); border:1px solid var(--line); border-radius:5px; padding:2px 8px}
+
+.slide.lead {justify-content:safe center}
+.slide.lead .mini {text-align:left}
+.slide.lead .mini:focus-visible, .slide.lead .mini:hover {outline:2px solid var(--accent)}
+.lab .dhead {letter-spacing:.04em;text-transform:none;font-size:14px}
+.lab .dhead:before {display:none}
+.lab .dbar {gap:0;height:12px}
+.lab .dstat {flex:1;min-width:136px}
+.lab .dnote {max-width:88ch}
+.lag-rows {display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;font:14px monospace}
+.lag-rows span {padding:5px;flex:1;text-align:center;white-space:nowrap}
+.slide .chip {overflow-wrap:anywhere;white-space:normal}
+.slide a.chip {text-decoration:underline;text-underline-offset:3px}
+@media(max-width:720px){
+  .slide {width:96vw; padding:22px 17px; max-height:calc(100dvh - 124px); border-radius:10px; overflow-wrap:anywhere}
+  .slide.lead {min-height:0}
+  .slide.lead .minis {margin-top:15px;gap:6px}
+  .slide.lead .mini {max-width:100%;white-space:normal; font-size:11px}
+  #topbar .brand,#topbar kbd,#secname {display:none}
+  #topbar {justify-content:center; gap:5px; padding:8px 4px}
+  #topbar .spacer {display:none}
+  #topbar .btn {padding:7px 9px;font-size:12px}
+  .slide .panel, .slide .demo {padding:13px;min-width:0}
+  .slide .drow {gap:10px}
+  .slide .lab .dctl,.slide .lab input[type=range] {width:100%}
+  .slide .lab .dctl {display:grid;grid-template-columns:1fr auto}
+  .slide .lab input {grid-column:1/-1; grid-row:2}
+  .slide .lab output {grid-row:1;grid-column:2}
+  .slide .lab .dstat {padding:8px;min-width:90px}
+  .slide .lab .v {font-size:15px}
+  .slide .lab .dstats {gap:5px}
+  .slide .lab .k {font-size:9px}
+  .slide table.neat {display:block;overflow:auto}
+  .slide table.neat tr>* {min-width:105px}
+}
+@media(prefers-reduced-motion:reduce){.slide,.dbar>div{transition:none!important}.slide.prev{transform:none}}
 </style>
 </head>
 <body>
@@ -216,9 +250,9 @@ table.neat tbody tr:hover{background:var(--card)}
 <div id="stage"></div>
 
 <div id="navbar">
-  <button class="navbtn" id="b-prev">←</button>
+  <button class="navbtn" aria-label="Previous slide" id="b-prev">←</button>
   <span id="counter">1 / 1</span>
-  <button class="navbtn" id="b-next">→</button>
+  <button class="navbtn" aria-label="Next slide" id="b-next">→</button>
 </div>
 <div id="secname"></div>
 
@@ -399,10 +433,12 @@ C("How a multi-node job boots — SLURM → torchrun → mesh","notes/concepts/m
 ]},
 {title:"§6 · Inference & serving", sub:"The KV cache is the whole game — vLLM as the code anchor", slides:[
 C("Prefill vs decode — two phases, opposite shapes","notes/concepts/inference_serving.md",
-["<strong>Prefill</strong>: all N prompt tokens at once — compute-bound, like a training forward. <strong>Decode</strong>: 1 token/step, hundreds of steps — <strong>memory-bandwidth-bound</strong> (stream all weights + KV per token)",
-"Where did s² go at decode? Score is <code>[1, N]</code> — one new row per step; the cache holds the <em>columns</em> (K,V). Only K,V need caching: they're the <strong>only</strong> information future tokens ever read from the past",
-"KV bytes = <code>2 × layers × n_kv × d_head × seq × dtype</code> — grows with context <em>and</em> concurrency; <strong>the cache, not the weights, runs you out of memory</strong> and caps the batch",
-"Decode alone barely uses the GPU → throughput comes <em>only</em> from batching many requests' steps → the serving problem = pack KV caches into HBM with no waste"]),
+[
+ "Prefill processes a prompt, often in chunks. A long prefill can saturate compute. Ordinary decode adds one token per active sequence and is often limited by bandwidth at small batch sizes.",
+ "For each new query, cached keys and values let the model attend to earlier tokens without recomputing them.",
+ "Dense attention KV bytes = 2 × layers × KV heads × head dimension × cached tokens × bytes per element. Add across sequences, accounting for shared blocks.",
+ "Batching amortizes weight reads. Speculative decoding and separate prefill workers change the trade-off. See §8 for a transfer estimate."
+]),
 C("vLLM ① — the scheduler is continuous batching","notes/07_vllm_teardown.md · vllm/v1/core/sched/scheduler.py",
 ["v1's key idea: <strong>there is no prefill phase and no decode phase</strong> — every request just has <code>num_computed_tokens</code> catching up to what it owes; a prefill chunk is a big <code>num_new_tokens</code>, a decode is 1. Chunked prefill, prefix caching, spec decode all fall out of one loop",
 "<code>schedule()</code> each step: serve RUNNING first (clamp to token budget) → <strong>allocate-or-preempt</strong> (<code>allocate_slots</code> returns <code>None</code> → evict lowest-priority, retry) → admit WAITING while <code>len(running) < max_num_seqs</code> and blocks fit",
@@ -414,29 +450,51 @@ C("vLLM ② — paged KV: block manager + kernel","notes/07_vllm_teardown.md · 
 "PagedAttention isn't one file — it's two ops threaded through the layer: <strong>scatter-write</strong> (<code>reshape_and_cache_flash</code> + slot mapping) and <strong>gather-read</strong> (<code>flash_attn_varlen_func(block_table=…)</code>); <code>cu_seqlens</code> lets one kernel serve mixed-length sequences — the continuous-batch shape",
 "TP at serve time: Column/RowParallelLinear with the per-layer all-reduce; KV heads split too → <strong>TP buys KV capacity, not just weights</strong>. PP: <code>send_tensor_dict</code> between stages; bubble hidden by in-flight requests"]),
 C("Prefix caching — why it's prefix-only","notes/concepts/inference_serving.md §3b",
-["A hit = your request's <strong>prefix</strong> exactly matches cached blocks → skip prefill for that run (providers bill cache reads ~0.1×). Matching is exact-token, block-granular, longest leading run — never fuzzy",
-"Two independent blockers kill mid-sequence reuse: <strong>① causal absorption</strong> — layer-2+ K,V depend on the <em>entire</em> preceding context · <strong>② RoPE</strong> — K,V depend on <em>absolute position</em>; a shifted shared segment rotates differently",
-"Reuse is valid only where both hold: identical predecessors AND identical positions = a common prefix from token 0; stops permanently at the first mismatch",
-"Engineering consequence: <strong>stable content first</strong> (system prompt, RAG doc, codebase), variable content last. Hits come from structure (multi-turn chat, shared sys prompts), not coincidence"]),
+[
+ "An exact cache hit reuses complete blocks with matching tokens, prior context and compatible model settings. It saves prompt computation.",
+ "In a causal model the same text after a different prefix may have different hidden states. Standard RoPE rotates queries and keys according to position.",
+ "Keep stable instructions before variable input. Monitor the fraction of prompt tokens reused, time to first token and cache pressure."
+]),
 C("KV compression & the precision budget","notes/inference/kv_cache_and_precision.md",
-["Two lever types — <strong>architectural</strong> (shop for it: GQA/MQA 8–16×, <strong>MLA 10–20× and often better quality</strong>, sliding-window, hybrid linear attn = no growing KV) vs <strong>serving-time</strong> (configure it: KV quant FP8/INT4 2–4×, paged, prefix caching, lossy eviction)",
-"<strong>FP8 weights, the equal-memory argument:</strong> capability scales with param <em>count</em> far more than bits/param (down to ~4 bits) → 428B@FP8 beats 215B@FP16 at the same HBM. Decode is bandwidth-bound → FP8 also halves bytes/token: a Pareto win",
-"Worked example (8×H100, 637 GiB): 428B MoE @ MXFP8 ≈ 413 GiB weights → ~130 GiB KV pool; 120 KiB/token (GQA-4, BF16) → <strong>~1.1M-token budget: one node serves 1M context at batch 1</strong>. The engine's startup <code>GPU KV cache size</code> line is ground truth"]),
+[
+ "Architecture determines what to store. GQA shares KV heads, MLA caches a latent representation, and sliding windows bound the retained history in selected layers.",
+ "For fixed shapes, moving BF16 KV to FP8 halves the raw payload. Metadata, kernel support and numerical effects determine the actual benefit.",
+ "Estimate the pool after weights and workspaces. Validate the estimate against the engine’s reported token capacity, then measure concurrency and accuracy under load."
+]),
 C("FlashAttention & the kernel toolbox","notes/concepts/flash_attention_and_kernels.md · oss/flash-attention",
-["Attention is <strong>HBM-bandwidth-bound, not compute-bound</strong>: tiling into SRAM + online softmax + kernel fusion → same FLOPs, O(N) HBM traffic, exact",
-"Backward <em>does</em> need the s² matrix — FlashAttention <strong>recomputes it block-by-block</strong> from Q,K,V + the O(N) logsumexp. It's activation checkpointing built into the kernel, always on — this is <em>why</em> “scores are never stored” and why CP is viable at all",
-"What to reach for (2026): attention → <code>F.scaled_dot_product_attention</code> / FlexAttention · general → <code>torch.compile</code> + Liger Kernel · FP8/Hopper → Transformer Engine · custom → Triton · serving → vLLM / TensorRT-LLM",
-"Unifying theme: nearly all of it is <strong>memory-bandwidth wins</strong> — fuse to avoid HBM round-trips, tile into SRAM, recompute cheap things instead of storing them"]),
+[
+ "Tiling and online softmax avoid writing the full score matrix to HBM. Dense attention still takes quadratic arithmetic in sequence length.",
+ "The backward kernel recomputes score tiles from Q and K using saved normalization statistics. Extra arithmetic can save memory traffic.",
+ "Start with PyTorch scaled dot product attention. Check the selected backend and profile representative shapes before writing a custom kernel. See §8 for Blackwell."
+]),
 C("Diffusion serving ≠ autoregressive serving","notes/concepts/inference_serving.md §6 · notes/00_architecture_tour.md",
 ["LLM decode: variable steps (until EOS), each appends to a <strong>growing KV cache</strong> → the whole paged/preemption machinery. Diffusion: <strong>fixed steps</strong> (e.g. 30), each refines the <em>whole latent</em> with full bidirectional attention — <strong>no KV cache to grow</strong>",
 "Consequences: deterministic latency, near-static batching, no EOS-exit, no cache-pressure preemption — the PagedAttention problem mostly evaporates; the bottleneck is raw attention compute over the latent",
 "Parallelism shifts to <strong>CP</strong> (the latent is one big token grid): sequence-sharded generation, all-gather before VAE decode; at inference the mesh degenerates to <code>dp_replicate=1, cp=world_size</code> — <em>all</em> GPUs cooperate on one sample",
 "The symmetry is the payoff of the mesh abstraction: the same ParallelDims class describes training and inference by changing two numbers"])
 ]},
-{title:"§7 · The map", sub:"One table to rule the axes", slides:[
+{title:"§7 · The map", sub:"Compare communication patterns across axes", slides:[
 C("Cheat sheet — every axis, its collective, its home","the whole notes tree",
 ["Read each row as: what it shards → the collective it pays → the link tier it wants → the memory pressure it relieves"],
 {table:CHEAT_TABLE, callout:"Two closing invariants: training shards to FIT, serving shards for LATENCY/THROUGHPUT — and every sharded op must prove itself equal to the single-GPU result to atol."})
+]},
+{title:"§8 · Serving and agent training", sub:"Four case studies · Blackwell, cache transfer, compressed KV and asynchronous rollouts", slides:[
+C("FlashAttention-4 on Blackwell","FlashAttention-4 · 2026",
+["FlashAttention tiles the score matrix. Blackwell speeds up matrix multiplication enough that exponentials and memory traffic can determine runtime.",
+"The authors overlap asynchronous matrix operations with softmax work, approximate some exponentials in software and reduce rescaling. The backward pass uses tensor memory and two-CTA operations."],
+{url:"https://arxiv.org/abs/2603.05451",table:`<table class="neat"><thead><tr><th>Question</th><th>What to measure</th></tr></thead><tbody><tr><td>Is attention limiting this step?</td><td>Fraction of step time in forward and backward kernels</td></tr><tr><td>Did the kernel change help?</td><td>Matched GPU, head size, mask, sequence length and precision</td></tr><tr><td>Did training improve?</td><td>End-to-end tokens/s and loss at the same token budget</td></tr></tbody></table>`,callout:"If attention takes 30% of a step, even a 1.3× kernel speedup gives only 1 / (0.70 + 0.30 / 1.3) ≈ 1.07× overall, assuming the rest stays fixed."}),
+C("Disaggregated prefill and decode","vLLM · Disaggregated prefilling",
+["A prefill worker processes the prompt. A KV connector moves cached state to a decode worker, which continues generation.",
+"Separate pools let you tune time to first token and tail inter-token latency independently. Compare with chunked prefill under the same load. Throughput can fall if transfer is expensive."],
+{url:"https://docs.vllm.ai/en/latest/features/disagg_prefill/"}),
+C("Long context and the KV memory budget","DeepSeek-V4.1-Flash · 2026",
+["Global attention state and a sliding window have different lifetimes. The model report gives <strong>890 bytes per token</strong> for the global HBM cache with cross-layer reuse and FP4 KV.",
+"Budget for the window, weights and runtime separately. Persistent state on the host or SSD has its own budget. Bounded replay trades storage for reconstruction work."],
+{url:"https://arxiv.org/abs/2609.19969"}),
+C("Asynchronous RL and policy lag","StaleFlow · 2026",
+["While a rollout runs, the trainer can publish new policies. The difference between the training version and the generating version is one way to track staleness.",
+"Long trajectories often arrive later. A strict cutoff can bias the batch toward short tasks. StaleFlow coordinates trajectory freshness with workload balancing."],
+{url:"https://arxiv.org/abs/2601.12784"})
 ]}
 ];
 
@@ -634,6 +692,26 @@ ${Array.from({length:6},(_,i)=>`<rect x="${14+i*40}" y="28" width="36" height="2
 
 /* ===== interactive playgrounds (keyed by slide title) ===== */
 const DEMOI = {
+"Disaggregated prefill and decode":`<div class="demo lab" data-demo="wire"><div class="dhead">Can the KV handoff fit the latency budget?</div>
+<div class="drow"><div class="dctl"><label for="wire-n">Prompt (Ki tokens)</label><input type="range" id="wire-n" min="1" max="128" step="1" value="16"><output id="wire-no"></output></div>
+<div class="dctl"><label for="wire-k">KV (KiB/token)</label><input type="range" id="wire-k" min="16" max="256" step="16" value="128"><output id="wire-ko"></output></div>
+<div class="dctl"><label for="wire-b">Link (GB/s)</label><input type="range" id="wire-b" min="10" max="400" step="10" value="100"><output id="wire-bo"></output></div></div>
+<div class="dbar" aria-hidden="true"><div id="wire-bar0" style="background:var(--c1)"></div></div>
+<div class="dstats" aria-live="polite"><div class="dstat"><div class="v" id="wire-v0"></div><div class="k">KV payload</div></div><div class="dstat"><div class="v" id="wire-v1"></div><div class="k">Transfer floor</div></div><div class="dstat"><div class="v" id="wire-v2"></div><div class="k">20 ms budget</div></div></div>
+<div class="dnote">Assume one uncompressed handoff with no overlapping compute. Time = bytes ÷ effective bandwidth. Queuing, synchronization and setup add latency.</div></div>`,
+"Long context and the KV memory budget":`<div class="demo lab" data-demo="resident"><div class="dhead">How much global KV stays on the GPU?</div>
+<div class="drow"><div class="dctl"><label for="resident-n">Tokens (thousands)</label><input type="range" id="resident-n" min="10" max="1000" step="10" value="100"><output id="resident-no"></output></div>
+<div class="dctl"><label for="resident-b">Concurrent requests</label><input type="range" id="resident-b" min="1" max="64" step="1" value="8"><output id="resident-bo"></output></div>
+<div class="dctl"><label for="resident-r">Other HBM use (GiB)</label><input type="range" id="resident-r" min="0" max="80" step="1" value="60"><output id="resident-ro"></output></div></div>
+<div class="dbar" aria-hidden="true"><div id="resident-bar0" style="background:var(--c1)"></div><div id="resident-bar1" style="background:var(--c2)"></div></div>
+<div class="dstats" aria-live="polite"><div class="dstat"><div class="v" id="resident-v0"></div><div class="k">Global KV</div></div><div class="dstat"><div class="v" id="resident-v1"></div><div class="k">Total on 80 GiB</div></div><div class="dstat"><div class="v" id="resident-v2"></div><div class="k">Headroom</div></div></div>
+<div class="dnote">Blue shows other use. Green shows global KV that fits. Illustrative pooled memory. Each request holds n × 1,000 distinct tokens at 890 bytes each. Other use includes weights, local KV and workspaces. Sharding and prefix sharing are omitted.</div></div>`,
+"Asynchronous RL and policy lag":`<div class="demo lab" data-demo="lag"><div class="dhead">Which trajectories survive a freshness cutoff?</div>
+<div class="drow"><div class="dctl"><label for="lag-t">Seconds per update</label><input type="range" id="lag-t" min="1" max="30" step="1" value="6"><output id="lag-to"></output></div>
+<div class="dctl"><label for="lag-k">Max version lag</label><input type="range" id="lag-k" min="0" max="12" step="1" value="3"><output id="lag-ko"></output></div></div>
+<div id="lag-rows" class="lag-rows"></div>
+<div class="dstats" aria-live="polite"><div class="dstat"><div class="v" id="lag-v0"></div><div class="k">Short rollouts kept</div></div><div class="dstat"><div class="v" id="lag-v1"></div><div class="k">Long rollouts kept</div></div><div class="dstat"><div class="v" id="lag-v2"></div><div class="k">Total retained</div></div></div>
+<div class="dnote">Eight simulated rollouts start at version 0. Each finishes after the duration shown. Updates happen every t seconds, before any simultaneous arrival. Lag = floor(duration / t). This toy cutoff illustrates selection bias.</div></div>`,
 "The device mesh — the spine of everything":`<div class="demo" data-demo="mesh"><div class="dhead">Playground — mesh planner (parallel_dim.py as a calculator)</div>
 <div class="drow">
 <div class="dctl"><label>nodes</label><input type="number" id="me-n" value="100" min="1"></div>
@@ -976,6 +1054,35 @@ const ANIM={
 document.addEventListener('click',e=>{const b=e.target.closest('[data-anim]'); if(b&&ANIM[b.dataset.anim])ANIM[b.dataset.anim]();});
 
 const UPDI = {
+wire(){
+  const n=+$('wire-n').value; $('wire-no').textContent=n;
+  const k=+$('wire-k').value; $('wire-ko').textContent=k;
+  const b=+$('wire-b').value; $('wire-bo').textContent=b;
+  const size=n*1024*k*1024, ms=size/(b*1e6);
+  $('wire-v0').textContent=(size/2**30).toFixed(2)+' GiB';
+  $('wire-v1').textContent=ms.toFixed(2)+' ms';
+  $('wire-v2').textContent=ms>20?'Over':'Fits';
+  $('wire-bar0').style.width=Math.min(100,ms/20*100)+'%';
+  $('wire-bar0').style.background=ms>20?'var(--c3)':'var(--c2)';
+},
+resident(){
+  const n=+$('resident-n').value; $('resident-no').textContent=n;
+  const b=+$('resident-b').value; $('resident-bo').textContent=b;
+  const r=+$('resident-r').value; $('resident-ro').textContent=r;
+  const kv=n*1000*b*890/2**30;
+  [kv,r+kv,80-r-kv].forEach((x,i)=>$('resident-v'+i).textContent=x.toFixed(2)+' GiB');
+  $('resident-bar0').style.width=r/80*100+'%';
+  $('resident-bar1').style.width=Math.min(kv,80-r)/80*100+'%';
+},
+lag(){
+  const t=+$('lag-t').value; $('lag-to').textContent=t;
+  const k=+$('lag-k').value; $('lag-ko').textContent=k;
+  const durations=[2,4,7,9,14,18,25,41];
+  const keep=durations.map(d=>Math.floor(d/t)<=k);
+  const a=keep.slice(0,4).filter(Boolean).length,b=keep.slice(4).filter(Boolean).length;
+  $('lag-v0').textContent=a+' / 4';$('lag-v1').textContent=b+' / 4';$('lag-v2').textContent=(a+b)*12.5+'%';
+  $('lag-rows').innerHTML=durations.map((d,i)=>'<span style="border-bottom:3px solid var(--c'+(keep[i]?2:3)+')">'+d+'s '+(keep[i]?'✓':'×')+'</span>').join('');
+},
 ring(){drawRing();},
 vb(){drawVB();},
 halo(){drawHalo();},
@@ -1142,18 +1249,15 @@ const els=SLIDES.map((s,i)=>{
   const d=document.createElement('div');
   d.className='slide '+(s.type==='lead'||s.type==='cover'?'lead':'content');
   if(s.type==='cover'){
-    d.innerHTML=`<div class="kicker">infra_learning · OSS track</div>
-    <h1>LLM Infra</h1><h2>Large-scale training &amp; inference — the engineering</h2>
-    <p>Distilled from the <code>notes/</code> teardowns and concept files. Code anchors:
-    <strong>torchtitan · vLLM · DeepSeek-V3 · flash-attention · ringattention · xDiT · Wan2.2</strong>.
-    The mental model: <em>“100 nodes train 10 copies”</em> → <code>dp_replicate=10</code>, each replica sharded across the rest.
-    The one skill: name the collective at every arrow, and prove sharded == single-GPU to <code>atol</code>.</p>
+    d.innerHTML=`<div class="kicker">Systems notes · December 2026</div>
+    <h1>LLM Infrastructure</h1><h2>${Object.keys(DEMOI).length} experiments in training and inference</h2>
+    <p>Trace one training step across GPUs, then follow a request through inference. The new section covers cache transfers, long contexts and policy lag in asynchronous RL.</p>
     <p style="margin-top:16px;font-weight:600">by <a href="https://mikelmh025.github.io/Minghao-web-page/" target="_blank" rel="noopener" style="color:var(--accent)">Minghao Liu</a></p>
-    <div class="minis">${SECTIONS.map(s=>`<span class="mini" data-go="${s.title}">${s.title.replace(/§\d+ · /,'')}</span>`).join('')}</div>`;
+    <div class="minis">${SECTIONS.map(s=>`<button class="mini" type="button" data-go="${s.title}">${s.title.replace(/§\d+ · /,'')}</button>`).join('')}</div>`;
   } else if(s.type==='howto'){
     d.innerHTML=`<h1 class="gt">How to read this deck</h1>
     <table class="neat"><tbody>
-    <tr><td style="width:220px"><strong>One slide per concept</strong></td><td>chip at bottom = the note/code anchor in the repo</td></tr>
+    <tr><td style="width:220px"><strong>One slide per concept</strong></td><td>Each slide lists the relevant code, reading notes or original source.</td></tr>
     <tr><td><strong>The one diagram</strong></td><td>every system = a product of orthogonal parallelism axes over one GPU grid</td></tr>
     <tr><td><strong>Two objectives</strong></td><td>training shards to <em>fit</em> (model+batch) · serving shards for <em>latency+throughput</em> — same collectives, opposite goals</td></tr>
     <tr><td><strong>Navigate</strong></td><td><code>←</code>/<code>→</code> slides · <code>G</code> overview · <code>/</code> search · <code>T</code> contents · <code>D</code> dark mode</td></tr>
@@ -1162,16 +1266,16 @@ const els=SLIDES.map((s,i)=>{
   } else if(s.type==='lead'){
     d.innerHTML=`<div class="kicker">Section ${s.idx+1} of ${SECTIONS.length}</div>
     <h1>${s.sec.title.replace(/§\d+ · /,'')}</h1><h2>${s.sec.sub}</h2>
-    <div class="minis">${s.sec.slides.map((c,ix)=>`<span class="mini" data-go-title="${c.title}">${c.title.split('—')[0].trim()}</span>`).join('')}</div>`;
+    <div class="minis">${s.sec.slides.map((c,ix)=>`<button class="mini" type="button" data-go-title="${c.title}">${c.title.split('—')[0].trim()}</button>`).join('')}</div>`;
   } else {
     d.innerHTML=`<div class="klabel">${s.secTitle.replace(/§\d+ · /,'')}</div>
     <h1 class="ptitle">${s.title}</h1>
-    <div class="body"><ul>${s.bullets.map((b,ix)=>`<li style="animation-delay:${ix*80}ms">${b}</li>`).join('')}</ul></div>
+    <div class="body"><ul>${s.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></div>
     ${VIZI[s.title]?`<div class="viz">${VIZI[s.title]}</div>`:''}
     ${s.table||''}
     ${s.callout?`<div class="callout">${s.callout}</div>`:''}
     ${DEMOI[s.title]||''}
-    <div class="chiprow"><span class="chip">${s.chip}</span></div>`;
+    <div class="chiprow">${s.url?`<a class="chip" href="${s.url}" target="_blank" rel="noopener">${s.chip} ↗</a>`:`<span class="chip">${s.chip}</span>`}</div>`;
   }
   stage.appendChild(d);
   return d;
@@ -1182,7 +1286,7 @@ let cur=0;
 const counter=document.getElementById('counter'), progress=document.getElementById('progress'), secname=document.getElementById('secname');
 function show(i,push=true){
   i=Math.max(0,Math.min(SLIDES.length-1,i));
-  els.forEach((e,ix)=>{e.classList.toggle('active',ix===i); e.classList.toggle('prev',ix<i);});
+  els.forEach((e,ix)=>{e.inert=ix!==i; e.setAttribute("aria-hidden",ix!==i); e.classList.toggle('active',ix===i); e.classList.toggle('prev',ix<i);});
   cur=i;
   counter.textContent=(i+1)+" / "+SLIDES.length;
   progress.style.width=((i)/(SLIDES.length-1)*100)+"%";
@@ -1267,6 +1371,8 @@ document.addEventListener('keydown',e=>{
   }
   if(e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key==='k')){e.preventDefault(); openSearch(); return;}
   if(e.key==='Escape'){ if(toc.classList.contains('open')||help.classList.contains('open')){closeAll();} else toggleOv(!overview.classList.contains('open')); return;}
+  if (e.target.closest('input,select,textarea')) return;
+  if (e.key===' ' && e.target.closest('button,a')) return;
   switch(e.key){
     case 'ArrowRight': case ' ': case 'PageDown': e.preventDefault(); closeAll(); show(cur+1); break;
     case 'ArrowLeft': case 'PageUp': e.preventDefault(); closeAll(); show(cur-1); break;
@@ -1280,13 +1386,18 @@ document.addEventListener('keydown',e=>{
 });
 
 let tx=null;
-document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+document.addEventListener('touchstart',e=>{tx=e.target.closest('.demo,button,a,input,select,table')?null:e.touches[0].clientX;},{passive:true});
 document.addEventListener('touchend',e=>{
   if(tx===null)return; const dx=e.changedTouches[0].clientX-tx; tx=null;
   if(Math.abs(dx)>60){ dx<0?show(cur+1):show(cur-1); }
 },{passive:true});
 
-const h=parseInt(location.hash.slice(1)); show(isNaN(h)?0:h-1,false);
+function showLocation(){
+  const h=Number.parseInt(location.hash.slice(1),10);
+  show(Number.isNaN(h)?0:h-1,false);
+}
+window.addEventListener('hashchange',showLocation);
+showLocation();
 paintGrid('dp');
 Object.values(UPDI).forEach(f=>f());
 document.querySelectorAll('.dctl').forEach(c=>{const l=c.querySelector('label'),i=c.querySelector('input,select'); if(l&&i&&!i.getAttribute('aria-label'))i.setAttribute('aria-label',l.textContent);});

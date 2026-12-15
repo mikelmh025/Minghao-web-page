@@ -1,0 +1,86 @@
+# Keys match the publication IDs in papers.json. Size is for the inline preview.
+cdg:
+  file: traces.png
+  width: 992
+  height: 400
+  caption: Figure 2 (detail). Confidence along correct and incorrect reasoning traces for DeepSeek-R1-8B and Gemma-3-27B.
+genir:
+  file: genir.png
+  width: 1301
+  height: 319
+  caption: Figure 7 (detail). Four rounds of visual feedback in a search for a giraffe image.
+faces:
+  file: faces.png
+  width: 1001
+  height: 363
+  caption: Figure 3 (detail). From base geometry to a shaded face.
+perception:
+  file: perception.png
+  preview: perception-small.png
+  width: 481
+  height: 203
+  caption: Figure 4. How often image classifiers agree with humans and with one another on a balanced set of images.
+adc:
+  file: adc.jpg
+  preview: adc-small.jpg
+  width: 481
+  height: 254
+  caption: Figure 3. Clothing-ADC samples with labels for garment type, color, material and pattern.
+avatar:
+  file: avatar.png
+  width: 901
+  height: 436
+  caption: Figure 1. From a portrait to an editable 3D avatar.
+duel:
+  file: duel.png
+  preview: duel-small.png
+  width: 481
+  height: 188
+  caption: Figure 1. In DuelGAN, two discriminators judge real and generated images and play a game against each other.
+input:
+  file: input.jpg
+  preview: input-small.jpg
+  width: 481
+  height: 256
+  caption: Figure 1. Reconstructed faces and error maps for different types of input data.
+low:
+  file: low.jpg
+  preview: low-small.jpg
+  width: 481
+  height: 280
+  caption: Figure 2. Low-light inputs, ChainGAN results, four other enhancement methods and reference photographs.
+agents:
+  file: pairwise.jpg
+  preview: pairwise-thumb.jpg
+  width: 702
+  height: 312
+  caption: Manuscript, Figure 1. Comparison of the full-reward baseline, Adaptive Focus and Soft Elo in the agent loop.
+physical:
+  file: physical.svg
+  width: 600
+  height: 220
+  caption: Concept sketch based on Section 1 of the preprint. Simulation and deployment inform the next round of training.
+survey:
+  file: survey.png
+  preview: survey-small.png
+  width: 481
+  height: 289
+  caption: Figure 3. The role of human guidance in model development, collaboration and applications.
+tags:
+  file: tags.jpg
+  preview: tags-small.jpg
+  width: 481
+  height: 167
+  caption: Figure 1. Hairstyle predictions for six portraits using semantic tags.
+math:
+  file: math.png
+  preview: math-small.png
+  width: 481
+  height: 240
+  caption: Figure 3. Changes in accuracy across prompting strategies on MATH, GSM8K and MMLU.
+annotation:
+  file: annotation.png
+  preview: annotation-small.png
+  width: 481
+  height: 189
+  caption: Figure 1. Variations in nose shape within two avatar styles.
