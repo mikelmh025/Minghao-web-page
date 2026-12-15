@@ -1,0 +1,155 @@
+% Compile twice with pdfLaTeX. No external font or data files required.
+\documentclass[10pt,letterpaper]{article}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[semibold]{sourceserifpro}
+\usepackage[semibold]{sourcesanspro}
+\usepackage[left=0.65in,right=0.65in,top=0.56in,bottom=0.75in,footskip=23pt]{geometry}
+\usepackage{enumitem,xcolor,microtype,fancyhdr,textcomp}
+\definecolor{ink}{HTML}{19282E}
+\definecolor{teal}{HTML}{086254}
+\definecolor{muted}{HTML}{43555A}
+\definecolor{rulegray}{HTML}{A7BBB7}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,
+  pdftitle={Minghao Liu | Research CV},pdfauthor={Minghao Liu},
+  pdfsubject={Self-improving agents, language model reasoning and world models}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .35pt\hfill}\vskip5pt}
+\newcommand{\detail}{\sffamily\fontsize{9.6}{11.5}\selectfont\color{muted}}
+\fancyfoot[L]{\detail Minghao Liu\enspace\textperiodcentered\enspace Research CV}
+\fancyfoot[R]{\detail\thepage\enspace/\enspace 2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=12.5pt,labelsep=5pt,label={\fontsize{12.5}{12.5}\selectfont\textbullet},itemsep=4pt,topsep=4.5pt,parsep=0pt,partopsep=0pt}
+\raggedbottom
+\raggedright
+\hyphenpenalty=9000
+\emergencystretch=1em
+\newcommand{\sep}{\enspace{\color{rulegray}\rule[-.1em]{.45pt}{.85em}}\enspace}
+\newcommand{\heading}[2][]{%
+  \par\addvspace{13pt}%
+  {\fontsize{15}{17}\selectfont\color{teal}#2\hfill{\detail #1}\par}%
+  \vspace{3pt}{\color{rulegray}\hrule height .45pt}\vspace{7pt}}
+\newcommand{\role}[4]{%
+  \par\addvspace{13pt}%
+  {\fontsize{12.3}{14}\selectfont\bfseries #1}\hfill{\detail #2}\par\vspace{1.6pt}
+  {\sffamily\fontsize{10.5}{12.5}\selectfont\bfseries #3}\hfill{\detail #4}\par}
+\newcommand{\lead}[1]{\item\textbf{#1.}\hspace{.46em}\ignorespaces}
+\newcommand{\group}[1]{\par\addvspace{9pt}{\sffamily\bfseries\fontsize{11}{13}\selectfont\color{teal}#1\par}}
+\newcommand{\paper}[4]{%
+  \par\addvspace{6pt}%
+  \begingroup
+  \hypersetup{urlcolor=ink}%
+  \if\relax\detokenize{#1}\relax\textbf{#2}\else\href{#1}{\textbf{#2}}\fi
+  \hfill\mbox{\detail\bfseries #3}\par\vspace{1pt}
+  {\fontsize{9.2}{11.7}\selectfont\color{muted}#4\par}%
+  \endgroup}
+\newcommand{\me}{\textbf{Minghao Liu}}
+\newcommand{\academic}[2]{\par\addvspace{9pt}\textbf{#1}\hfill{\detail #2}\par}
+
+\begin{document}
+\color{ink}
+\fontsize{10.35}{13.1}\selectfont
+{\fontsize{28}{30}\selectfont\bfseries Minghao Liu}\hfill{\sffamily\fontsize{10.3}{12}\selectfont San Jose, CA\sep\href{mailto:mh.liu.cs@gmail.com}{mh.liu.cs@gmail.com}}\par
+\vspace{3pt}
+{\sffamily\fontsize{11.5}{14}\selectfont\bfseries Research Scientist Manager at Accenture}\hfill
+{\sffamily\fontsize{10.3}{12}\selectfont
+\href{https://mikelmh025.github.io/Minghao-web-page/}{Website}\sep
+\href{https://scholar.google.com/citations?user=Th8DIfYAAAAJ&hl=en}{Google Scholar}\sep
+\href{https://github.com/mikelmh025}{GitHub}\sep
+\href{https://www.linkedin.com/in/minghao-liu-mliu40/}{LinkedIn}}\par
+\vspace{10pt}
+My research at Accenture focuses on \textbf{self-improving agents and world models}. I study how agents assess their progress and decide what to try next. In driving simulation, I study how video models represent the effects of those decisions. My earlier work spans 3D graphics and human perception.
+
+\heading{Industry Experience}\vspace{-6pt}
+\role{Accenture \mdseries\textperiodcentered\ Advanced AI}{Mountain View, CA}{Research Scientist Manager}{Jun 2025 -- Present}
+\begin{itemize}
+  \lead{Self-improving agents} Developed a method that uses pairwise comparisons to improve prompts and programs. I am exploring reinforcement learning for agents that plan and run sequences of experiments.
+  \lead{Language model reasoning} Co-developed Confidence Dynamic Gain, a training-free method for selecting answers. Across four models and four math benchmarks, average accuracy rose from 69\kern0pt.2\% with majority voting to 74.6\% (ICML 2026).
+  \lead{World modeling} Built simulation and synthetic data tools for vision-language-action agents. I study how to control video models of driving scenes and detect physical inconsistencies in generated video.
+  \lead{Research leadership} Lead a team of scientists, engineers, and analysts in Mountain View and chair the research committee.
+\end{itemize}
+\role{Meta Reality Labs}{Sausalito, CA}{Research Scientist Intern}{Jun 2023 -- Feb 2024\sep Jun 2024 -- Feb 2025}
+\begin{itemize}
+  \lead{Generative AI for 3D graphics} Studied how to control skin appearance in generative models using a combination of studio captures and everyday photographs.
+  \lead{Controllable face generation} Trained a diffusion model conditioned on measured skin properties and integrated it with a differentiable renderer to generate 2K surface maps (EGSR 2025).
+\end{itemize}
+\role{ByteDance}{Mountain View, CA}{Research Intern}{Jun -- Sep 2021\sep Jun -- Sep 2022}
+\begin{itemize}
+  \lead{3D avatar generation} Used generative models to turn photographs into editable 3D avatars in 2021 (SIGGRAPH Asia 2022).
+  \lead{Neuro-symbolic AI} Returned in 2022 to develop a tagging method for avatar creation. Evaluated its effect on annotation quality in studies with human raters (NeSy 2025).
+\end{itemize}
+{\detail Research collaboration continued between internships and through December 2022.\par}
+
+\heading{Education}
+{\fontsize{11.5}{13}\selectfont\bfseries University of California, Santa Cruz}\par
+\vspace{3pt}
+\textbf{Ph.D.} in Computer Science and Engineering, advised by James Davis\hfill{\detail 2025}\par
+\textbf{M.S.} in Computer Science\hfill{\detail 2020}\par
+\textbf{B.S.} in Computer Science and \textbf{B.A.} in Business Management Economics\hfill{\detail 2019}\par
+
+\heading{Open-Source Research}
+\begin{itemize}
+  \item \href{https://github.com/Accenture/CDG}{\textbf{Confidence Dynamic Gain}} \enspace Code for comparing voting methods on mathematical reasoning tasks.
+  \item \href{https://github.com/mikelmh025/generative_ir}{\textbf{GenIR}} \enspace Image retrieval with multiple rounds of generative visual feedback. \href{https://visual-generative-ir.github.io/}{Project page}
+\end{itemize}
+\typeout{Page 1 depth: \the\pagetotal\space of \the\textheight}
+\newpage
+
+\heading[\href{https://mikelmh025.github.io/Minghao-web-page/pub/}{Full publication list}\quad * Equal contribution]{Selected Publications}
+\group{Reasoning and Human--AI Interaction}
+\paper{https://arxiv.org/abs/2605.25244}
+  {Inference Time Optimization with Confidence Dynamics}{ICML 2026}
+  {Yu Wang, \me, Jiayun Wang, Jinrui Huang, Ankit Shah, Wei Wei}
+\paper{https://proceedings.neurips.cc/paper_files/paper/2025/hash/c87da7d6ba0fb37236df181db9c2b8ff-Abstract-Conference.html}
+  {GenIR: Generative Visual Feedback for Mental Image Retrieval}{NeurIPS 2025}
+  {Diji Yang*, \me*, Chung-Hsiang Lo, Yi Zhang, James Davis}
+\paper{https://arxiv.org/abs/2304.08733}
+  {Human and AI Perceptual Differences in Image Classification Errors}{AAAI 2025 (Oral)}
+  {\me, Jiaheng Wei, Yang Liu, James Davis}
+\paper{https://arxiv.org/abs/2403.04931}
+  {A Survey on Human-AI Collaboration with Large Foundation Models}{ACM TIST (Accepted)}
+  {Vanshika Vats, Marzia Binta Nizam, \me, Ziyuan Wang, Richard Ho, et al.}
+\group{Generative Models and 3D Vision}
+\paper{https://diglib.eg.org/items/f95d7007-d09e-4302-a6db-0a9e952d6713}
+  {Controllable Biophysical Human Faces}{EGSR 2025}
+  {\me, Stéphane Grabli, Sébastien Speierer, Nikolaos Sarafianos, Lukas Bode, Matt Chiang, Christophe Hery, James~Davis, Carlos Aliaga}
+\paper{https://arxiv.org/abs/2211.07818}
+  {AgileAvatar: Stylized 3D Avatar Creation via Cascaded Domain Bridging}{SIGGRAPH Asia 2022}
+  {Shen Sang, Tiancheng Zhi, Guoxian Song, \me, Chunpong Lai, Jing Liu, Xiang Wen, James Davis, Linjie Luo}
+\paper{https://arxiv.org/abs/2101.07524}
+  {DuelGAN: A Duel Between Two Discriminators Stabilizes the GAN Training}{ECCV 2022}
+  {Jiaheng Wei*, \me*, Jiahao Luo, Andrew Zhu, James Davis, Yang Liu}
+\paper{https://proceedings.mlr.press/v284/liu25a.html}
+  {Neurosymbolic Tag-Based Annotation for Interpretable Avatar Creation}{NeSy 2025}
+  {\me, Zeyu Cheng, Shen Sang, Jing Liu, James Davis}
+\paper{https://openaccess.thecvf.com/content/CVPR2022/papers/Luo_How_Much_Does_Input_Data_Type_Impact_Final_Face_Model_CVPR_2022_paper.pdf}
+  {How Much Does Input Data Type Impact Final Face Model Accuracy?}{CVPR 2022 (Oral)}
+  {Jiahao Luo, Fahim Hasan Khan, Issei Mori, Akila de Silva, Eric Sandoval Ruezga, \me, Alex Pang, James Davis}
+\group{Current Manuscript}
+\paper{}
+  {Reward-Free Evolving Agents via Pairwise Validator}{Manuscript}
+  {\me, Yu Wang, Jiayu Wang, Wei Wei}
+
+\heading{Academic Experience}\vspace{-3pt}
+\academic{UC Santa Cruz, VIS Lab \normalfont\textperiodcentered\ Graduate Student Researcher}{Sep 2019 -- Jun 2025}
+\begin{itemize}
+  \item Compared the image classification errors people make with those of AI models. Co-developed GenIR, which lets users refine an image search by giving feedback on generated images.
+  \item Worked with RGB images and LiDAR point clouds for object detection, sensor fusion, and scene understanding in autonomous driving.
+\end{itemize}
+\academic{UC Santa Cruz \normalfont\textperiodcentered\ Undergraduate Research Mentor}{Jan -- Dec 2023}
+\begin{itemize}
+  \item Mentored undergraduate teams studying mathematical reasoning and avatar annotation. One team received a campus research award in 2024.
+\end{itemize}
+\heading{Teaching, Service, and Honors}
+\begin{itemize}
+  \lead{Teaching} Co-taught CMPM 118 at UC Santa Cruz. Served as a teaching assistant for AI, machine learning, computer graphics, and programming courses (2020--2024).
+  \lead{Reviewer} NeurIPS, ICML, ICLR, AAAI, CVPR, ECCV, SIGGRAPH, KDD, and The Web Conference.
+  \lead{Dissertation-Year Fellowship} University of California, Santa Cruz (2024--2025).
+\end{itemize}
+\typeout{Page 2 depth: \the\pagetotal\space of \the\textheight}
+\end{document}
