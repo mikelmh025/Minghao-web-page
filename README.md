@@ -1,12 +1,12 @@
 # Minghao Liu · Research website
 
-[Website](https://mikelmh025.github.io/Minghao-web-page/) · [Publications](https://mikelmh025.github.io/Minghao-web-page/pub/) · [Demos](https://mikelmh025.github.io/Minghao-web-page/projects/) · [Slides](https://mikelmh025.github.io/Minghao-web-page/slides/) · [CV](https://mikelmh025.github.io/Minghao-web-page/cv/)
+[Website](https://mikelmh025.github.io/Minghao-web-page/) · [Publications](https://mikelmh025.github.io/Minghao-web-page/pub/) · [Projects](https://mikelmh025.github.io/Minghao-web-page/projects/) · [Slides](https://mikelmh025.github.io/Minghao-web-page/projects/#slides) · [CV](https://mikelmh025.github.io/Minghao-web-page/cv/)
 
 I work on self-improving AI agents, language model reasoning, and world models. This repository contains my research website and the interactive projects I build in my spare time.
 
 ## Interactive projects
 
-The [projects page](https://mikelmh025.github.io/Minghao-web-page/projects/) brings together the World Model Playground, GenIR Explorer, Reasoning Trace Explorer and computer vision tools. Each demo in [labs](labs/) runs in the browser. The image retrieval example uses a 13-photo gallery. The reasoning examples are synthetic. The playground compares deterministic forecasts against simulated trajectories.
+The [P23 replay](https://mikelmh025.github.io/Minghao-web-page/projects/#world) shows work in progress. The [interactive demos](https://mikelmh025.github.io/Minghao-web-page/projects/#demos) are separate browser implementations created for the website. See [Publications](https://mikelmh025.github.io/Minghao-web-page/pub/) for the original research code and results. Each demo in [labs](labs/) runs in the browser. The image retrieval example uses a 13-photo gallery. The reasoning examples are synthetic. The playground compares deterministic forecasts against simulated trajectories.
 
 ## Explore
 

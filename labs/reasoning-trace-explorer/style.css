@@ -136,3 +136,100 @@ pre{background:var(--paper);border-radius:7px;padding:10px;font-size:12px;white-
   table{font-size:13px}
   th{font-size:11px}
 }
+
+/* Publication view and separate scoring sandbox */
+[hidden]{display:none!important}
+:root{--paper:#fff;--card:#fff;--ink:#1d3731;--border:#d5dfda;--muted:#52645e}
+.wrap{width:min(1060px,91%)}
+nav{min-height:52px}
+.intro{margin:24px 0 17px}
+.intro p{font-size:16px}
+h1{font-size:clamp(29px,4vw,45px);letter-spacing:-.035em;margin:5px 0 7px}
+.studyref{font-size:14px;white-space:nowrap;text-decoration:none}
+.modes,.model-row,.key,.compare,.presets,.sandbox-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.modes{border-bottom:1px solid var(--border);gap:28px}
+.modes button{font-size:16px;border-bottom:2px solid transparent;margin-bottom:-1px;font-weight:500;color:var(--muted);padding:9px 0 11px;scroll-margin-top:8px}
+.modes button[aria-pressed=true]{color:var(--green);border-color:currentColor;font-weight:650}
+.model-row{padding:17px 0}
+#params{margin-left:auto;font-size:14px;color:var(--muted);white-space:pre}
+.model-row select,.compare select{width:auto;margin:0;padding:6px 9px;font-size:14px}
+.findings{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:4%;border-block:1px solid var(--border);padding:24px 0}
+.findings h2{font-size:25px}
+.context,.sourceNote{color:var(--muted);font-size:14px;margin-top:6px}
+.sourceNote{font-size:13px}
+.key,.compare{margin-top:13px;min-height:35px;gap:13px;font-size:14px}
+.key span:first-child{color:#006957}
+.key span+span{color:#a44827}
+.key label,.compare label{font-weight:500;font-size:14px;gap:4px}
+.key label,.compare select{margin-left:auto}
+#paperPlot svg{display:block}
+#paperPlot text{font:12px var(--mono);fill:var(--muted)}
+#gainText,#overall{margin-top:14px;font-size:15px}
+.acc{margin:7px 0 0}
+.acc td,.acc th{padding:9px 5px;white-space:nowrap}
+.acc tbody tr:last-child{font-weight:600;background:#f1f7f4}
+.acc td:nth-child(3){font-weight:600;color:var(--green)}
+.bridge{margin:23px 0;font-size:16px;max-width:82ch}
+.sandbox-row{justify-content:space-between;margin:16px 0;font-size:15px;color:var(--muted);gap:6px}
+.sandbox-row p{max-width:76ch}
+#dataButton{border:0;padding:5px 0;background:none}
+.problem{padding:15px 0;gap:12px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+#question{font-size:23px;max-width:none}
+#results div,#results div+div{padding:12px 14px;background:#f3f5f4;border-radius:5px;color:var(--ink);position:relative}
+#results strong{font-size:29px}
+#results small{font-size:13px;position:absolute;bottom:34px;right:14px;font-weight:600}
+#results div[data-match=true]{color:#065849;background:#e1f1e9}
+#results div[data-match=false]{color:#8d3619;background:#fbeddf}
+#results:has(.long) small{position:static}
+#samples button{border-radius:4px}
+.presets{font-size:13px;color:var(--muted);gap:0 16px}
+.presets button{font-size:13px;font-weight:500;color:var(--muted)}
+.presets button[aria-pressed=true]{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.settings{border:0;border-bottom:1px solid var(--border);padding:6px 0 15px;border-radius:0}
+.controls{grid-template-columns:1.2fr 1fr 1fr auto;gap:24px;margin-top:4px;align-items:end}
+.controls select{padding:7px;margin-top:4px;font-size:14px}
+.controls label{font-size:14px}
+.workbench{margin:20px 0;gap:3%;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.workbench section{padding:0;border:none}
+#chart{margin-top:9px;height:218px}
+#rows{max-height:302px}
+td.winner{color:var(--ink);font-weight:700}
+#method{padding:23px 0 0;border-top:1px solid var(--border);margin:22px 0}
+#method p{max-width:90ch}
+#verdict{color:var(--muted);font-size:14px}
+.bar,#samples{flex-wrap:wrap}
+@media(max-width:900px){
+.findings,.workbench{grid-template-columns:minmax(0,1fr);gap:26px}
+.findings section+section,.workbench .list{border-top:1px solid var(--border);padding-top:20px}
+.controls{grid-template-columns:1fr 1fr;gap:10px 16px}
+#results small{position:static;display:block;font-size:12px}
+.problem{grid-template-columns:minmax(0,1fr)}
+#question{font-size:21px}
+.sandbox-row{font-size:14px}
+#reset{justify-self:start}
+}
+@media(max-width:600px){
+.intro{margin:18px 0 10px;gap:4px}
+.intro p{font-size:15px}
+.model-row{gap:7px 12px;padding:14px 0}
+#params{width:100%;margin:0}
+.findings{padding:18px 0}
+.compare label,.key label,.key span,.compare select{font-size:13px}
+.key,.compare{gap:7px}
+.acc td,.acc th{padding:8px 2px;font-size:12px}
+.acc th{font-size:11px}
+.acc td:first-child,.acc th:first-child{max-width:none}
+.modes{gap:18px}
+.modes button{font-size:15px}
+#results div,#results div+div{padding:10px}
+#results small{font-weight:600}
+.controls{grid-template-columns:1fr 1fr;gap:5px 12px}
+.controls>div:first-child{grid-column:1/-1}
+.controls label,.controls select{font-size:13px}
+.controls>div{min-width:0}
+.presets{gap:0 9px}
+.presets span{width:100%}
+.presets button{font-size:12px}
+#samples button{font-size:12px}
+#method .steps{grid-template-columns:1fr}
+}

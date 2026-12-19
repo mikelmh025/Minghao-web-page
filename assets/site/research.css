@@ -218,7 +218,6 @@ html:has(#viewer[open]) { overflow: hidden }
   .mast nav a{padding-block:16px}
 }
 @media(max-width:340px){
-  .mast nav{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:0;font-size:13px}
-  .mast nav a,.mast nav a:last-child{display:block;padding:9px 0}
+  .mast nav{font-size:11px;gap:3px}
 }
 .demos .slide-title { font: 600 21px/1.35 var(--sans); margin: 10px 0 3px; letter-spacing: -.018em }

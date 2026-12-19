@@ -1,19 +1,27 @@
 ---
 layout: research
-title: Demos
+title: Projects
 permalink: /projects/
-redirect_from: [/demos/]
-description: Replay a world model forecast, explore reasoning traces and follow a visual search through ten rounds of feedback.
+description: Explore work in progress, interactive demos, technical slides, earlier projects and games.
 ---
 <link rel="stylesheet" href="{{ '/assets/site/projects.css' | relative_url }}">
 <div class="wrap inner folio">
-  <div class="heading"><h1>Research demos</h1><a href="{{ '/slides/' | relative_url }}">Interactive slides {% include icon.html name="arrow" %}</a></div>
+  <div class="heading"><h1>Projects</h1><a href="https://github.com/mikelmh025">GitHub {% include icon.html name="arrow" %}</a></div>
+  <div class="demo-index" role="navigation" aria-label="Project categories">
+    <a href="#ongoing" aria-label="Work in progress"><span>Work in progress</span><span class="short">Ongoing</span></a>
+    <a href="#demos" aria-label="Interactive demos"><span>Interactive demos</span><span class="short">Demos</span></a>
+    <a href="#slides">Slides</a>
+    <a href="#independent" aria-label="Earlier projects"><span>Earlier projects</span><span class="short">Archive</span></a>
+    <a href="#games">Games</a>
+  </div>
+  <section class="collection" id="ongoing" aria-labelledby="ongoing-title">
+    <h2 id="ongoing-title">Work in progress</h2>
   <section class="paired" id="world">
     <div>
-      <small class="venue">Code world model · P23</small>
-      <h2>Will the ball still bounce?</h2>
-      <p>My program predicts two seconds of motion from 16 video frames. With the same launch, the ball bounces off the original barrier and misses the shifted one.</p>
-      <p>Switch from Shifted to Removed. Why does the simulated path stay the same?</p>
+      <small class="venue">P23 · Work in progress</small>
+      <h2>Counterfactual motion prediction</h2>
+      <p>I’m building a code-based world model that predicts two seconds of motion from 16 video frames. Here I keep the launch fixed and change the position of a barrier.</p>
+      <p>Compare the recorded forecasts with the simulator. The ball bounces off the original barrier and misses the shifted one.</p>
       <div class="links"><a href="{{ '/assets/research/p23.mp4' | relative_url }}">Video (9 s)</a><a href="{{ '/decks/world-models.html' | relative_url }}#p23">Method &amp; slides</a></div>
     </div>
     <figure>
@@ -27,75 +35,111 @@ description: Replay a world model forecast, explore reasoning traces and follow 
   </section>
   <script defer src="{{ '/decks/p23.js' | relative_url }}"></script>
   <script defer src="{{ '/assets/site/paired.js' | relative_url }}"></script>
-  <article class="project" id="reasoning">
-    <a class="plate" href="{{ '/labs/reasoning-trace-explorer/' | relative_url }}">
-      <div class="vote-fig" role="img" aria-label="Synthetic stationery example. Three votes for 26 cents and two for 13 cents. CDG picks 13 cents.">
-        <div><small>Majority vote</small><strong>26¢</strong><span>3 of 5 votes</span></div>
-        <div><small>CDG</small><strong>13¢</strong><span>β = 3</span></div>
-      </div>
-    </a>
-    <div><span class="venue">Confidence Dynamic Gain · ICML 2026</span>
-    <h3><a href="{{ '/labs/reasoning-trace-explorer/' | relative_url }}">When should a minority answer win?</a></h3>
-    <p>Three of five solutions overestimate the price of a pen. Change the weight on rising confidence to flip the vote. The explorer uses three synthetic examples, including one where CDG fails.</p>
-    <div class="links"><a href="{{ '/labs/reasoning-trace-explorer/' | relative_url }}">Compare votes {% include icon.html name="arrow" %}</a><a href="https://arxiv.org/abs/2605.25244">Paper</a><a href="https://github.com/Accenture/CDG">Research code</a><a href="https://github.com/mikelmh025/reasoning-trace-explorer">Demo code</a></div></div>
-  </article>
-  <article class="project" id="genir">
-    <a class="filmstrip plate" href="{{ '/labs/genir-explorer/' | relative_url }}#suitcase">
-      {% assign ranks = '2,1,2' | split: ',' %}
-      {% assign rounds = '0,1,6' | split: ',' %}
-      {% for round in rounds %}<figure><img src="{{ '/labs/genir-explorer/assets/560752-' | relative_url }}{{ round }}.jpg" alt="Generated query at round {{ round }}" width="256" height="256"><figcaption>Round {{ round }}<br><strong>Rank {{ ranks[forloop.index0] }}</strong></figcaption></figure>{% endfor %}
-    </a>
-    <div><span class="venue">GenIR · NeurIPS 2025</span>
-    <h3><a href="{{ '/labs/genir-explorer/' | relative_url }}#suitcase">Does more feedback always improve retrieval?</a></h3>
-    <p>The target photo of a cat in a suitcase reaches first place after one correction, then slips to second in round six. Replay a recorded search with rankings recomputed on 13 photos.</p>
-    <div class="links"><a href="{{ '/labs/genir-explorer/' | relative_url }}#suitcase">Replay search {% include icon.html name="arrow" %}</a><a href="https://arxiv.org/abs/2506.06220">Paper</a><a href="https://github.com/mikelmh025/generative_ir">Research code</a><a href="https://github.com/mikelmh025/genir-explorer">Demo code</a></div></div>
-  </article>
-  <h2>Teaching examples &amp; tools</h2>
+  </section>
+  <section class="collection" id="demos" aria-labelledby="demos-title">
+    <h2 id="demos-title">Interactive demos</h2>
+    <p class="demo-note">These browser demos were built separately for this site. For the original methods, code and results, see <a href="{{ '/pub/' | relative_url }}">Publications</a>.</p>
+    <article class="project" id="reasoning">
+      <a class="plate" href="{{ '/labs/reasoning-trace-explorer/' | relative_url }}"><figure><img src="{{ '/assets/research/traces.png' | relative_url }}" width="992" height="400" alt="Mean confidence of correct and incorrect traces on AIME 2025"><figcaption>CDG paper · Fig. 2 (detail)</figcaption></figure></a>
+      <div><span class="venue">Interactive reading guide</span>
+      <h3><a href="{{ '/labs/reasoning-trace-explorer/' | relative_url }}">Reasoning Trace Explorer</a></h3>
+      <p>Compare confidence curves for four models and inspect the published voting results. A separate sandbox shows how CDG combines votes on synthetic traces.</p>
+      <div class="links"><a href="{{ '/labs/reasoning-trace-explorer/' | relative_url }}">Explore results {% include icon.html name="arrow" %}</a><a href="{{ '/labs/reasoning-trace-explorer/' | relative_url }}#voting">Voting sandbox</a><a href="https://arxiv.org/abs/2605.25244">Paper</a><a href="https://github.com/mikelmh025/reasoning-trace-explorer">Demo source</a></div></div>
+    </article>
+    <article class="project" id="genir">
+      <a class="plate samples" href="{{ '/labs/genir-explorer/' | relative_url }}" aria-label="Open the visual search replay">
+      {% assign rounds = '0,3,10' | split: ',' %}
+      {% for round in rounds %}<figure><img src="{{ '/labs/genir-explorer/assets/503420-' | relative_url }}{{ round }}.jpg" alt="Generated search query at round {{ round }}" width="256" height="256"><figcaption>Round {{ round }}</figcaption></figure>{% endfor %}
+      </a>
+      <div><span class="venue">Recorded examples</span>
+      <h3><a href="{{ '/labs/genir-explorer/' | relative_url }}">GenIR Explorer</a></h3>
+      <p>Follow three recorded searches from the public GenIR dataset. The viewer uses a separate 13-photo gallery to illustrate how rankings change as a query evolves.</p>
+      <div class="links"><a href="{{ '/labs/genir-explorer/' | relative_url }}">Replay a search {% include icon.html name="arrow" %}</a><a href="https://github.com/mikelmh025/genir-explorer">Demo source</a><a href="https://visual-generative-ir.github.io/">Original project</a></div></div>
+    </article>
+    <article class="project" id="low">
+      <a class="plate" href="{{ '/labs/chaingan/' | relative_url }}"><img src="{{ '/assets/research/low-small.jpg' | relative_url }}" width="481" height="280" alt="Low-light and enhanced bicycles in the published figure"></a>
+      <div><span class="venue">Figure viewer</span><h3>Low-light image comparison</h3>
+      <p>Slide between panels from Figure 2 of the ChainGAN paper. The viewer displays published images, with a reference photograph for each scene.</p>
+      <div class="links"><a href="{{ '/labs/chaingan/' | relative_url }}">Compare panels {% include icon.html name="arrow" %}</a><a href="https://ieeexplore.ieee.org/document/9956704">Original paper</a></div></div>
+    </article>
   <article class="project" id="playground">
     <a class="plate" href="{{ '/labs/world-model-playground/' | relative_url }}"><img loading="lazy" src="{{ '/assets/site/world-frame.svg' | relative_url }}" width="804" height="474" alt="Two trajectories for the same launch with different barrier positions"></a>
     <div><h3>World Model Playground</h3>
-    <p>Move a barrier and find the first frame where two paths diverge. These three teaching scenes use hand-coded physics. The P23 model forecasts are in the <a href="#world">replay above</a>.</p>
+    <p>Move a barrier and find the first frame where two paths diverge. These three scenes use hand-coded physics. For the recorded model forecasts, see <a href="#world">P23</a>.</p>
     <div class="links"><a href="{{ '/labs/world-model-playground/' | relative_url }}">Move the barrier {% include icon.html name="arrow" %}</a><a href="https://github.com/mikelmh025/world-model-playground">Demo code</a></div></div>
   </article>
-  <div class="pair labs">
-    <article id="blend">
-      <a class="plate-link lake" href="{{ '/labs/blending/' | relative_url }}" aria-label="Try the image blending lab"><canvas width="960" height="576" id="lake"></canvas></a>
-      <small>Image processing · Laplacian pyramids</small>
-      <h3>Image Blending Lab</h3>
-      <p>Slide the seam between dusk and night. Compare a direct cut with a multiscale blend, or try your own photos.</p>
-      <div class="links"><a href="{{ '/labs/blending/' | relative_url }}">Blend images {% include icon.html name="arrow" %}</a><a href="https://github.com/mikelmh025/LPB">Python</a></div>
+  </section>
+  <section class="collection" id="slides" aria-labelledby="slides-title">
+    <h2 id="slides-title">Slides</h2>
+    {% include demos.html %}
+  </section>
+  <section class="collection" id="independent" aria-labelledby="independent-title">
+    <h2 id="independent-title">Earlier projects</h2>
+    <article class="project" id="annotation">
+      <figure class="sample-task plate">
+        <figcaption>Find the coral shapes</figcaption>
+        <div role="group" aria-label="Choose the two coral shapes">
+          <button type="button" aria-label="Coral square" aria-pressed="false"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="#ef7555" transform="rotate(12 60 60)"><rect x="24" y="24" width="72" height="72" rx="9"/></g></svg></button>
+          <button type="button" aria-label="Teal triangle" aria-pressed="false"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="#188a82" transform="rotate(-12 60 60)"><path d="M60 16 105 98H15Z"/></g></svg></button>
+          <button type="button" aria-label="Gold circle" aria-pressed="false"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="#eeb52c" transform="rotate(0 60 60)"><circle cx="60" cy="60" r="38"/></g></svg></button>
+          <button type="button" aria-label="Teal circle" aria-pressed="false"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="#188a82" transform="rotate(0 60 60)"><circle cx="60" cy="60" r="38"/></g></svg></button>
+          <button type="button" aria-label="Coral triangle" aria-pressed="false"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="#ef7555" transform="rotate(10 60 60)"><path d="M60 16 105 98H15Z"/></g></svg></button>
+          <button type="button" aria-label="Gold square" aria-pressed="false"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="#eeb52c" transform="rotate(-12 60 60)"><rect x="24" y="24" width="72" height="72" rx="9"/></g></svg></button>
+        </div>
+        <output aria-live="polite">Select two shapes</output>
+      </figure>
+      <div><span class="venue">2025 · HTML</span>
+      <h3><a href="https://github.com/mikelmh025/Mturk_annotation_page">Image annotation for Mechanical Turk</a></h3>
+      <p>Templates for collecting single and multiple selections across a set of images. Try the sample task or open the full annotation flow.</p>
+      <div class="links"><a href="https://github.com/mikelmh025/Mturk_annotation_page">GitHub</a><a href="{{ '/labs/annotation/turk_qualification_check_page.html' | relative_url }}">Single choice</a><a href="{{ '/labs/annotation/annotation.html' | relative_url }}">Multiple choice</a></div></div>
     </article>
-    <article id="low">
-      <a class="plate-link" href="{{ '/labs/chaingan/' | relative_url }}"><img loading="lazy" src="{{ '/assets/research/low-small.jpg' | relative_url }}" width="481" height="280" alt="Low-light and enhanced views of the same bicycles"></a>
-      <small>Image enhancement · ICPR 2022</small>
-      <h3>ChainGAN in low light</h3>
-      <p>Compare eight scenes from the paper. Move a divider between two methods and use the reference to check details in shadow.</p>
-      <div class="links"><a href="{{ '/labs/chaingan/' | relative_url }}">Compare results {% include icon.html name="arrow" %}</a><a href="https://ieeexplore.ieee.org/document/9956704">Paper</a></div>
-    </article>
-  </div>
-  <section class="study" id="balance">
-    <div><small>PyTorch · Interactive</small>
-      <h2>How long is the tail?</h2>
-      <p>Start with 5,000 images in each of ten classes. Adjust the ratio of the last class to the first, then use the same <code>imbalance_factor</code> in a training run.</p>
-      <div class="links"><a href="https://github.com/mikelmh025/vision_framework">Training code</a><a href="https://github.com/mikelmh025/vision_framework/blob/main/datasets.py">Sampler</a></div>
-    </div>
+    <article class="project" id="vision">
+      <div id="balance" class="plate">
     <div class="balance">
-      <label for="ratio">Class ratio <output id="ratioLabel" for="ratio"></output></label>
+      <label for="ratio">Last / first class <output id="ratioLabel" for="ratio"></output></label>
       <input id="ratio" type="range" min="1" max="100" step="1" value="10">
       <div id="bars" role="img" aria-label="Examples per class"></div>
       <small id="total" aria-live="polite"></small>
       <noscript>Enable JavaScript to adjust the class ratio.</noscript>
     </div>
+      </div>
+      <div><span class="venue">2023 · PyTorch</span>
+      <h3><a href="https://github.com/mikelmh025/vision_framework">Image classification in PyTorch</a></h3>
+      <p>A training framework for CIFAR-10 and Clothing1M++. Move the slider to see how a long-tailed sampler changes the number of images in each class.</p>
+      <div class="links"><a href="https://github.com/mikelmh025/vision_framework">GitHub</a><a href="https://github.com/mikelmh025/vision_framework/blob/main/datasets.py">Sampler</a></div></div>
+    </article>
+    <article class="project" id="blend">
+      <a class="plate" href="{{ '/assets/site/lpb-example.png' | relative_url }}"><figure><img loading="lazy" width="2304" height="1076" src="{{ '/assets/site/lpb-example.png' | relative_url }}" alt="Original comparison between a pyramid blend and the baseline"><figcaption>Pyramid blend (left) and baseline (right)</figcaption></figure></a>
+      <div><span class="venue">2021 · Python</span>
+      <h3><a href="https://github.com/mikelmh025/LPB">Laplacian pyramid blending</a></h3>
+      <p>Blend two images at multiple scales to soften seams. Compare the original outputs or try the technique on your own photos in the browser.</p>
+      <div class="links"><a href="https://github.com/mikelmh025/LPB">GitHub</a><a href="https://github.com/mikelmh025/LPB/tree/main/vsBaseline">Original comparisons</a><a href="{{ '/labs/blending/' | relative_url }}">Browser demo</a></div></div>
+    </article>
   </section>
-  <div class="extra">
-    <h3>Image annotation</h3>
-    <p>Label a set of images and export responses as JSON. <a href="{{ '/labs/annotation/annotation.html' | relative_url }}">Multiple choice</a> · <a href="{{ '/labs/annotation/turk_qualification_check_page.html' | relative_url }}">Single choice</a> · <a href="https://github.com/mikelmh025/Mturk_annotation_page">Code</a></p>
-    <h2>Side projects</h2>
-    <p><a href="https://mikelmh025.github.io/meowdoku-solver/">Meowdoku Solver</a> · Paste a screenshot and replay the deductions. <a href="https://github.com/mikelmh025/meowdoku-solver">Code</a></p>
-    <p><a href="{{ '/arcade/arcade.html' | relative_url }}">The Arcade</a> · 31 browser games, including Echo Hunter and Star Forge.</p>
-  </div>
+  <section class="collection" id="games" aria-labelledby="games-title">
+    <h2 id="games-title">Games</h2>
+    <div class="games-grid">
+      <article>
+        <a class="game-cover" href="https://mikelmh025.github.io/meowdoku-solver/"><img src="{{ '/assets/site/meowdoku.svg' | relative_url }}" width="800" height="356" alt="Five colored regions before and after solving the five-by-five cat puzzle"></a>
+        <h3><a href="https://mikelmh025.github.io/meowdoku-solver/">Meowdoku Solver</a></h3>
+        <p>Place one cat in each row, column and region. Cats can’t touch, even diagonally. Try a puzzle or paste a screenshot and step through the deductions.</p>
+        <div class="links"><a href="https://mikelmh025.github.io/meowdoku-solver/">Play or solve {% include icon.html name="arrow" %}</a><a href="https://github.com/mikelmh025/meowdoku-solver">GitHub</a></div>
+      </article>
+      <article>
+        <a class="game-cover" href="{{ '/arcade/arcade.html' | relative_url }}"><img loading="lazy" src="{{ '/assets/site/slides-arcade.png' | relative_url }}" width="700" height="436" alt="The Arcade game library"></a>
+        <h3><a href="{{ '/arcade/arcade.html' | relative_url }}">The Arcade</a></h3>
+        <p>31 browser games. Navigate by sound, guide an ant colony or send a planet into orbit. Game progress stays in your browser.</p>
+        <div class="links"><a href="{{ '/arcade/arcade.html' | relative_url }}">Browse all games {% include icon.html name="arrow" %}</a></div>
+      </article>
+    </div>
+    <h3 class="pick-title">From the arcade</h3>
+    <div class="game-picks">
+      <a href="{{ '/arcade/games/echo-hunter/index.html' | relative_url }}"><canvas width="288" height="288" data-game="echo-hunter" aria-hidden="true"></canvas>Echo Hunter</a>
+      <a href="{{ '/arcade/games/ant-empire/index.html' | relative_url }}"><canvas width="288" height="288" data-game="ant-empire" aria-hidden="true"></canvas>Ant Empire</a>
+      <a href="{{ '/arcade/games/star-forge/index.html' | relative_url }}"><canvas width="288" height="288" data-game="star-forge" aria-hidden="true"></canvas>Star Forge</a>
+    </div>
+  </section>
+  <script defer src="{{ '/assets/site/game-picks.js' | relative_url }}"></script>
 </div>
+<script src="{{ '/assets/site/collections.js' | relative_url }}"></script>
 <script defer src="{{ '/assets/site/balance.js' | relative_url }}"></script>
-<script defer src="{{ '/labs/blending/landscape.js' | relative_url }}"></script>
-<script defer src="{{ '/labs/blending/pyramid.js' | relative_url }}"></script>
-<script defer src="{{ '/assets/site/lake.js' | relative_url }}"></script>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Explore how changing confidence along a trace affects answer selection. An interactive companion to the ICML 2026 paper on Confidence Dynamic Gain.">
+  <meta name="description" content="Read the published CDG results and explore voting on separate synthetic examples.">
   <title>Reasoning Trace Explorer · Minghao Liu</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="scoring.js"></script>
@@ -13,7 +13,7 @@
 <body>
   <header>
     <nav class="wrap" aria-label="Project">
-      <a class="brand" href="../../projects/">
+      <a class="brand" href="../../projects/#demos">
         <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
           <rect width="32" height="32" rx="9" fill="currentColor"/>
           <path d="M5 21l7-9 7 6 8-11" stroke="#fbf8e9" stroke-width="2.25" fill="none"/>
@@ -27,13 +27,56 @@
   <main class="wrap">
     <div class="intro">
       <div>
-        <div class="eyebrow">Answer selection &nbsp; / &nbsp; ICML 2026</div>
+        <div class="eyebrow">Interactive demo</div>
         <h1>Reasoning Trace Explorer</h1>
-        <p>Can a change in confidence outweigh the most popular answer?</p>
+        <p>How does confidence change as a model reasons toward an answer?</p>
       </div>
-      <button id="dataButton" class="outline">Import or export JSON</button>
+      <a class="studyref" href="https://github.com/Accenture/CDG">Original research code ↗</a>
     </div>
     <noscript>Enable JavaScript to calculate votes and display the charts locally.</noscript>
+    <div class="modes" role="group" aria-label="Explorer view">
+      <button id="evidenceButton" aria-pressed="true" aria-controls="evidence">Paper results</button>
+      <button id="votingButton" aria-pressed="false" aria-controls="voting">Voting sandbox</button>
+    </div>
+    <section id="evidence" aria-label="Published aggregate results">
+      <div class="model-row"><label for="model">Model</label>
+        <select id="model"><option>DeepSeek-R1-8B</option><option>Gemma-3-27B</option><option>QwQ-32B</option><option>gpt-oss-20B</option></select>
+        <span id="params"></span>
+      </div>
+      <div class="findings">
+        <section>
+          <h2>Confidence along a solution</h2>
+          <p class="context">AIME 2025 · 30 questions · 512 traces per question</p>
+          <div class="key"><span>● Correct</span><span>■ Incorrect</span><label><input type="checkbox" id="spread"> Show error bars</label></div>
+          <div id="paperPlot" role="img"></div>
+          <div class="axis">Position in trace · 10 equal bins</div>
+          <p id="gainText" aria-live="polite"></p>
+          <p class="sourceNote">Group means and error bars are approximate, read from <a href="https://arxiv.org/pdf/2605.25244#page=4">Fig. 2</a>. Mean gains come from <a href="https://arxiv.org/pdf/2605.25244#page=19">Table 5</a>.</p>
+        </section>
+        <section>
+          <h2>Answer accuracy</h2>
+          <p class="context">Percentage correct for the selected model</p>
+          <div class="compare"><label for="baseline">Compare CDG with</label>
+          <select id="baseline">
+            <option value="1">Majority vote</option><option value="2">DeepConf-Mean</option><option value="3">DeepConf-Tail</option>
+            <option value="4">CDG with α = 1</option><option value="5">CDG with β = 0</option><option value="0">Pass@1</option>
+          </select></div>
+          <table class="acc" aria-label="Benchmark accuracy in percent">
+            <thead><tr><th>Benchmark</th><th id="baseName">Majority</th><th>CDG</th><th>Δ (pp)</th></tr></thead>
+            <tbody id="measurements"></tbody>
+          </table>
+          <p id="overall" aria-live="polite"></p>
+          <p class="sourceNote">Reported means from <a href="https://arxiv.org/pdf/2605.25244#page=6">Table 1</a>. Differences are in percentage points.</p>
+        </section>
+      </div>
+      <div class="bridge"><p>CDG rewards traces that gain confidence, then combines scores for traces that reach the same answer.</p>
+      <button id="tryVote">Try the voting rule on synthetic traces →</button></div>
+    </section>
+    <section id="voting" hidden aria-label="Illustrative voting">
+    <div class="sandbox-row">
+      <p>Built-in problems and confidence values are synthetic. Use the controls to test the rule on these examples.</p>
+      <button id="dataButton" class="outline">Import / export JSON</button>
+    </div>
     <div class="bar">
       <div id="samples" role="group" aria-label="Choose a question"></div>
       <div id="source"></div>
@@ -44,33 +87,21 @@
         <button id="reveal" aria-expanded="false" aria-controls="solution">Check answer</button>
       </div>
       <section id="results" aria-label="Selected answers" aria-live="polite" aria-atomic="true">
-        <div><h3>Majority vote</h3><strong id="majority"></strong><span id="count"></span></div>
-        <div><h3>CDG vote</h3><strong id="cdg"></strong><span id="score"></span></div>
+        <div><h3>Majority vote</h3><small id="majorityMark" hidden></small><strong id="majority"></strong><span id="count"></span></div>
+        <div><h3>CDG vote</h3><small id="cdgMark" hidden></small><strong id="cdg"></strong><span id="score"></span></div>
       </section>
       <div id="solution" hidden></div>
     </article>
-    <div class="workbench">
-      <section class="plot">
-        <div class="row"><h2>Confidence over time</h2><span id="traceLabel"></span></div>
-        <div id="chart"></div>
-        <div class="axis">Position in trace</div>
-        <div id="detail"></div>
-      </section>
-      <section class="list">
-        <div class="row"><h2>Traces</h2><button id="all">Include all</button></div>
-        <p>Select a row to inspect it. Uncheck a trace to remove its vote.</p>
-        <div class="columns muted" aria-hidden="true"><span></span><span>Trace</span><span>Answer</span><span>Gain</span><span>Score</span></div>
-        <div id="rows"></div>
-        <p id="active" role="status"></p>
-      </section>
-    </div>
-    <section class="settings">
-      <div class="row"><h2>Voting controls</h2><button id="reset">Reset settings</button></div>
+    <section class="settings" aria-label="Voting controls">
+      <div class="presets"><span>Paper settings</span>
+        <button id="light">Gemma / QwQ · β = 3</button>
+        <button id="heavy">DeepSeek / gpt-oss · β = 10</button>
+      </div>
       <div class="controls">
         <div>
           <label for="beta">Gain weight β <output for="beta" id="betaValue"></output></label>
           <input type="range" min="0" max="30" step="1" value="3" id="beta">
-          <p>Try zero to remove the effect of gain.</p>
+
         </div>
         <div>
           <label for="alpha">Vote exponent α</label>
@@ -80,7 +111,7 @@
           </select>
         </div>
         <div>
-          <label for="window">Head and tail window P</label>
+          <label for="window">Window size P</label>
           <select id="window">
             <option value="10">First and last 10%</option>
             <option value="20">First and last 20%</option>
@@ -89,7 +120,25 @@
             <option value="50">First and last 50%</option>
           </select>
         </div>
+        <button id="reset">Reset settings</button>
       </div>
+    </section>
+    <div class="workbench">
+      <section class="plot">
+        <div class="row"><h2>Confidence by position</h2><span id="traceLabel"></span></div>
+        <div id="chart"></div>
+        <div class="axis">Position in trace</div>
+        <div id="detail"></div>
+      </section>
+      <section class="list">
+        <div class="row"><h2>Traces</h2><button id="all">Include all</button></div>
+        <p>Select a trace to inspect it. Uncheck it to exclude its vote.</p>
+        <div class="columns muted" aria-hidden="true"><span></span><span>Trace</span><span>Answer</span><span>Gain</span><span>Score</span></div>
+        <div id="rows"></div>
+        <p id="active" role="status"></p>
+      </section>
+    </div>
+    <section class="breakdown" aria-label="Answer scores">
       <div class="tablewrap">
         <table>
           <caption>Answer scores</caption>
@@ -99,19 +148,20 @@
       </div>
       <p id="verdict"></p>
     </section>
+    </section>
     <section id="method">
       <h2>How Confidence Dynamic Gain works</h2>
-      <p>Each trace is one candidate solution. The paper measures confidence at each token by averaging the negative log probabilities of the 20 most likely next tokens. Larger values indicate a more concentrated prediction. The inputs here are already scored.</p>
+      <p>At each position, confidence is the mean negative log probability of the 20 most likely next tokens (Eq. 2). Figure 2 groups traces by correctness for analysis. The vote uses only candidate answers and confidence sequences.</p>
       <div class="steps">
-        <div><h3>1 &nbsp; Measure the change</h3><p>Gain is the average at the tail minus the average at the head. The shaded areas show which positions count.</p></div>
-        <div><h3>2 &nbsp; Score each trace</h3><p>Add β times the gain to the mean confidence across the whole trace. A negative gain lowers the score.</p></div>
-        <div><h3>3 &nbsp; Group by answer</h3><p>Multiply each group’s mean trace score by its vote count raised to α. The highest score wins. Exact ties go to the first active answer in input order.</p></div>
+        <div><h3>1 &nbsp; Measure the change</h3><p>ΔC = mean(tail) − mean(head). The paper compares the last and first 10% of token positions (Eq. 6).</p></div>
+        <div><h3>2 &nbsp; Score each trace</h3><p>s = mean(C) + β × ΔC. The full trace sets the baseline. The gain adjusts it up or down (Eq. 7).</p></div>
+        <div><h3>3 &nbsp; Group by answer</h3><p>R(a) = count(a)ᵅ × mean(s for a). The highest score wins (Eq. 8). The demo breaks exact ties by first appearance.</p></div>
       </div>
-      <p>Confidence scores are signals about the model’s predictions. A confident model can still make a mistake. The built-in traces use invented values to illustrate the rules. The paper reports benchmark results separately in <a href="https://arxiv.org/pdf/2605.25244#page=6">Table 1</a>.</p>
+      <p>A positive gain alone does not guarantee a correct answer. Setting β to zero removes the gain term, while mean confidence and vote count still affect the score. The paper reports benchmark results separately in <a href="https://arxiv.org/pdf/2605.25244#page=6">Table 1</a>.</p>
       <p>See <a href="https://arxiv.org/pdf/2605.25244#page=3">Wang, Liu et al., ICML 2026</a> and the authors’ <a href="https://github.com/Accenture/CDG/blob/40ce40c7b1084187fe799f9fbb52a2ab4e4e6ffb/scripts/eval/exp_voting_methods.py#L101-L154">voting code</a>. The defaults follow the <a href="https://github.com/Accenture/CDG/blob/40ce40c7b1084187fe799f9fbb52a2ab4e4e6ffb/scripts/eval/config.py#L82-L90">Gemma and QwQ settings</a>.</p>
     </section>
   </main>
-  <footer class="wrap"><a href="../../projects/">Minghao Liu</a> · All calculations run in this tab.</footer>
+  <footer class="wrap"><a href="../../projects/#demos">Minghao Liu</a> · All calculations run in this tab.</footer>
   <dialog id="dataDialog" aria-labelledby="dataTitle">
     <div class="row"><h2 id="dataTitle">Your trace data</h2><button id="close">Close</button></div>
     <p>Download the current question with its votes and settings, or open a JSON file to replace it. Your file stays on this device.</p>
