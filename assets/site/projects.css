@@ -1,12 +1,8 @@
 .folio .feature,.folio .study{display:grid;grid-template-columns:4fr 5fr;align-items:center;gap:5%;padding:36px 0;border-bottom:1px solid var(--rule)}
 .folio .feature{padding:30px;background:#eff5f1;border:0;border-radius:12px}
 .folio h2{margin:7px 0 10px;font-size:clamp(26px,3vw,34px)}
-.folio .feature h2{font-size:clamp(30px,3.4vw,40px)}
-.folio .feature video{display:block;width:100%;border-radius:5px;background:#12241f}
-.folio figcaption{margin-top:8px;font-size:13px}
 .folio section>div>small:first-child{color:var(--green);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.09em}
 .folio .launch{display:inline-block;background:var(--green);color:#fff;padding:9px 16px;border-radius:6px;margin-top:7px;font-size:15px}
-.folio .study img{max-height:205px;object-fit:contain}
 .folio .balance{padding:20px 14px;background:var(--tint);border-radius:10px;font-variant-numeric:tabular-nums}
 .balance label{display:flex;justify-content:space-between;font-weight:600}
 .balance input{width:100%;margin:10px 0 0;accent-color:var(--green)}
@@ -15,11 +11,31 @@
 #bars span{position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%)}
 #bars div:last-child{background:#b86d31}
 .folio>h2{margin-top:38px}
-.folio .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:22px 0 34px}
-.tools article{display:flex;flex-direction:column;border-top:2px solid var(--green);padding-top:16px}
-.tools article>a{margin-top:auto;font-size:15px}
 .folio .more{border-top:1px solid var(--rule);padding-top:20px}
 @media(max-width:960px){#bars div{font-size:10px}}
-@media(max-width:790px){.folio .feature,.folio .study,.folio .tools{grid-template-columns:1fr;gap:24px}.folio .feature{padding:20px}.folio .study{padding:26px 0}.folio .heading{margin-bottom:20px}}
+@media(max-width:790px){.folio .feature,.folio .study{grid-template-columns:1fr;gap:24px}.folio .feature{padding:20px}.folio .study{padding:26px 0}.folio .heading{margin-bottom:20px}}
 @media(max-width:470px){#bars{gap:2px}#bars div{font-size:9px}.folio .balance{padding:15px 6px}}
 @media(max-width:370px){#bars div:nth-child(even):not(:last-child){font-size:0}}
+.folio .feature{grid-template-columns:4fr 5.6fr;padding:30px;gap:32px}
+.folio .feature h2{font-size:clamp(36px,4.2vw,47px)}
+.folio .further{display:block;font-size:14px;margin-top:12px}
+.folio .plate-link{display:block;overflow:hidden;border-radius:8px;text-decoration:none}
+.folio .plate-link:hover{box-shadow:0 0 0 2px var(--green)}
+.folio .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px;margin:36px 0 0;padding-bottom:36px;border-bottom:1px solid var(--rule)}
+.folio .pair article{display:flex;flex-direction:column;align-items:flex-start}
+.folio .pair .plate-link{width:100%;aspect-ratio:1.92;margin-bottom:20px;display:flex;align-items:center;background:#eff5f1}
+.folio .pair .plate-link img,.folio canvas,.folio .shapes svg{width:100%;height:100%;object-fit:contain}
+.folio .film{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:10px}
+.folio .film figure{margin:0}
+.folio .film figcaption{margin:5px 0 0;text-align:center;font-size:12px}
+.folio .film img{border-radius:5px;aspect-ratio:1}
+.folio .pair h2{font-size:clamp(25px,2.9vw,33px);margin:5px 0 0}
+.folio .pair h3{font-size:23px}
+.folio .pair small{font-size:12px;color:var(--green);letter-spacing:.06em;font-weight:600;text-transform:uppercase;margin-bottom:4px}
+.folio .pair .links{margin-top:auto;padding-top:5px}
+.folio .links a:first-child{font-weight:600}
+.folio .pair.labs{margin-top:23px}
+.folio .labs .plate-link{background:var(--tint)}
+.folio .labs canvas{object-fit:cover}
+.folio .more{border:0}
+@media(max-width:790px){.folio .feature,.folio .pair{grid-template-columns:1fr;gap:24px}.folio .feature{padding:22px}.folio .pair .plate-link{margin-bottom:14px}.folio .pair{gap:35px}.folio .pair h2{font-size:29px}.folio .pair h3{font-size:21px}.folio .feature h2{font-size:35px}}

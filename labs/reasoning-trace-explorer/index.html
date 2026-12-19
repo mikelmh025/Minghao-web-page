@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore how changing confidence along a trace affects answer selection. An interactive companion to the ICML 2026 paper on Confidence Dynamic Gain.">
+  <title>Reasoning Trace Explorer · Minghao Liu</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="scoring.js"></script>
+  <script defer src="examples.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Project">
+      <a class="brand" href="../../projects/">
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="currentColor"/>
+          <path d="M5 21l7-9 7 6 8-11" stroke="#fbf8e9" stroke-width="2.25" fill="none"/>
+          <circle cx="19" cy="18" r="3" fill="#ffad77"/>
+        </svg>Minghao Liu
+      </a>
+      <a href="#method">Method</a>
+      <a href="https://arxiv.org/abs/2605.25244" target="_blank" rel="noopener">Paper ↗</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <div class="eyebrow">Answer selection &nbsp; / &nbsp; ICML 2026</div>
+        <h1>Reasoning Trace Explorer</h1>
+        <p>Can a change in confidence outweigh the most popular answer?</p>
+      </div>
+      <button id="dataButton" class="outline">Import or export JSON</button>
+    </div>
+    <noscript>Enable JavaScript to calculate votes and display the charts locally.</noscript>
+    <div class="bar">
+      <div id="samples" role="group" aria-label="Choose a question"></div>
+      <div id="source"></div>
+    </div>
+    <article class="problem" aria-labelledby="question">
+      <div>
+        <h2 id="question"></h2>
+        <button id="reveal" aria-expanded="false" aria-controls="solution">Check answer</button>
+      </div>
+      <section id="results" aria-label="Selected answers" aria-live="polite" aria-atomic="true">
+        <div><h3>Majority vote</h3><strong id="majority"></strong><span id="count"></span></div>
+        <div><h3>CDG vote</h3><strong id="cdg"></strong><span id="score"></span></div>
+      </section>
+      <div id="solution" hidden></div>
+    </article>
+    <div class="workbench">
+      <section class="plot">
+        <div class="row"><h2>Confidence over time</h2><span id="traceLabel"></span></div>
+        <div id="chart"></div>
+        <div class="axis">Position in trace</div>
+        <div id="detail"></div>
+      </section>
+      <section class="list">
+        <div class="row"><h2>Traces</h2><button id="all">Include all</button></div>
+        <p>Select a row to inspect it. Uncheck a trace to remove its vote.</p>
+        <div class="columns muted" aria-hidden="true"><span></span><span>Trace</span><span>Answer</span><span>Gain</span><span>Score</span></div>
+        <div id="rows"></div>
+        <p id="active" role="status"></p>
+      </section>
+    </div>
+    <section class="settings">
+      <div class="row"><h2>Voting controls</h2><button id="reset">Reset settings</button></div>
+      <div class="controls">
+        <div>
+          <label for="beta">Gain weight β <output for="beta" id="betaValue"></output></label>
+          <input type="range" min="0" max="30" step="1" value="3" id="beta">
+          <p>Try zero to remove the effect of gain.</p>
+        </div>
+        <div>
+          <label for="alpha">Vote exponent α</label>
+          <select id="alpha">
+            <option value="0.5">0.5 · Square root of votes</option>
+            <option value="1">1 · Full vote count</option>
+          </select>
+        </div>
+        <div>
+          <label for="window">Head and tail window P</label>
+          <select id="window">
+            <option value="10">First and last 10%</option>
+            <option value="20">First and last 20%</option>
+            <option value="30">First and last 30%</option>
+            <option value="40">First and last 40%</option>
+            <option value="50">First and last 50%</option>
+          </select>
+        </div>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <caption>Answer scores</caption>
+          <thead><tr><th>Answer</th><th>Votes</th><th>Mean trace score</th><th>CDG score</th></tr></thead>
+          <tbody id="scores"></tbody>
+        </table>
+      </div>
+      <p id="verdict"></p>
+    </section>
+    <section id="method">
+      <h2>How Confidence Dynamic Gain works</h2>
+      <p>Each trace is one candidate solution. The paper measures confidence at each token by averaging the negative log probabilities of the 20 most likely next tokens. Larger values indicate a more concentrated prediction. The inputs here are already scored.</p>
+      <div class="steps">
+        <div><h3>1 &nbsp; Measure the change</h3><p>Gain is the average at the tail minus the average at the head. The shaded areas show which positions count.</p></div>
+        <div><h3>2 &nbsp; Score each trace</h3><p>Add β times the gain to the mean confidence across the whole trace. A negative gain lowers the score.</p></div>
+        <div><h3>3 &nbsp; Group by answer</h3><p>Multiply each group’s mean trace score by its vote count raised to α. The highest score wins. Exact ties go to the first active answer in input order.</p></div>
+      </div>
+      <p>Confidence scores are signals about the model’s predictions. A confident model can still make a mistake. The built-in traces use invented values to illustrate the rules. The paper reports benchmark results separately in <a href="https://arxiv.org/pdf/2605.25244#page=6">Table 1</a>.</p>
+      <p>See <a href="https://arxiv.org/pdf/2605.25244#page=3">Wang, Liu et al., ICML 2026</a> and the authors’ <a href="https://github.com/Accenture/CDG/blob/40ce40c7b1084187fe799f9fbb52a2ab4e4e6ffb/scripts/eval/exp_voting_methods.py#L101-L154">voting code</a>. The defaults follow the <a href="https://github.com/Accenture/CDG/blob/40ce40c7b1084187fe799f9fbb52a2ab4e4e6ffb/scripts/eval/config.py#L82-L90">Gemma and QwQ settings</a>.</p>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../projects/">Minghao Liu</a> · All calculations run in this tab.</footer>
+  <dialog id="dataDialog" aria-labelledby="dataTitle">
+    <div class="row"><h2 id="dataTitle">Your trace data</h2><button id="close">Close</button></div>
+    <p>Download the current question with its votes and settings, or open a JSON file to replace it. Your file stays on this device.</p>
+    <button id="download" class="outline">Download current JSON ↓</button>
+    <hr>
+    <label for="file">Import one question</label>
+    <p>Use 1–24 traces with 10–65,536 confidence values each. Keep the file under 8 MiB. Use consistent answer strings and confidence units.</p>
+    <pre>{
+  "question": "What is 3 + 4?",
+  "reference": "7",
+  "traces": [
+    {
+      "extracted_answer": "7",
+      "confs": [11,12,11,13,12,14,15,15,14,16]
+    }
+  ]
+}</pre>
+    <input id="file" type="file" accept=".json,application/json">
+    <p id="error" role="alert"></p>
+  </dialog>
+</body>
+</html>

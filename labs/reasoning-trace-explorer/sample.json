@@ -1,0 +1,23 @@
+{
+  "question": "A square has perimeter 100 cm. What is its area in square centimeters?",
+  "synthetic": true,
+  "reference": "625",
+  "solution": "A side is 100 ÷ 4 = 25 cm. The area is 25 × 25 = 625 cm².",
+  "traces": [
+    {
+      "extracted_answer": "25",
+      "confs": [15, 14, 13, 12, 13, 14, 13, 14, 14, 13],
+      "note": "100 ÷ 4 gives the side length."
+    },
+    {
+      "extracted_answer": "25",
+      "confs": [14, 15, 16, 14, 15, 14, 15, 15, 14, 14],
+      "note": "Four sides of 25 cm give perimeter 100 cm."
+    },
+    {
+      "extracted_answer": "625",
+      "confs": [10, 12, 12, 15, 14, 13, 12, 15, 15, 16, 18, 19],
+      "note": "(100 ÷ 4)² = 625."
+    }
+  ]
+}

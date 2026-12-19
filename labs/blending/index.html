@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image Blending Lab · Minghao Liu</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="pyramid.js"></script>
+<script defer src="landscape.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><a href="../../projects/">Minghao Liu</a> <span> / &nbsp; Computer vision</span><a href="https://github.com/mikelmh025/LPB">Python source ↗</a></header>
+<main>
+<h1>Image Blending Lab</h1>
+<p>Drag across the lake to move the seam. Compare a direct cut with a Laplacian pyramid blend.</p>
+<div class="workspace">
+<section>
+<div class="toolbar" role="group" aria-label="Preview mode">
+<button data-view="direct" aria-pressed="false">Direct cut</button>
+<button data-view="blend" aria-pressed="true">Pyramid blend</button>
+<button data-view="mask" aria-pressed="false">Mask</button>
+</div>
+<div class="photo"><canvas id="image" width="960" height="576" aria-label="Preview of two inputs combined at a movable seam. Adjust it with the seam slider."></canvas><div id="guide" hidden></div></div>
+<div class="caption"><span id="info" role="status"></span><span>960 × 576</span></div>
+</section>
+<aside>
+<div class="row"><h2>Inputs</h2><button id="swap">Swap A ↔ B</button></div>
+<div class="pair">
+<button id="openA"><canvas width="192" height="115"></canvas><span>Replace A ↑</span></button>
+<button id="openB"><canvas width="192" height="115"></canvas><span>Replace B ↑</span></button>
+</div>
+<input type="file" id="pick" accept="image/jpeg,image/png,image/webp" hidden>
+<label for="seam">Seam position <output id="percent" for="seam"></output></label>
+<input type="range" min="0" max="100" value="50" id="seam">
+<label for="level">Pyramid levels <output id="depth" for="level"></output></label>
+<input type="range" id="level" min="0" max="8" value="7">
+<div class="buttons"><button id="reset">Reset</button><button id="save">Save PNG ↓</button></div>
+<small>JPG, PNG or WebP. Photos are center-cropped to fit and processed on this device.</small>
+</aside>
+</div>
+<section class="note"><h2>Look at the sky, then the boat.</h2>
+<p>Broad color changes live at coarser scales, where the mask fades gradually. Fine details like the mast meet at a sharper boundary. Set the depth to zero to recover the direct cut.</p>
+<details><summary>How reconstruction works</summary><p>Reduce each input using a five-tap binomial filter. Subtract the expanded smaller image from the current image to get a band of detail. Mix each pair of bands with the mask at the matching resolution, then add the bands back from coarse to fine. The browser uses bilinear expansion and a fixed output size. The Python version uses scikit-image and preserves the input dimensions.</p></details>
+</section>
+</main></body></html>

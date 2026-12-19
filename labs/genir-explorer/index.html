@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Replay eleven rounds of visual feedback and inspect which photograph a small retrieval system finds.">
+<title>GenIR Explorer · Minghao Liu</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="samples.js"></script>
+<script defer src="core.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="brand" href="../../projects/">Minghao Liu · Projects</a>
+  <nav><a href="https://arxiv.org/abs/2506.06220">Paper ↗</a><a href="https://github.com/mikelmh025/generative_ir">Code ↗</a>
+    <button id="openImport" class="outline">Import replay</button></nav>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><p class="eyebrow">Visual retrieval &nbsp; / &nbsp; NeurIPS 2025</p><h1>GenIR Explorer</h1>
+      <p class="lead">Can a search engine find a photo by drawing what it thinks you mean?</p></div>
+    <div class="cases" role="group" aria-label="Select a replay" id="cases"></div>
+  </div>
+  <section class="workspace" aria-label="Visual feedback replay">
+    <div class="visual">
+      <div class="pair">
+        <figure>
+          <figcaption>Target photo</figcaption>
+          <button class="photo" id="target" aria-label="Enlarge target photograph"></button>
+        </figure>
+        <figure>
+          <figcaption class="generated">Generated image <span id="number"></span></figcaption>
+          <button class="photo" id="generated" aria-label="Enlarge generated image"></button>
+        </figure>
+      </div>
+      <div id="strip" aria-label="Choose a round" role="group"></div>
+      <div class="transport">
+        <button id="play">▶ Play</button>
+        <button id="prev" class="step" aria-label="Previous round">←</button>
+        <input aria-label="Round" type="range" min="0" max="10" value="0" id="scrub">
+        <button id="next" class="step" aria-label="Next round">→</button>
+        <output for="scrub" id="position"></output>
+      </div>
+    </div>
+    <aside>
+      <div id="meta"></div>
+      <h2 id="roundTitle"></h2>
+      <p id="hint"></p>
+      <div class="tabs" role="group" aria-label="Dialogue text">
+        <button id="query" aria-pressed="true">Query</button>
+        <button id="feedback" aria-pressed="false">Feedback</button>
+      </div>
+      <div id="copy" tabindex="0"></div>
+      <button class="link" id="full">Read full dialogue ↗</button>
+    </aside>
+  </section>
+  <section id="results" aria-label="Retrieval results">
+    <div class="resultHead"><div><h2>Which photo came closest?</h2>
+      <p id="explain"></p></div><span id="rank"></span></div>
+    <div id="rankline" role="group" aria-label="Target rank in each round"></div>
+    <div id="matches"></div>
+    <button class="link" id="all">Show all matches ↓</button>
+  </section>
+  <details id="sources">
+    <summary>Method, dataset &amp; image credits</summary>
+    <div>
+      <p>GenIR uses an image generator to visualize the current query. A comparison of the preceding image with the target guides the next query. The recorded dialogue comes from automated feedback and can describe the photos incorrectly.</p>
+      <p>The replay uses three samples from <a href="https://huggingface.co/datasets/dyang39/GenIR">dyang39/GenIR</a> by Diji Yang, Minghao Liu, Chung-Hsiang Lo, Yi Zhang and James Davis. <a href="https://visual-generative-ir.github.io/">Research project ↗</a> · <a href="GENIR-DATA.txt">Dataset notice</a></p>
+      <p>For this demo, each generated frame and each gallery photo was encoded with ImageNet ResNet-18. Each score is the cosine similarity between those feature vectors. Higher values mean a closer match under this encoder. These small-gallery results are independent of the paper’s reported benchmarks.</p>
+      <p>Unmodified target and gallery photos via COCO Unlabeled 2017 and GenIR, licensed by their photographers under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</p>
+      <ul id="credits"></ul>
+    </div>
+  </details>
+</main>
+<footer class="wrap"><span>GenIR Explorer · Local replay</span><a href="../../projects/">Minghao Liu ↗</a></footer>
+<dialog id="reader" aria-labelledby="readerTitle">
+  <div class="row"><h2 id="readerTitle"></h2><form method="dialog"><button class="step" aria-label="Close">×</button></form></div>
+  <div id="readerBody"></div>
+</dialog>
+<dialog id="importer" aria-labelledby="importTitle">
+  <div class="row"><h2 id="importTitle">Import a replay</h2><form method="dialog"><button class="step" aria-label="Close">×</button></form></div>
+  <p>Select one <code>dialogue.json</code> and its images together, or choose a single GenIR sample folder. The JSON alone opens a text replay.</p>
+  <div class="drop"><strong>Drop JSON and image files here</strong><div>
+    <button id="choose" class="outline">Choose files</button>
+    <button id="chooseFolder" class="outline">Choose folder</button></div>
+    <input type="file" id="files" accept=".json,.jpg,.jpeg,.png,.webp" multiple hidden>
+    <input type="file" id="folder" webkitdirectory multiple hidden>
+  </div>
+  <p id="error" role="alert"></p>
+  <p><a href="example.json" download>Download example JSON</a>. For pictures, add <code>560752.jpg</code>, <code>560752-0.jpg</code> and <code>560752-1.jpg</code> from the assets folder.</p>
+  <small>Files stay in this tab. Imported runs display supplied ranks only. This viewer runs no models.</small>
+</dialog>
+</body>
+</html>

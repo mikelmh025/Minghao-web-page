@@ -4,6 +4,10 @@
 
 I work on self-improving AI agents, language model reasoning, and world models. This repository contains my research website and the interactive projects I build in my spare time.
 
+## Interactive projects
+
+The [projects page](https://mikelmh025.github.io/Minghao-web-page/projects/) brings together the World Model Playground, GenIR Explorer, Reasoning Trace Explorer and computer vision tools. Each demo in [labs](labs/) runs in the browser. The image retrieval example uses a 13-photo gallery. The reasoning examples are synthetic. The playground compares deterministic forecasts against simulated trajectories.
+
 ## Explore
 
 - [Recursive Self-Improvement](https://mikelmh025.github.io/Minghao-web-page/decks/rsi.html) covers harness search, policy optimization and research infrastructure in 42 slides with 12 interactive experiments.

@@ -9,4 +9,4 @@
 <small>{{ demo.label }}</small><p>{{ demo.text }}</p>
 {% if demo.jump and include.compact != true %}<a class="jump" href="{{ demo_url }}#{{ demo.jump }}">{{ demo.action }} {% include icon.html name="arrow" %}</a>{% endif %}</div>
 </article>{% endfor %}</div>
-<p><small><a href="{{ '/projects/' | relative_url }}">Selected projects</a> · <a href="https://mikelmh025.github.io/meowdoku-solver/">Meowdoku Solver</a> · <a href="https://github.com/mikelmh025/meowdoku-solver">Source</a></small></p>
+<p><small>{% if include.compact %}<a href="{{ '/projects/' | relative_url }}">Selected projects</a> ·{% endif %} <a href="https://mikelmh025.github.io/meowdoku-solver/">Meowdoku Solver</a> · <a href="https://github.com/mikelmh025/meowdoku-solver">Source</a></small></p>

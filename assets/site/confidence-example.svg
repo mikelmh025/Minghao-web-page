@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 710 370"><title>Two synthetic confidence curves</title>
+<rect width="710" height="370" fill="#ecf1eb"/>
+<g font-family="Arial,sans-serif" font-size="22" fill="#2a493e">
+<path d="M42 64H670M42 140H670M42 215H670M42 290H670" stroke="#b6c8c1" stroke-dasharray="4 7"/>
+<rect x="32" y="56" width="64" height="256" fill="#c57b49" opacity=".15"/>
+<rect x="617" y="56" width="64" height="256" fill="#157966" opacity=".14"/>
+<text x="36" y="36">Head</text><text x="676" y="36" text-anchor="end">Tail</text>
+<polyline stroke-linejoin="round" stroke-linecap="round" stroke="#bb6035" fill="none" stroke-width="5" points="42,165 75,165 108,140 141,190 174,165 207,190 240,215 273,140 306,165 339,190 372,215 405,190 438,215 471,240 504,190 537,215 570,240 603,215 636,190 669,215"/><polyline stroke-linejoin="round" stroke-linecap="round" stroke="#0f7363" fill="none" stroke-width="5" points="42,290 75,265 108,215 141,240 174,190 207,215 240,240 273,190 306,165 339,190 372,140 405,165 438,190 471,140 504,165 537,115 570,140 603,115 636,115 669,90"/>
+<text x="38" y="345" fill="#a34a24">26¢ · falling</text><text x="669" y="345" text-anchor="end" fill="#0f7363">13¢ · rising</text>
+</g></svg>

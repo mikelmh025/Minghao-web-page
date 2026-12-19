@@ -4,4 +4,8 @@
 {% if include.paper.code %}<a href="{{ include.paper.code }}">Code</a>{% endif %}
 {% if include.paper.video %}<a href="{{ include.paper.video }}">Talk</a>{% endif %}
 {% if include.paper.summary and page.url != '/research/' %}<a href="{{ '/research/' | relative_url }}#{{ include.paper.id }}">Research notes</a>{% endif %}
+{% if include.paper.id == 'cdg' %}<a href="{{ '/labs/reasoning-trace-explorer/' | relative_url }}">Compare votes</a>{% endif %}
+{% if include.paper.id == 'genir' %}<a href="{{ '/labs/genir-explorer/' | relative_url }}">Replay search</a>{% endif %}
+{% if include.paper.id == 'low' %}<a href="{{ '/labs/chaingan/' | relative_url }}">Compare images</a>{% endif %}
+{% if include.paper.id == 'tags' %}<a href="https://github.com/mikelmh025/Tag-based-avatar">Visual examples</a>{% endif %}
 </div>

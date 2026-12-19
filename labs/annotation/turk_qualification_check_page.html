@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image annotation · Minghao Liu</title>
+<style>*{box-sizing:border-box}
+body{margin:0;padding:clamp(18px,5vw,72px) 16px;color:#142f37;background:#f3f5f3;font:16px/1.5 system-ui,sans-serif}
+main{max-width:770px;margin:auto}
+nav,header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav{font-size:14px;margin-bottom:24px}
+a{color:#116459;text-underline-offset:4px}
+article{background:white;border:1px solid #d4dfdc;border-radius:20px;padding:clamp(18px,4vw,40px);box-shadow:0 14px 35px #18383508}
+header{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#167268}
+h1{font-size:clamp(23px,4vw,34px);line-height:1.18;letter-spacing:-.04em;margin:20px 0 8px}
+h1:focus{outline:none}
+p{margin:0;color:#506570}
+#choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}
+button{font:inherit;font-weight:600;cursor:pointer;background:#126b60;color:white;padding:11px 20px;border-radius:10px;border:0}
+button:focus-visible{outline:3px solid #cc6400;outline-offset:3px}
+button:disabled{cursor:default;opacity:.42}
+#back{background:#eaf0ee;color:#304e4a}
+#choices button{position:relative;color:inherit;background:#f5f6f5;border:2px solid transparent;padding:8px;overflow-wrap:anywhere;font-size:14px}
+#choices button:hover{border-color:#9ab8b4}
+#choices [aria-pressed=true]{background:#e3f5ee;border-color:#126b60}
+#choices [aria-pressed=true]::after{content:"✓";position:absolute;top:5px;right:6px;border-radius:50%;width:22px;color:white;background:#126b60}
+img{display:block;max-width:100%;width:100%;height:clamp(68px,14vw,125px);object-fit:contain;margin:auto}
+#reference{margin:12px auto 0}
+footer{border-top:1px solid #dae4e1;padding-top:20px}
+small{display:block;margin-top:18px;color:#506570}
+pre{overflow:auto;background:#112a30;color:#b9efda;padding:18px;border-radius:10px}
+@media(max-width:480px){#choices{gap:6px}#choices button{padding:4px;font-size:12px}footer span{order:-1;width:100%}}
+#download{margin-top:12px}
+#notice[role=alert]{color:#9f391a}
+</style>
+<main>
+  <nav><a href="https://github.com/mikelmh025/Mturk_annotation_page">Image annotation / GitHub</a>
+    <a href="annotation.html">Try multiple choice →</a></nav>
+  <article>
+    <header><span id="mode"></span><span id="progress"></span></header>
+    <h1 id="question" tabindex="-1"></h1>
+    <p id="detail"></p>
+    <div id="reference"></div>
+    <div id="choices" role="group" aria-labelledby="question"></div>
+    <footer><button id="back">Back</button><span id="count" aria-live="polite"></span>
+      <button id="next">Next</button></footer>
+    <pre hidden id="output" tabindex="-1"></pre>
+  </article>
+  <small id="notice"></small>
+</main>
+<script>// The samples are drawn locally so the preview also works without a network.
+function tile(shape, color, angle = 0) {
+  const paths = {
+    Circle: '<circle cx="60" cy="60" r="38"/>',
+    Square: '<rect x="24" y="24" width="72" height="72" rx="9"/>',
+    Triangle: '<path d="M60 16 105 98H15Z"/>'
+  };
+  const ink = { Coral: '#ef7555', Teal: '#188a82', Gold: '#eeb52c' };
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
+    '<g fill="' + ink[color] + '" transform="rotate(' + angle + ' 60 60)">' +
+    paths[shape] + '</g></svg>';
+  return 'data:image/svg+xml,' + encodeURIComponent(svg);
+}
+
+function start(tasks, minimum, live = false) {
+  const list = Object.values(tasks || {});
+  const usable = src => typeof src === 'string' && src.trim() && src.trim() !== 'zzzz';
+  const byId = id => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  const assignment = params.get('assignmentId');
+  const allowed = ['https://www.mturk.com', 'https://workersandbox.mturk.com'];
+  const destination = (params.get('turkSubmitTo') || '').replace(/\/$/, '');
+  const submit = live && assignment && assignment !== 'ASSIGNMENT_ID_NOT_AVAILABLE'
+    && allowed.includes(destination);
+  const result = {timer: {}, answer: {}};
+  const next = byId('next');
+  const back = byId('back');
+  const choices = byId('choices');
+  let index = 0;
+  let generation = 0;
+  let since = document.hidden ? null : performance.now();
+  const download = document.createElement('button');
+  download.id = 'download';
+  download.textContent = 'Download JSON';
+  download.hidden = true;
+  byId('output').after(download);
+  download.onclick = () => {
+    const url = URL.createObjectURL(new Blob([byId('output').textContent], {type:'application/json'}));
+    const link = document.createElement('a');
+    link.download = 'annotations.json';
+    link.href = url;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  };
+  function invalidate() {
+    download.hidden = true;
+    byId('output').hidden = true;
+  }
+  const key = () => 'group' + (index + 1);
+
+  function recordTime() {
+    const now = performance.now();
+    const elapsed = since === null ? 0 : Math.round(now - since);
+    result.timer[key()] = (result.timer[key()] || 0) + elapsed;
+    since = document.hidden ? null : now;
+  }
+  document.addEventListener('visibilitychange', recordTime);
+
+  function render() {
+    const current = ++generation;
+    let pending = 0;
+    let referenceFailed = false;
+    const item = list[index];
+    const single = !!item.options;
+    const selected = result.answer[key()] ||= [];
+    const last = index === list.length - 1;
+    byId('mode').textContent = single ? 'Qualification' : 'Image selection';
+    byId('progress').textContent = 'Task ' + (index + 1) + ' / ' + list.length;
+    byId('question').textContent = item.instruction_1 || item.instruction;
+    byId('detail').textContent = item.task || item.instruction_2 || '';
+    byId('reference').replaceChildren();
+    if (item.example) {
+      const ref = new Image();
+      ref.alt = item.alt || 'Reference image';
+      loadImage(ref, item.example);
+      byId('reference').append(ref);
+    }
+    back.disabled = index === 0;
+    next.textContent = last ? (submit ? 'Submit' : 'View JSON') : 'Next';
+    const notice = byId('notice');
+    notice.removeAttribute('role');
+    notice.textContent = submit ? 'Your answers will be sent to MTurk on submission.' :
+      'Local preview · Answers stay in this tab. No submission or account required.';
+    choices.replaceChildren();
+    function loadImage(image, src, option) {
+      pending++;
+      if (option) option.disabled = true;
+      image.onload = () => {
+        if (generation !== current) return;
+        pending--;
+        if (option) option.disabled = false;
+        refresh();
+      };
+      image.onerror = () => {
+        if (generation !== current) return;
+        pending--;
+        if (option) {
+          const at = selected.indexOf(option.value);
+          if (at >= 0) selected.splice(at, 1);
+          option.textContent = option.value + ' · Image unavailable';
+        } else {
+          referenceFailed = true;
+        }
+        invalidate();
+        notice.setAttribute('role', 'alert');
+        notice.textContent = referenceFailed ? 'Reference image unavailable. Check the image URL.' :
+          'An image could not load. Unavailable choices are excluded.';
+        refresh();
+      };
+      image.src = src;
+    }
+    function refresh() {
+      for (const child of choices.children) {
+        child.setAttribute('aria-pressed', String(selected.includes(child.value)));
+      }
+      byId('count').textContent = selected.length + ' selected';
+      next.disabled = pending > 0 || referenceFailed || selected.length < (single ? 1 : minimum);
+    }
+    for (const [id, src] of Object.entries(item.options || item.examples)) {
+      if (!usable(src)) continue;
+      const option = document.createElement('button');
+      option.value = id;
+      const image = new Image();
+      image.alt = '';
+      option.append(image, id);
+      loadImage(image, src, option);
+      option.onclick = () => {
+        if (single) selected.splice(0, selected.length, id);
+        else if (selected.includes(id)) selected.splice(selected.indexOf(id), 1);
+        else selected.push(id);
+        invalidate();
+        refresh();
+      };
+      choices.append(option);
+    }
+    refresh();
+  }
+
+  function move(step) {
+    recordTime();
+    index += step;
+    invalidate();
+    render();
+    byId('question').focus();
+  }
+  back.onclick = () => move(-1);
+  next.onclick = () => {
+    if (index + 1 < list.length) return move(1);
+    recordTime();
+    if (!submit) {
+      const output = byId('output');
+      output.textContent = JSON.stringify(result, null, 2);
+      output.hidden = false;
+      download.hidden = false;
+      output.focus();
+      return;
+    }
+    const form = document.createElement('form');
+    form.method = 'post';
+    form.action = destination + '/mturk/externalSubmit';
+    for (const [name, value] of Object.entries({assignmentId: assignment, result: JSON.stringify(result)})) {
+      const input = document.createElement('input');
+      Object.assign(input, {type: 'hidden', name, value});
+      form.append(input);
+    }
+    document.body.append(form);
+    next.disabled = true;
+    form.submit();
+  };
+  const invalid = list.findIndex(item => {
+    if (!item || typeof item !== 'object') return true;
+    const map = item.options || item.examples;
+    const limit = item.options ? 1 : minimum;
+    return !map || typeof map !== 'object' || !Number.isInteger(limit) || limit < 1 ||
+      Object.values(map).filter(usable).length < limit;
+  });
+  if (!list.length || invalid !== -1) {
+    next.disabled = back.disabled = true;
+    byId('notice').setAttribute('role', 'alert');
+    byId('notice').textContent = !list.length ? 'No tasks in this batch.' :
+      'Task ' + (invalid+1) + ' has too few usable choices. Check the minimum and image URLs.';
+    return;
+  }
+  render();
+}
+</script>
+<script>
+const options = {
+  Circle: tile('Circle', 'Teal'), Square: tile('Square', 'Gold'), Triangle: tile('Triangle', 'Coral')
+};
+const input_dict = [
+  {instruction_1: 'Match the shape', instruction_2: 'Ignore color and rotation.',
+   example: tile('Square', 'Teal', 38), options},
+  {instruction_1: 'Match the shape', instruction_2: 'Ignore color and rotation.',
+   example: tile('Triangle', 'Gold', -25), options}
+];
+start(input_dict, 1);
+</script>
+</html>

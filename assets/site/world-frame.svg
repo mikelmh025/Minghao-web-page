@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 804 474">
+<title>Glancing strike. The forecast and simulation diverge at frame 78.</title>
+<defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#9ee6c7" opacity=".23"/></pattern>
+<linearGradient id="bg" x2=".8" y2="1"><stop stop-color="#234943"/><stop offset="1" stop-color="#102f33"/></linearGradient></defs>
+<rect width="804" height="474" fill="url(#bg)"/>
+<g font-family="Arial,sans-serif" font-size="21" fill="#e3f6ed">
+<path d="M32 35h40" stroke="#8fe4c3" stroke-width="4"/><text x="84" y="42">Simulation</text>
+<path d="M226 35h46" stroke="#ffbb79" stroke-width="4" stroke-dasharray="8 6"/><text x="284" y="42">Forecast</text>
+<text x="772" text-anchor="end" y="42">Frame 166 / 180</text>
+<g transform="translate(32 68)">
+<rect width="740" height="360" fill="url(#dots)" stroke="#5a8078"/>
+<rect width="160" height="16" x="-80" y="-8" rx="8" transform="translate(367 186) rotate(-49)" fill="none" stroke="#efbc83" stroke-width="2" stroke-dasharray="6 5"/><rect width="160" height="16" x="-80" y="-8" rx="8" transform="translate(538 155) rotate(-49)" fill="#f6efd7" stroke="none" stroke-width="2" stroke-dasharray="6 5"/>
+<polyline points="64.0,78.0 480.0,225.2 573.7,347.7 604.1,307.1" fill="none" stroke="#8fe4c3" stroke-width="4"/>
+<polyline points="64.0,78.0 347.0,175.7 260.6,12.7 188.6,151.4" fill="none" stroke="#ffbb79" stroke-width="4" stroke-dasharray="10 8"/>
+<circle cx="64" cy="78" r="8" fill="#204942" stroke="white" stroke-width="3"/>
+<text x="40" y="55">Start</text>
+<circle cx="604.1326445424945" cy="307.107939439943" r="14" fill="#8fe4c3" stroke="#dbfff0" stroke-width="2"/>
+<circle cx="188.6445147017455" cy="151.35906415367054" r="14" fill="#1f413e" stroke="#ffbb79" stroke-width="4"/>
+</g></g></svg>

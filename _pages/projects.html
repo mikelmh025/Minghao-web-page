@@ -2,49 +2,61 @@
 layout: research
 title: Projects
 permalink: /projects/
-description: Experiments and open tools by Minghao Liu for reasoning, world models, visual search and image annotation.
+description: Move a barrier, change a confidence vote or replay a visual search. Research experiments and browser tools by Minghao Liu.
 ---
 <link rel="stylesheet" href="{{ '/assets/site/projects.css' | relative_url }}">
 <div class="wrap inner folio">
   <div class="heading"><h1>Selected projects</h1><a href="https://github.com/mikelmh025">GitHub {% include icon.html name="arrow" %}</a></div>
-  <section class="feature">
+  <section class="feature" id="world">
     <div>
-      <small>World models · Interactive</small>
-      <h2>What changes when you move a wall?</h2>
-      <p>Move a barrier, replay the experiment and compare the predicted path with the simulation. Step through each frame to see where they diverge.</p>
-      <a class="launch" href="{{ '/decks/world-models.html' | relative_url }}#p23">Run the experiment {% include icon.html name="arrow" %}</a>
+      <small>World models · Physics</small>
+      <h2>World Model Playground</h2>
+      <p>Move a barrier and replay the same launch. When does the forecast first diverge from the simulation?</p>
+      <a class="launch" href="{{ '/labs/world-model-playground/' | relative_url }}">Run the experiment {% include icon.html name="arrow" %}</a>
+      <a class="further" href="{{ '/decks/world-models.html' | relative_url }}#p23">See the original P23 demo</a>
     </div>
-    <figure>
-      <video controls muted playsinline preload="none" aria-label="Nine-second silent preview of the P23 experiment" poster="{{ '/assets/research/p23-poster.png' | relative_url }}" src="{{ '/assets/research/p23.mp4' | relative_url }}"></video>
-      <figcaption>P23 &nbsp;·&nbsp; Simulation preview &nbsp;·&nbsp; 9 s</figcaption>
-    </figure>
+    <a class="plate-link" href="{{ '/labs/world-model-playground/' | relative_url }}"><img src="{{ '/assets/site/world-frame.svg' | relative_url }}" width="804" height="474" alt="Glancing strike at frame 166. A moved barrier sends the ball down and right while the forecast bounces left."></a>
   </section>
-  <section class="study">
-    <div><small>Visual retrieval · NeurIPS 2025</small>
-      <h2>GenIR</h2>
-      <p>An image search engine draws what it thinks you mean. Each correction changes the next picture.</p>
-      <a href="https://visual-generative-ir.github.io/">Examples</a> · <a href="https://github.com/mikelmh025/generative_ir">Code</a>
-    </div>
-    <figure><a href="{{ '/assets/research/genir.png' | relative_url }}"><img alt="Four rounds of giraffe images as the search is refined" src="{{ '/assets/research/genir.png' | relative_url }}"></a>
-      <figcaption>One query across four rounds of feedback. Click to enlarge.</figcaption>
-    </figure>
-  </section>
-  <section class="study">
-    <div><small>Reasoning · ICML 2026</small>
-      <h2>Confidence Dynamic Gain</h2>
-      <p>How does a model decide between answers? We tracked changes in confidence along each reasoning trace and used those changes to choose an answer.</p>
-      <a href="https://arxiv.org/pdf/2605.25244#page=6">Paper</a> · <a href="https://github.com/Accenture/CDG">Code</a>
-    </div>
-    <figure><img loading="lazy" alt="Across four models, mean accuracy rose from 69.2% to 74.6%" src="{{ '/assets/research/cdg.svg' | relative_url }}">
-      <figcaption>Mean accuracy across four math benchmarks (Table 1).</figcaption>
-    </figure>
-  </section>
+  <div class="pair">
+    <article id="genir">
+      <a class="film plate-link" href="{{ '/labs/genir-explorer/' | relative_url }}" aria-label="Replay visual search with GenIR">
+      {% for step in (0..2) %}{% assign frame = step | times: 5 %}<figure><img src="{{ '/labs/genir-explorer/assets/503420-' | relative_url }}{{ frame }}.jpg" alt="Generated giraffes in round {{ frame }}" width="256" height="256"><figcaption>Round {{ frame }}</figcaption></figure>{% endfor %}
+      </a>
+      <small>Visual retrieval · NeurIPS 2025</small>
+      <h2>GenIR Explorer</h2>
+      <p>Follow an initial query through ten rounds of visual feedback. Compare the generated images with the target and check the ranking in a small gallery.</p>
+      <div class="links"><a href="{{ '/labs/genir-explorer/' | relative_url }}">Replay a search {% include icon.html name="arrow" %}</a><a href="https://github.com/mikelmh025/generative_ir">Code</a><a href="https://arxiv.org/abs/2506.06220">Paper</a></div>
+    </article>
+    <article id="reasoning">
+      <a class="plate-link" href="{{ '/labs/reasoning-trace-explorer/' | relative_url }}"><img src="{{ '/assets/site/confidence-example.svg' | relative_url }}" width="710" height="370" alt="Two illustrative confidence traces, one rising and one falling"></a>
+      <small>Reasoning · ICML 2026</small>
+      <h2>Reasoning Trace Explorer</h2>
+      <p>Change the weight given to rising confidence. Three synthetic examples show when it helps, when it makes no difference and when it leads to a wrong answer.</p>
+      <div class="links"><a href="{{ '/labs/reasoning-trace-explorer/' | relative_url }}">Compare votes {% include icon.html name="arrow" %}</a><a href="https://github.com/Accenture/CDG">Code</a><a href="https://arxiv.org/abs/2605.25244">Paper</a></div>
+    </article>
+  </div>
+  <h2>Computer vision</h2>
+  <div class="pair labs">
+    <article id="blend">
+      <a class="plate-link lake" href="{{ '/labs/blending/' | relative_url }}" aria-label="Try the image blending lab"><canvas width="960" height="576" id="lake"></canvas></a>
+      <small>Image processing · Laplacian pyramids</small>
+      <h3>Image Blending Lab</h3>
+      <p>Slide the seam between dusk and night. Compare a direct cut with a multiscale blend, or try your own photos.</p>
+      <div class="links"><a href="{{ '/labs/blending/' | relative_url }}">Blend images {% include icon.html name="arrow" %}</a><a href="https://github.com/mikelmh025/LPB">Python</a></div>
+    </article>
+    <article id="low">
+      <a class="plate-link" href="{{ '/labs/chaingan/' | relative_url }}"><img loading="lazy" src="{{ '/assets/research/low-small.jpg' | relative_url }}" width="481" height="280" alt="Low-light and enhanced views of the same bicycles"></a>
+      <small>Image enhancement · ICPR 2022</small>
+      <h3>ChainGAN in low light</h3>
+      <p>Compare eight scenes from the paper. Move a divider between two methods and use the reference to check details in shadow.</p>
+      <div class="links"><a href="{{ '/labs/chaingan/' | relative_url }}">Compare results {% include icon.html name="arrow" %}</a><a href="https://ieeexplore.ieee.org/document/9956704">Paper</a></div>
+    </article>
+  </div>
   <section class="study" id="balance">
     <div><small>PyTorch · Interactive</small>
       <h2>How long is the tail?</h2>
-      <p>Start with 5,000 images in each of ten classes. Adjust the ratio of the smallest class to the largest to see which examples remain in the training set.</p>
-      <p>Try the same ratio with <code>imbalance_factor</code> in the training configuration.</p>
-      <a href="https://github.com/mikelmh025/vision_framework">Training code</a> · <a href="https://github.com/mikelmh025/vision_framework/blob/main/datasets.py">Sampler</a>
+      <p>Start with 5,000 images in each of ten classes. Adjust the ratio of the last class to the first, then use the same <code>imbalance_factor</code> in a training run.</p>
+      <div class="links"><a href="https://github.com/mikelmh025/vision_framework">Training code</a><a href="https://github.com/mikelmh025/vision_framework/blob/main/datasets.py">Sampler</a></div>
     </div>
     <div class="balance">
       <label for="ratio">Class ratio <output id="ratioLabel" for="ratio"></output></label>
@@ -55,17 +67,21 @@ description: Experiments and open tools by Minghao Liu for reasoning, world mode
     </div>
   </section>
   <h2>Tools and side projects</h2>
-  <div class="tools">
-    <article><h3><a href="https://github.com/mikelmh025/Mturk_annotation_page">Image annotation</a></h3>
-      <p>Collect single or multiple selections and inspect answers and timing as JSON.</p>
-      <a href="https://github.com/mikelmh025/Mturk_annotation_page">Get the templates {% include icon.html name="arrow" %}</a></article>
-    <article><h3><a href="https://github.com/mikelmh025/LPB">Laplacian blending</a></h3>
-      <p>Compare a direct mask with a multiscale blend on ten pairs of images.</p>
-      <a href="https://github.com/mikelmh025/LPB#try-the-ten-sample-pairs">Run the samples {% include icon.html name="arrow" %}</a></article>
-    <article><h3><a href="https://github.com/mikelmh025/meowdoku-solver">Meowdoku Solver</a></h3>
-      <p>Paste a screenshot to solve a puzzle, then replay each deduction.</p>
-      <a href="https://mikelmh025.github.io/meowdoku-solver/">Open the solver {% include icon.html name="arrow" %}</a></article>
+  <div class="pair labs">
+    <article><a href="{{ '/labs/annotation/annotation.html' | relative_url }}" class="plate-link shapes" aria-label="Try the image annotation templates">
+      <svg viewBox="0 0 420 184" aria-hidden="true"><g transform="translate(37,42)">
+        <rect width="102" height="102" rx="10" fill="#fff" stroke="#9fb8b0"/><rect width="102" height="102" x="121" rx="10" fill="#e1f4ea" stroke="#136855" stroke-width="2.5"/><rect width="102" height="102" x="242" rx="10" fill="#fff" stroke="#9fb8b0"/>
+        <rect x="26" y="26" width="50" height="50" rx="7" fill="#e87753" transform="rotate(12 51 51)"/><path d="M172 21 204 76H140Z" fill="#188a82"/><circle cx="293" cy="51" r="28" fill="#eeb52c"/>
+        <circle cx="214" cy="8" r="12" fill="#136855"/><path d="m208 8 4 4 8-9" stroke="#fff" stroke-width="2" fill="none"/>
+      </g></svg>
+    </a><h3>Image annotation</h3><p>Choose images, revisit a task and download your answers and timing as JSON.</p>
+    <div class="links"><a href="{{ '/labs/annotation/annotation.html' | relative_url }}">Multiple choice {% include icon.html name="arrow" %}</a><a href="{{ '/labs/annotation/turk_qualification_check_page.html' | relative_url }}">Single choice</a></div></article>
+    <article><a class="plate-link" href="https://mikelmh025.github.io/meowdoku-solver/"><img src="{{ '/assets/site/meowdoku.svg' | relative_url }}" alt="A Meowdoku puzzle before and after solving"></a><h3>Meowdoku Solver</h3><p>Paste a screenshot to solve a puzzle, then replay each deduction.</p>
+    <div class="links"><a href="https://mikelmh025.github.io/meowdoku-solver/">Open the solver {% include icon.html name="arrow" %}</a><a href="https://github.com/mikelmh025/meowdoku-solver">Code</a></div></article>
   </div>
   <p class="more"><a href="{{ '/slides/' | relative_url }}">More interactive guides and games {% include icon.html name="arrow" %}</a></p>
 </div>
 <script defer src="{{ '/assets/site/balance.js' | relative_url }}"></script>
+<script defer src="{{ '/labs/blending/landscape.js' | relative_url }}"></script>
+<script defer src="{{ '/labs/blending/pyramid.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/site/lake.js' | relative_url }}"></script>
