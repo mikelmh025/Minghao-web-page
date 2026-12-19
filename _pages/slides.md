@@ -1,9 +1,8 @@
 ---
-title: Demos
+title: Slides
 permalink: /slides/
-redirect_from: [/demos/]
-description: Interactive research slides on recursive self-improvement, world models, LLM foundations and infrastructure, plus 31 browser games.
+description: Interactive lectures on world models, recursive self-improvement, LLM infrastructure and foundations.
 ---
-<div class="wrap inner"><h1>Demos</h1><p class="intro-copy">Interactive slides from my research and reading notes. <a href="{{ '/projects/' | relative_url }}">Explore selected projects {% include icon.html name="arrow" %}</a></p>
+<div class="wrap inner"><div class="heading"><h1>Interactive slides</h1><a href="{{ '/projects/' | relative_url }}">Research demos {% include icon.html name="arrow" %}</a></div>
 {% include demos.html %}
 </div>

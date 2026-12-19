@@ -19,8 +19,13 @@ redirect_from: [/about/, /about.html]
 {% include cards.html %}
 </section>
 <section class="wrap band rule">
+<div class="heading"><h2>Research demos</h2><a href="{{ '/projects/' | relative_url }}">All demos {% include icon.html name="arrow" %}</a></div>
+<article class="work"><a class="plate" href="{{ '/projects/' | relative_url }}#world"><img src="{{ '/assets/research/p23-poster.png' | relative_url }}" alt="P23 original and shifted barrier forecasts"></a>
+<div><h3><a href="{{ '/projects/' | relative_url }}#world">Predicting motion after a barrier moves</a></h3>
+<p>With the same initial motion, a ball can bounce or miss the barrier entirely. Compare my program’s forecasts with both simulated paths.</p>
+<div class="links"><a href="{{ '/projects/' | relative_url }}#world">Replay P23 {% include icon.html name="arrow" %}</a><a href="{{ '/slides/' | relative_url }}">All interactive slides</a></div></div></article>
+</section>
+<section class="wrap band rule">
 <div class="heading"><h2>Experience</h2><a href="{{ '/cv/' | relative_url }}">Full CV {% include icon.html name="arrow" %}</a></div>
 {% include experience.html %}
 </section>
-<section class="wrap band rule"><div class="heading"><h2>Interactive demos</h2><a href="{{ '/slides/' | relative_url }}">All demos {% include icon.html name="arrow" %}</a></div>
-{% include demos.html compact=true %}</section>

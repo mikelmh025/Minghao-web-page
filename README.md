@@ -1,6 +1,6 @@
 # Minghao Liu · Research website
 
-[Website](https://mikelmh025.github.io/Minghao-web-page/) · [Publications](https://mikelmh025.github.io/Minghao-web-page/pub/) · [Demos](https://mikelmh025.github.io/Minghao-web-page/slides/) · [CV](https://mikelmh025.github.io/Minghao-web-page/cv/)
+[Website](https://mikelmh025.github.io/Minghao-web-page/) · [Publications](https://mikelmh025.github.io/Minghao-web-page/pub/) · [Demos](https://mikelmh025.github.io/Minghao-web-page/projects/) · [Slides](https://mikelmh025.github.io/Minghao-web-page/slides/) · [CV](https://mikelmh025.github.io/Minghao-web-page/cv/)
 
 I work on self-improving AI agents, language model reasoning, and world models. This repository contains my research website and the interactive projects I build in my spare time.
 

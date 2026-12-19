@@ -243,4 +243,4 @@ document.addEventListener('drop',e=>{
   if(!$('reader').open && e.dataTransfer.files.length)openFiles(e.dataTransfer.files);
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
-choose(cases[0]);
+choose((location.hash === '#suitcase' && cases.find(c => c.id === '560752')) || cases[0]);
