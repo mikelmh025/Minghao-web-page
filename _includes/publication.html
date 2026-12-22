@@ -11,7 +11,7 @@
 {% endif %}
 <div>
 <div class="citation"><span>{{ paper.venue | escape }}{% if paper.secondary %} · {{ paper.year }}{% endif %}</span>{% if paper.role %}<small>{{ paper.role }}</small>{% endif %}</div>
-<h3>{% if paper.url != "" %}<a href="{{ paper.url }}">{{ paper.title | escape }}</a>{% else %}{{ paper.title | escape }}{% endif %}</h3>
+<h3>{{ paper.title | escape }}</h3>
 {% if names.size > 4 %}
 <details class="byline">
 <summary><span class="short-list">

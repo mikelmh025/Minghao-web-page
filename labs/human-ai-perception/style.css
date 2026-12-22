@@ -934,7 +934,13 @@ pre {
 }
 @media (max-width: 540px) {
   .paper-head .links {
-    gap: 3px 11px;
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: 2px clamp(8px, 4vw, 22px);
+  }
+  .paper-head .links a {
+    min-height: 32px;
   }
   .paper-head .citation small {
     display: inline;

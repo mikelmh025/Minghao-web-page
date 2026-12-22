@@ -3,11 +3,7 @@
 {% for key in picks %}
 {% assign paper = site.data.papers | where: "id", key | first %}
 <article class="work">
-{% if key == 'perception' %}
-<a class="plate" href="{{ paper.project | relative_url }}" aria-label="Explore human and model classification errors">
-{% else %}
-<a class="plate" href="{{ '/research/' | relative_url }}#{{ key }}" aria-label="Research notes on {{ paper.title | escape }}">
-{% endif %}
+<div class="plate">
 {% if key == 'perception' %}
 <img src="{{ '/assets/research/joint-errors.svg' | relative_url }}" alt="Among joint errors, two models agreed on the wrong class 78.75% of the time, versus 34.96% for model and human pairs.">
 {% elsif key == 'cdg' %}
@@ -15,12 +11,11 @@
 {% else %}
 <img src="{{ '/assets/research/' | relative_url }}{{ paper.image }}" alt="{{ paper.alt }}">
 {% endif %}
-</a>
+</div>
 <div>
-<h3><a href="{{ paper.url }}">{{ paper.title | escape }}</a></h3>
-<p class="authors">{{ paper.authors | escape | replace: "Minghao Liu", "<strong>Minghao Liu</strong>" }}</p>
-<div class="citation"><span>{{ paper.venue }} {{ paper.year }}</span>{% if paper.role == 'Co-first author' %}<small>Shared first authorship</small>{% endif %}</div>
-{% include paper-links.html paper=paper %}
+<div class="citation"><span>{{ paper.venue }} {{ paper.year }}</span>{% if paper.role %}<small>{{ paper.role }}</small>{% endif %}</div>
+<h3>{{ paper.title | escape }}</h3>
+{% include paper-links.html paper=paper compact=true %}
 </div>
 </article>
 {% endfor %}

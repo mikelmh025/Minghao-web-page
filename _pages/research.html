@@ -23,28 +23,28 @@ description: Self-improving agents, world models and selected work on reasoning,
 </video>
 <button type="button" class="play" aria-label="Play P23 simulation" hidden><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2 18 10 5 18Z" fill="currentColor"/></svg></button>
 </div>
-<small id="p23-caption">Work in progress · P23 simulation, 9 s · <a href="{{ '/decks/world-models.html#p23' | relative_url }}">Step through</a></small>
+<small id="p23-caption">Work in progress · P23 simulation, 9 s</small>
 <h2>World models</h2>
 <p>I’m building a program that predicts motion from video. When I shift the barrier, the ball rolls past it. Dashes show the forecast and solid lines trace the simulation.</p>
-<a class="study-link" href="{{ '/decks/world-models.html' | relative_url }}">World models slides</a> · <a class="study-link" href="{{ '/projects/#world' | relative_url }}">Compare P23 trajectories {% include icon.html name="arrow" %}</a>
+<div class="links"><a href="{{ '/projects/' | relative_url }}#world">Compare trajectories {% include icon.html name="arrow" %}</a><a href="{{ '/decks/world-models.html' | relative_url }}#p23">{% include icon.html name="slides" %}Slides</a></div>
 </section>
 </div>
-<h2 class="projects-title">Selected papers</h2>
+<h2 class="projects-title">Research notes</h2>
 {% assign keys = 'cdg,faces,genir,avatar' | split: ',' %}
 {% for key in keys %}{% assign p = site.data.papers | where: "id", key | first %}
 {% assign fig = site.data.figures[key] %}
 <article class="project" id="{{ key }}">
-<a class="plate" href="{{ p.url }}" aria-label="{{ p.title | escape }}">
+<div class="plate">
 {% if key == 'cdg' %}<img src="{{ '/assets/research/cdg.svg' | relative_url }}" alt="{{ p.alt }}" width="750" height="330">
 {% else %}<img src="{{ '/assets/research/' | append: fig.file | relative_url }}" loading="lazy" width="{{ fig.width }}" height="{{ fig.height }}" alt="{{ fig.caption | escape }}">{% endif %}
-</a>
-<div><span class="venue">{{ p.venue }} {{ p.year }}</span>
-<h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
+</div>
+<div>
 {% case key %}
-{% when 'cdg' %}<p>We used changes in confidence to choose between answers. Across four models and four math benchmarks, mean accuracy rose from 69.2% with majority voting to 74.6% (<a href="https://arxiv.org/pdf/2605.25244#page=6">Table 1</a>).</p>
-{% when 'faces' %}<p>At Meta Reality Labs, I trained a diffusion model on skin measurements so artists could adjust melanin and blood content in a rendered face.</p>
-{% when 'genir' %}<p>When you can picture an image but struggle to describe it, GenIR shows you its best guess. You can correct that picture as you search.</p>
-{% when 'avatar' %}<p>At ByteDance, we built a system that turns a single portrait into a 3D avatar and leaves the facial features editable.</p>
-{% endcase %}{% include paper-links.html paper=p %}</div>
+{% when 'cdg' %}<h3>When should a model change its answer?</h3><p>We used changes in confidence to choose between answers. Across four models and four math benchmarks, mean accuracy rose from 69.2% with majority voting to 74.6% (<a href="https://arxiv.org/pdf/2605.25244#page=6">Table 1</a>).</p>
+{% when 'faces' %}<h3>Which skin properties can an artist control?</h3><p>At Meta Reality Labs, I trained a diffusion model on skin measurements so artists could adjust melanin and blood content in a rendered face.</p>
+{% when 'genir' %}<h3>Can a search engine show you what it understood?</h3><p>When you can picture an image but struggle to describe it, GenIR shows you its best guess. You can correct that picture as you search.</p>
+{% when 'avatar' %}<h3>What can you edit after a portrait becomes an avatar?</h3><p>At ByteDance, we built a system that turns a single portrait into a 3D avatar and leaves the facial features editable.</p>
+{% endcase %}
+<a class="study-link" href="{{ '/pub/' | relative_url }}#{{ key }}">{{ p.venue }} {{ p.year }} {% include icon.html name="arrow" %}</a></div>
 </article>{% endfor %}
 </div>

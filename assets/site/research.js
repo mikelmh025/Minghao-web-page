@@ -49,7 +49,7 @@ if (viewer && typeof viewer.showModal === 'function') {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
       event.preventDefault();
       const source = viewer.querySelector('.source');
-      const paper = link.closest('article').querySelector('h3 a');
+      const paper = link.closest('article').querySelector('a[data-paper]');
       source.hidden = !paper;
       if (paper) source.href = paper.href;
       else source.removeAttribute('href');

@@ -64,12 +64,17 @@ footer span { margin-right: auto }
 .work,.demo,.project,.timeline>div { display: grid; align-items: center; grid-template-columns: 28% 1fr; gap: 4.5% }
 .work+.work, .demo+.demo { border-top: 1px solid #e7ebe8; padding-top: 25px; margin-top: 25px }
 .work .plate { display: block }
-.work h3 { font-size: 20px; line-height: 1.32 }
+.work h3 { font-size: 20px; line-height: 1.32; margin-top: 4px; text-wrap: balance }
 .authors,.bibliography article p { font: 15px/1.52 var(--sans); color: var(--muted); margin: 6px 0 }
 .citation, .venue { font: italic 17px/1.4 var(--serif); color: var(--green); gap: 13px }
 .citation small,.role { font-size: 14px; color: var(--muted) }
 .role { margin-left: 13px }
 .links { font-size: 15px; flex-wrap: wrap; gap: 3px 18px }
+.links a { display: inline-flex; align-items: center; gap: .33em }
+.links .icon { width: 1.06em; height: 1.06em }
+@media (pointer: coarse) {
+  .links a { min-height: 32px }
+}
 .links:not(:empty) { margin-top: 6px }
 .timeline>div { grid-template-columns: 19% 1fr; align-items: baseline }
 .timeline>div+div { margin-top: 24px }
@@ -122,7 +127,7 @@ input,select { color: inherit }
 .bibliography .citation small { font:13px/1.5 var(--sans) }
 .bibliography article strong { white-space:nowrap }
 .bibliography article p, .byline { margin:5px 0 0; color:var(--muted); font-size:14px; line-height:1.5 }
-.bibliography .links { font-size:14px; gap:16px }
+.bibliography .links { font-size:14px; gap:4px 16px }
 .illustrated { display:grid; grid-template-columns:26% minmax(0,1fr); gap:5%; align-items:center }
 .paper-figure img { max-height:135px; object-fit:contain }
 .byline summary, .other>summary { cursor:pointer; list-style:none }
