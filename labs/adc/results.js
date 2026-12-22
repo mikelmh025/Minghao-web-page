@@ -12,15 +12,110 @@ const tasks = [
    'Table 5 · Clothing-ADC CLT, imbalance ratio 100, δ → ∞. Bars show the reported means.',
    {'Cross-entropy':0,'Focal':13.44,'LDAM':15.69,'Balanced Softmax':50.60,'Logit adjustment':43.26,'Post-hoc':3.81,'Drops':32.43}]
 ];
-const buttons = document.querySelectorAll('.tabs button');
-function show(i){
-  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
-  const [title,explanation,source,values]=tasks[i];
-  document.getElementById('metric').textContent=title;
-  document.getElementById('explain').textContent=explanation;
-  document.getElementById('source').textContent=source;
-  document.getElementById('chart').innerHTML=Object.entries(values).sort((a,b)=>b[1]-a[1]).map(([name,n])=>
-    '<div class="bar"><span>'+name+'</span><i style="width:'+(i?n:100*n)+'%"></i><span>'+(i?n.toFixed(2)+'%':n.toFixed(4))+'</span></div>').join('');
+
+// Counts from the v3 archive joined to the curated subset by seven-digit ID.
+const classes = [
+  ["Vest", 85922, 54366],
+  ["Underwear", 86149, 52637],
+  ["Suit", 85516, 50583],
+  ["Windbreaker", 85680, 50506],
+  ["Shawl", 85250, 49657],
+  ["Jacket", 84639, 48187],
+  ["Sweater", 85353, 46653],
+  ["Hoodie", 85711, 45340],
+  ["Dress", 84985, 43529],
+  ["Shirt", 85181, 41272],
+  ["Knitwear", 85172, 40236],
+  ["T-shirt", 85486, 39297]
+];
+const byId = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('en-US');
+const percent = n => (n*100).toFixed(1)+'%';
+const select = (buttons, index) => buttons.forEach((b,j) => b.setAttribute('aria-pressed',index===j));
+
+// Upper-left pixels of the eight photographs in the paper's example figure.
+const examples = [
+  ['Dress','Brown','Velvet','Polka dot',7,50],
+  ['Vest','White','Leather','Basketweave',300,50],
+  ['T-shirt','Green','Linen','Camouflage',593,50],
+  ['Shawl','Lavender','Wool','Lace',885,50],
+  ['Shirt','Black','Cotton','Striped',7,353],
+  ['Sweater','Yellow','Mohair','Intarsia',300,353],
+  ['Jacket','Orange','Denim','Moto',593,353],
+  ['Windbreaker','Black','Mesh','Floral',885,353]
+];
+let index = 0;
+function sample(n){
+  index=(n+examples.length)%examples.length;
+  select([...byId('samples').children],index);
+  const [name,color,material,pattern] = examples[index];
+  ['category','color','material','pattern'].forEach((k,i)=>byId(k).textContent=examples[index][i]);
+  byId('query').textContent='“'+[color,material,pattern,name].join(' ').toLowerCase()+'”';
+  byId('count').textContent='0'+(index+1)+' / 08';
 }
-buttons.forEach((button,i)=>button.onclick=()=>show(i));
-show(0);
+examples.forEach(([name,color,material,pattern,x,y],i)=>{
+  const b=document.createElement('button');
+  b.className='sample';
+  b.setAttribute('aria-label',[color,material,pattern,name].join(' '));
+  b.style.setProperty('--x',-x/229*100+'%');
+  b.style.setProperty('--y',-y/229*100+'%');
+  b.innerHTML='<img src="../../assets/research/adc.jpg" alt="">';
+  b.onclick=()=>sample(i);
+  byId('samples').append(b);
+});
+byId('samples').onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  e.preventDefault();
+  sample([...byId('samples').children].indexOf(e.target)+(e.key==='ArrowRight'?1:-1));
+  byId('samples').children[index].focus();
+};
+byId('next').onclick=()=>sample(index+1);
+byId('prev').onclick=()=>sample(index-1);
+sample(0);
+
+function bar(name,ratio,display){
+  return '<span>'+name+'</span><i style="--value:'+100*ratio+'%"></i><span>'+display+'</span>';
+}
+let chosen=0;
+const modes=document.querySelectorAll('#mode button');
+const total=classes.reduce((sum,r)=>sum+r[1],0);
+const mean=classes.reduce((sum,r)=>sum+r[2],0)/total;
+const axis=Math.ceil(Math.max(...classes.map(r=>r[1]))/10000)*10000;
+function retention(mode){
+  select(modes,mode);
+  const root=byId('retention');
+  root.replaceChildren();
+  const focus=i=>{
+    chosen=i;
+    const [name,all,kept]=classes[i];
+    select([...root.children],i);
+    byId('selection').innerHTML='<b>'+name+' · '+fmt(kept)+' of '+fmt(all)+' kept ('+percent(kept/all)+')</b><span>'+
+      (mode?'Vertical tick · original class count (scale 0–'+fmt(axis)+')':'Vertical tick · '+percent(mean)+' overall retention')+'</span>';
+  };
+  classes.forEach(([name,all,kept],i)=>{
+    const b=document.createElement('button');
+    b.className='bar';
+    b.style.setProperty('--tone',kept/all>=mean?'var(--blue)':'var(--red)');
+    b.style.setProperty('--line',mode?percent(all/axis):percent(mean));
+    b.innerHTML=bar(name,mode?kept/axis:kept/all,mode?fmt(kept):percent(kept/all));
+    b.onclick=()=>focus(i);
+    root.append(b);
+  });
+  focus(chosen);
+}
+modes.forEach((b,i)=>b.onclick=()=>retention(i));
+retention(0);
+
+const buttons=document.querySelectorAll('.tabs button');
+function benchmark(i){
+  select(buttons,i);
+  const [title,explanation,source,values]=tasks[i];
+  byId('metric').textContent=title;
+  byId('explain').textContent=explanation;
+  byId('source').textContent='Table '+(i+3)+' · Experimental protocol ↗';
+  byId('source').title=source;
+  byId('chart').innerHTML=Object.entries(values).sort((a,b)=>b[1]-a[1]).map(([name,n])=>
+    '<div class="bar">'+bar(name,i?n/100:n,i?n.toFixed(2)+'%':n.toFixed(4))+'</div>').join('');
+}
+buttons.forEach((button,i)=>button.onclick=()=>benchmark(i));
+benchmark(0);

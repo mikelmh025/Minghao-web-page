@@ -110,6 +110,7 @@
     "url": "https://arxiv.org/abs/2408.11338",
     "role": "First author",
     "project": "/labs/adc/",
+    "code": "https://github.com/mikelmh025/Clothing-ADC",
     "dataset": "https://huggingface.co/datasets/mikelmh025/ClothingADC",
     "dataset_label": "Clothing-ADC"
   },

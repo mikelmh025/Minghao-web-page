@@ -1,42 +1,92 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Automatic Dataset Construction (ADC) · Clothing-ADC</title>
-<link rel="stylesheet" href="../paper.css"></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatic Dataset Construction · Clothing-ADC</title>
+<meta name="description" content="Explore how Clothing-ADC collected 1,076,738 images. Inspect example queries, compare curation rates and explore the published benchmarks.">
+<link rel="icon" href="../../assets/site/mark.svg">
+<link rel="stylesheet" href="adc.css">
+<script src="results.js" defer></script>
+</head>
 <body>
-<header><a href="../../pub/#adc">← Minghao Liu / Publications</a><span>Data &amp; vision · 2024</span></header>
-<main>
-<div class="hero"><div>
-<div class="kicker">Sample collection, data curation, and beyond</div>
-<h1>Automatic Dataset Construction</h1>
-<p class="lead">A search for “dress” can miss a brown velvet dress with polka dots. ADC combines clothing types with color, material and pattern to collect more specific examples, then checks their labels.</p>
-<nav><a href="https://huggingface.co/datasets/mikelmh025/ClothingADC">Clothing-ADC ↗</a><a href="https://arxiv.org/abs/2408.11338">Paper</a><a href="#tools">Code</a><a href="#benchmark">Results</a></nav>
-</div><figure><img src="../../assets/research/adc.jpg" alt="Eight Clothing-ADC examples with clothing type, color, material and pattern"><figcaption>Clothing-ADC · 1,076,738 images across 12 clothing classes and 12,000 fine-grained subclasses.</figcaption></figure></div>
-<section id="benchmark"><div class="kicker">Published benchmarks · Tables 3–5</div><h2>How do methods handle imperfect labels?</h2>
-<div class="tabs"><button aria-pressed="true">Detect errors</button><button aria-pressed="false">Learn with noise</button><button aria-pressed="false">Long tail</button></div>
-<div class="columns" aria-live="polite"><div><h3 id="metric"></h3><p id="explain"></p><p class="note" id="source"></p>
-<a href="https://arxiv.org/pdf/2408.11338">Read the full experimental protocol ↗</a></div>
-<div class="panel" id="chart"></div></div></section>
-<section class="columns"><div><div class="kicker">Data access</div><h2>Stream one example</h2>
-<p>The paper used 1,036,738 training images and two clean sets of 20,000 each. The <a href="https://datasets-server.huggingface.co/info?dataset=mikelmh025/ClothingADC">Hub viewer metadata</a> currently lists a single train split containing all 1,076,738 examples.</p>
-<p class="note">Keep the paper split separate from the storage layout. The public row order alone cannot identify the original clean test examples. Training on all rows could leak evaluation data.</p></div>
-<div><pre><code>from datasets import load_dataset
-
-rows = load_dataset(
-    "mikelmh025/ClothingADC",
-    split="train", streaming=True
-)
-row = next(iter(rows))
-print(row["id"], row["class"])
-print(row["color"], row["material"],
-      row["pattern"])</code></pre>
-<p class="note">Install <code>datasets</code> and Pillow. Streaming reads the first example without fetching the entire collection.</p></div></section>
-<section id="tools" class="columns"><div><div class="kicker">Related implementations</div><h2>Code for individual steps</h2>
-<p>These repositories implement methods discussed or evaluated in ADC. Reproducing the complete collection process also requires the original search results and curation decisions.</p></div>
-<div><ol>
-<li><a href="https://github.com/Docta-ai/docta">Docta</a> · Algorithm 1 describes data curation using estimated label noise and sample features.</li>
-<li><a href="https://github.com/UCSC-REAL/SimiFeat">Simi-Feat</a> · Find suspect labels using similar examples in feature space.</li>
-<li><a href="https://github.com/UCSC-REAL/cores">CORES</a> · Compare a sample filtering baseline from Table 3.</li>
-<li><a href="https://github.com/cleanlab/cleanlab">Cleanlab</a> · Check labels using predicted class probabilities.</li></ol></div></section>
-<section><h2>Automatic Dataset Construction (ADC): Sample Collection, Data Curation, and Beyond</h2><p class="note" id="authors">Minghao Liu, Zonglin Di, Jiaheng Wei, Zhongruo Wang, Hengxiang Zhang, Ruixuan Xiao, Haoyu Wang, Jinlong Pang, Hao Chen, Ankit Shah, Hongxin Wei, Xinlei He, Zhaowei Zhu, Haobo Wang, Lei Feng, Jindong Wang, James Davis, Yang Liu</p></section>
-</main><footer><a href="../../projects/">More projects</a><a href="https://huggingface.co/papers/2408.11338">Hugging Face Papers ↗</a></footer>
-<script src="results.js"></script></body></html>
+<header>
+  <div class="wrap top">
+    <a class="back" href="../../pub/#adc"><span aria-hidden="true">←</span> Minghao Liu</a>
+    <nav aria-label="Page"><a href="#examples">Examples</a><a href="#benchmark">Results</a><a href="#splits">Splits</a></nav>
+  </div>
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow">Clothing-ADC <span> / </span> 2024</div>
+      <h1>Automatic Dataset<br>Construction</h1>
+      <p>How do we collect a million clothing images from the web and check their labels?</p>
+      <div class="resources">
+        <a href="https://arxiv.org/abs/2408.11338"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>Paper</a>
+        <a href="https://huggingface.co/datasets/mikelmh025/ClothingADC"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg>Dataset</a>
+        <a href="https://github.com/mikelmh025/Clothing-ADC"><svg viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg>Code</a>
+      </div>
+    </div>
+    <img src="collection.svg" width="680" height="360" alt="A striped T-shirt, a work jacket and an argyle vest on a rail">
+  </div>
+  <div class="wrap stats"><div><b>1,076,738</b> images</div><div><b>12</b> classes</div><div><b>12,000</b> subclasses</div><div><b>20,000</b> reviewed images</div></div>
+</header>
+<main class="wrap">
+  <section id="examples">
+    <div class="heading"><h2>From query to image</h2><div class="controls"><span id="count"></span><button id="prev" aria-label="Previous example">←</button><button id="next" aria-label="Next example">→</button></div></div>
+    <p>Choose a sample to see how its class and three attributes form a search query.</p>
+    <div id="samples" role="group" aria-label="Examples from the paper"></div>
+    <div class="query" aria-live="polite">
+      <div><small>Class</small><b id="category"></b></div>
+      <div><small>Color</small><b id="color"></b></div>
+      <div><small>Material</small><b id="material"></b></div>
+      <div><small>Pattern</small><b id="pattern"></b></div>
+      <div class="phrase"><small>Combined query</small><em id="query"></em></div>
+    </div>
+    <noscript><img width="100%" src="../../assets/research/adc.jpg" alt="Eight clothing examples from the paper"></noscript>
+  </section>
+  <section id="curation">
+    <div class="eyebrow">Archive v3</div>
+    <div class="heading"><h2>Which images did we keep?</h2>
+      <div class="switch" id="mode"><button aria-pressed="true">Retention</button><button aria-pressed="false">Image count</button></div>
+    </div>
+    <p>Search terms give us provisional labels. Filtering kept <strong>562,263 of 1,025,044</strong> training images. Select a class to inspect its counts.</p>
+    <div id="retention" aria-label="Curation by class"></div>
+    <div id="selection" aria-live="polite"></div>
+  </section>
+  <section id="benchmark">
+    <div class="eyebrow">Paper · Tables 3–5</div>
+    <div class="heading"><h2>Benchmarks</h2>
+      <div class="tabs switch"><button aria-pressed="true">Detect errors</button><button aria-pressed="false">Noisy labels</button><button aria-pressed="false">Long tail</button></div>
+    </div>
+    <div class="columns benchmark" aria-live="polite">
+      <div><h3 id="metric"></h3><p id="explain"></p><a id="source" href="https://arxiv.org/pdf/2408.11338"></a></div>
+      <div id="chart"></div>
+    </div>
+  </section>
+  <section id="splits" class="columns">
+    <div>
+      <h2>Dataset splits</h2>
+      <table><thead><tr><th>Split</th><th>Paper</th><th>Archive v3</th></tr></thead>
+      <tbody><tr><th>Train</th><td>1,036,738</td><td>1,025,044</td></tr>
+      <tr><th>Validation</th><td>20,000</td><td>27,078</td></tr>
+      <tr><th>Test</th><td>20,000</td><td>24,616</td></tr></tbody></table>
+      <p class="fine">The Hub stores all 108 shards under <code>train</code>. Use the <a href="https://github.com/mikelmh025/Clothing-ADC/tree/main/indices">v3 indices</a> to avoid training on held-out rows. The paper’s exact evaluation subsets remain unverified.</p>
+    </div>
+    <div>
+      <h2>Human review</h2>
+      <p>Three people checked the proposed class for each of 20,000 training images.</p>
+      <div class="votes" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="legend"><span>Correct <b>15,571</b></span><span>Incorrect <b>3,595</b></span><span>Unsure <b>834</b></span></div>
+      <details><summary>How the votes were counted</summary><p class="fine">A majority decided each label. The archive treated 711 blank responses and 529 three-way ties as unsure. These images all belong to v3 training.</p></details>
+    </div>
+  </section>
+  <section id="tools">
+    <h2>Research resources</h2>
+    <p><a href="https://github.com/mikelmh025/Clothing-ADC">Clothing-ADC on GitHub ↗</a> &nbsp; Data preparation, split indices and ResNet-50 training.</p>
+    <details><summary>Related curation methods</summary><p><a href="https://github.com/Docta-ai/docta">Docta</a> · <a href="https://github.com/UCSC-REAL/SimiFeat">Simi-Feat</a> · <a href="https://github.com/UCSC-REAL/cores">CORES</a> · <a href="https://github.com/cleanlab/cleanlab">Cleanlab</a></p></details>
+    <p class="citation"><a href="https://arxiv.org/abs/2408.11338">Automatic Dataset Construction (ADC): Sample Collection, Data Curation, and Beyond</a></p>
+    <p class="fine" id="authors">Minghao Liu, Zonglin Di, Jiaheng Wei, Zhongruo Wang, Hengxiang Zhang, Ruixuan Xiao, Haoyu Wang, Jinlong Pang, Hao Chen, Ankit Shah, Hongxin Wei, Xinlei He, Zhaowei Zhu, Haobo Wang, Lei Feng, Jindong Wang, James Davis, Yang Liu</p>
+  </section>
+</main>
+<footer class="wrap"><a href="../../projects/#demos">More projects</a><a href="https://huggingface.co/papers/2408.11338">Hugging Face Papers ↗</a></footer>
+</body></html>
