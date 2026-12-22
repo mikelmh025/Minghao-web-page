@@ -142,6 +142,7 @@
     "title": "DuelGAN: A Duel Between Two Discriminators Stabilizes the GAN Training",
     "authors": "Jiaheng Wei, Minghao Liu, Jiahao Luo, Andrew Zhu, James Davis, Yang Liu",
     "url": "https://arxiv.org/abs/2101.07524",
+    "code": "https://github.com/UCSC-REAL/DuelGAN",
     "role": "Co-first author"
   },
   {
@@ -161,6 +162,9 @@
     "title": "Low-light Image Enhancement Using Chain-consistent Adversarial Networks",
     "authors": "Minghao Liu, Jiahao Luo, Xiaohan Zhang, Yang Liu, James Davis",
     "url": "https://ieeexplore.ieee.org/document/9956704",
+    "project": "/labs/chaingan/",
+    "code": "https://github.com/mikelmh025/ICPR22_ChianGAN",
+    "weights": "https://huggingface.co/mikelmh025/ChainGAN",
     "role": "First author"
   }
 ]
