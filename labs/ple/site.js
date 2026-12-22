@@ -66,6 +66,7 @@ function show(i){
  const s=scenes[index],r=getRole(s.id)
  $('#meta').innerHTML='<span>'+pad(index+1)+' / 16</span>'+r.family.label+'　·　'+s.job
  $('h1').innerHTML=s.title;$('#ai').textContent=r.ai
+ $('#whose').textContent=s.job+'的判断';$('#why').textContent=decisions[s.id]
  $('#enter').href=s.art&&s.id!=='care'?'stories/#'+s.id:s.id+'/';$('#enter').textContent=s.go
  $('#compare').hidden=!s.compare;$('#compare').href=s.id+'/#'+s.compare;$('#compare').textContent=s.cta||'看对照'
  variant=0;showContext()

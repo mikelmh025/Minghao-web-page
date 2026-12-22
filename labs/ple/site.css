@@ -61,3 +61,8 @@ nav{display:flex;flex-direction:column;gap:32px}.gallery{display:grid;grid-templ
  .line{margin-bottom:10px}.go{margin-top:15px}
 }
 @media(max-width:370px){.filters button{font-size:13px}#enter{font-size:14px;padding:9px 11px}.cap{font-size:13px}.num{display:none}}
+.judgment{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.judgment #why{font-size:clamp(14px,1.1vw,16px);color:#373732}
+#call{margin-top:8px}
+@media(min-width:1051px){.feature{grid-template-columns:1.4fr 1fr;gap:4%}}
+@media(max-width:420px){.brand{font-size:17px;gap:6px}.brand svg{width:22px}.author{font-size:12px;gap:2px}}
