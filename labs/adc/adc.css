@@ -102,7 +102,7 @@ footer{padding:24px 0 36px}
  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px;font-size:13px;padding:16px 0}
  .stats b{font-size:23px;display:block}
  section{padding:32px 0}.columns{grid-template-columns:1fr;gap:25px}
- #samples{grid-template-columns:repeat(4,1fr);gap:10px;margin-top:19px}
+ #samples{gap:10px;margin-top:19px}
  .query{gap:14px 6px;font-size:14px}
  .phrase em{font-size:19px}
  small{font-size:10px;letter-spacing:.065em}
@@ -122,4 +122,23 @@ footer{padding:24px 0 36px}
  .heading h2{font-size:27px}#examples h2{font-size:clamp(22px,6.3vw,26px)}
  .switch button{padding:7px 8px;font-size:12px}
  .query{grid-template-columns:1fr 1fr}
+}
+
+#retention button{min-height:42px;position:relative;padding-inline:10px}
+#retention button:hover span:first-child{text-decoration:underline;text-underline-offset:3px}
+#retention button[aria-pressed=true]{box-shadow:inset 4px 0 var(--ink);font-weight:650}
+#samples{gap:9px}
+.sample[aria-pressed=true]::after{content:"✓";position:absolute;right:3px;top:3px;background:var(--ink);color:white;border-radius:50%;width:24px;line-height:24px;text-align:center}
+.query small{font-size:13px;letter-spacing:.04em}
+#protocol{margin-bottom:10px}
+#examples .controls button{min-width:40px;min-height:40px}
+@media(max-width:480px){.query{grid-template-columns:1fr 1fr}}
+
+#examples #zoom{font-size:14px;width:114px;padding:0 12px;border-radius:6px}
+#zoom[aria-pressed=true]{background:var(--ink);color:white;text-decoration:underline;text-underline-offset:3px}
+#samples.large{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#examples .heading{flex-wrap:wrap;row-gap:12px}
+@media(max-width:900px){
+ #samples{grid-template-columns:repeat(4,1fr)}
+ #samples.large{grid-template-columns:repeat(2,minmax(0,1fr))}
 }

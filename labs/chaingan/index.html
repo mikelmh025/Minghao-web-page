@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ChainGAN · Low-light comparison</title>
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/site/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/site/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../../assets/site/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/site/apple-touch.png?v=2">
 <style>
 *{box-sizing:border-box}
 :root{--green:#0d6456;--ink:#193b36;--rule:#d6ded8}
@@ -38,17 +42,26 @@ figcaption{padding-top:4px}
 #hint{font-size:15px;min-height:48px;margin:12px 0}
 aside>small{display:block;margin-top:20px;color:#536860}
 @media(max-width:780px){section{grid-template-columns:1fr;gap:28px}main{max-width:520px;margin:auto}.view{max-height:80vw;max-width:80vw;margin-inline:auto}h1{margin-top:20px}header{font-size:12px}#tiles{gap:3px}#tiles button{font-size:11px}#compare{gap:6px}.controls{gap:7px}select{font-size:14px;padding:6px}}
-</style></head>
-<body><header><a href="../../pub/#low">← Minghao Liu / Publications</a><span>ICPR 2022 · Fig. 2</span></header>
+#tiles button{font-size:14px}
+#tiles button[aria-pressed=true]{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.labels,.controls label,figcaption{font-size:14px}
+nav button,select{min-height:40px}
+#keys{margin-top:7px}
+@media(max-width:410px){#tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<link rel="stylesheet" href="../interaction.css"></head>
+<body><header><div class="demo-origin"><a href="../../">Minghao Liu</a><a class="demo-return" href="../../projects/#low"><span aria-hidden="true">←</span> Demos</a></div><span>ICPR 2022 · Fig. 2</span></header>
 <main>
 <h1>ChainGAN in low light</h1>
-<p>Drag the divider to compare two views of the same scene. Check the reference to see which details survive the change in brightness.</p>
+<p>Static panels from Figure 2, about 180 px wide. Fine texture is hard to judge at this scale. No live inference.</p>
+<div class="demo-guide"><span>Try Climber, set Right to Target and drag the divider across the rails.</span><button id="restore" class="demo-reset">↺ Reset</button></div>
 <section>
 <div>
 <div class="controls"><label>Left<select id="a"></select></label><label>Right<select id="b"></select></label></div>
 <div class="view" id="view" role="img"><span class="tile" id="right"></span><span class="tile" id="left"></span><div id="handle"></div></div>
-<input type="range" aria-label="Share of left image" id="split" value="42" min="0" max="100">
+<input type="range" aria-label="Share of left image" aria-describedby="keys" id="split" value="42" min="0" max="100">
 <div class="labels"><span id="labelA"></span><span id="labelB"></span></div>
+<div class="demo-hint" id="keys">Focus the slider and press ← or → to move by 1%.</div>
 </div>
 <aside>
 <nav aria-label="Scenes"><button id="prev" aria-label="Previous scene">←</button><h2 id="scene" aria-live="polite"></h2><button id="next" aria-label="Next scene">→</button></nav>
@@ -56,7 +69,6 @@ aside>small{display:block;margin-top:20px;color:#536860}
 <h2>Compare with the target</h2>
 <p id="hint"></p>
 <div id="compare"></div>
-<small>These are enlarged panels from the published figure. Each panel is about 180 pixels wide. The viewer runs locally and does not run the model.</small>
 </aside>
 </section>
 </main>
@@ -91,9 +103,9 @@ function render(){
   $('hint').textContent=hints[row];
   $('view').setAttribute('aria-label',names[row]+', '+labels[a]+' on left, '+labels[b]+' on right');
   tile($('left'),a,row);tile($('right'),b,row);
-  $('labelA').textContent=labels[a];$('labelB').textContent=labels[b];
+  slider.oninput();
   $('compare').replaceChildren();
-  for(const col of [a,b,6]){
+  for(const col of new Set([a,b,6])){
     const fig=document.createElement('figure'), pic=document.createElement('span'), cap=document.createElement('figcaption');
     pic.className='tile';tile(pic,col,row);cap.textContent=labels[col];
     fig.append(pic,cap);$('compare').append(fig);
@@ -102,12 +114,18 @@ function render(){
 function shift(delta){row=(row+names.length+delta)%names.length;render()}
 $('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);
 const view=$('view'),slider=$('split');
-slider.oninput=()=>view.style.setProperty('--x',slider.value+'%');
+slider.oninput=()=>{
+  view.style.setProperty('--x',slider.value+'%');
+  $('labelA').textContent=labels[$('a').value]+' '+slider.value+'%';
+  $('labelB').textContent=labels[$('b').value]+' '+(100-slider.value)+'%';
+  slider.setAttribute('aria-valuetext',$('labelA').textContent+', '+$('labelB').textContent);
+};
+$('restore').onclick=()=>{row=0;$('a').value=0;$('b').value=1;slider.value=42;render()};
 function drag(e){
   const box=view.getBoundingClientRect();
   slider.value=100*(e.clientX-box.left)/box.width;slider.oninput();
 }
 view.onpointerdown=e=>{if(e.isPrimary){view.setPointerCapture(e.pointerId);drag(e)}};
 view.onpointermove=e=>{if(view.hasPointerCapture(e.pointerId))drag(e)};
-render();slider.oninput();
+render();
 </script></body></html>

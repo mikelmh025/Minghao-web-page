@@ -100,6 +100,7 @@
   function recalculate() {
     settings = { alpha: +$('alpha').value, beta: +$('beta').value, position_pct: +$('window').value };
     $('betaValue').textContent = settings.beta;
+    $('beta').setAttribute('aria-valuetext',settings.beta === 0 ? '0, ignore confidence change' : settings.beta + ' times the confidence change');
     for (const [id,b] of [['light',3],['heavy',10]]) {
       $(id).setAttribute('aria-pressed',settings.beta===b && settings.alpha===0.5 && settings.position_pct===10);
     }
@@ -242,6 +243,7 @@
   $('reveal').onclick = () => showSolution($('solution').hidden);
   $('light').onclick = () => setSettings(DEFAULTS);
   $('heavy').onclick = () => setSettings({...DEFAULTS, beta:10});
+  $('restoreVote').onclick = () => choose(examples[0], 0);
   $('reset').onclick = () => setSettings(DEFAULTS);
   $('all').onclick = () => { included.fill(true); recalculate(); };
   for (const id of ['beta','alpha','window']) $(id).oninput = recalculate;
@@ -362,6 +364,12 @@
   get('votingButton').onclick=()=>mode(true);
   get('tryVote').onclick=()=>{get(models[get('model').value].beta===10?'heavy':'light').click();mode(true,true);};
   get('evidenceButton').onclick=()=>mode(false);
+  get('restore').onclick=()=>{
+    get('model').selectedIndex=0;
+    get('spread').checked=false;
+    get('baseline').selectedIndex=0;
+    results();
+  };
   get('model').onchange=results;
   get('spread').onchange=graph;
   get('baseline').onchange=results;

@@ -951,3 +951,27 @@ pre {
     column-gap: 6px;
   }
 }
+
+.cell-picker { display:flex; gap:10px 18px; align-items:center; flex-wrap:wrap; margin-bottom:20px }
+.cell-picker label { display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:15px }
+.cell-picker .demo-hint { flex:1 1 270px }
+.paper .cell-picker select, .paper .pair select { font-size:15px; min-height:39px }
+.paper .cellinfo, .paper .matrix-footer { font-size:14px }
+.paper .cellinfo a { display:inline-flex; align-items:center; min-height:40px; text-decoration:underline; text-underline-offset:3px }
+.paper .cellinfo a[hidden] { display:none }
+.paper .matrix button.active { outline:2px solid var(--ink); outline-offset:1px }
+.paper .matrix .axis-active { text-decoration:underline; text-underline-offset:2px }
+.paper .matrix span { font-size:12px }
+.paper .matrix { grid-template-columns:48px repeat(10,minmax(0,1fr)) }
+.paper .pager button,.paper .pager input, .paper #filters, .paper #reset { min-height:38px }
+@media(max-width:550px){
+  .cell-picker { display:grid;grid-template-columns:1fr 1fr }
+  .cell-picker label { display:grid; min-width:0; gap:4px }
+  .cell-picker select { width:100%;min-width:0 }
+  .cell-picker .demo-hint { grid-column:1/-1 }
+}
+
+.sr-cell { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.paper .matrix button[aria-pressed=true]:not(.active) { outline:2px dashed var(--ink); outline-offset:-2px }
+.paper .matrix button { cursor:crosshair }
+#chart,#frontier { cursor:crosshair }

@@ -5,12 +5,14 @@ description: A comparison of human and model errors on CIFAR-10N, with paired pr
 nav_section: /projects/
 ---
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../interaction.css">
 <script defer src="data/study.js"></script>
 <script defer src="data/rand1.js"></script>
 <script defer src="app.js"></script>
 
 <article class="wrap inner paper">
   <header class="paper-head">
+    <div class="demo-origin"><a href="../../">Minghao Liu</a><a class="demo-return" href="../../projects/#perception"><span aria-hidden="true">←</span> Demos</a></div>
     <div class="citation">AAAI 2025 · Oral presentation <small>CIFAR-10N · 10,000 images · 13 models</small></div>
     <h1>Human and AI Perceptual Differences<br> in Image Classification Errors</h1>
     <p class="authors">
@@ -57,10 +59,20 @@ nav_section: /projects/
       <h2>Agreement on joint errors</h2>
       <button id="filters" aria-expanded="false" aria-controls="matrices">Filter pairs</button>
     </div>
+    <div class="demo-guide">
+      <span>Try cat × dog. Pick labels below, click a cell or use the arrow keys to compare all three groups.</span>
+      <button id="restore" class="demo-reset">↺ Reset all</button>
+    </div>
+    <div class="cell-picker">
+      <label>Row <select id="row-class"></select></label>
+      <label>Column <select id="col-class"></select></label>
+      <span class="demo-hint">Each percentage below a grid uses all joint errors in its row. One image can contribute several pairs.</span>
+    </div>
+    <div id="cell-status" role="status" class="sr-cell"></div>
     <div id="matrices"></div>
     <div class="matrix-footer">
       <div class="legend"><span>0%</span><div class="scales" aria-hidden="true"></div><span>100%</span><span>of row</span></div>
-      <span>Select a cell to keep it highlighted.</span>
+      <span>Votes stay unchanged until you choose “View” below a matrix.</span>
     </div>
     <details>
       <summary>How to read the matrices</summary>
@@ -80,6 +92,7 @@ nav_section: /projects/
           <button id="next" aria-label="Next row">Next</button>
         </div>
       </div>
+      <p class="demo-hint">CIFAR-10N indices and recorded votes only. The original photos are not included.</p>
       <div id="subset" hidden>
         <span id="subset-name"></span>
         <button id="back-match" aria-label="Previous matching row">←</button>
@@ -118,6 +131,7 @@ nav_section: /projects/
       <label>Difficulty measure <select id="metric"><option value="confidence">Model confidence</option><option value="agreement">Other models correct</option></select></label>
       <label>Classifier <select id="focus"></select></label>
     </div>
+    <p class="demo-hint">Select a point or use the slider’s arrow keys to compare accuracy within each bin.</p>
     <div class="curve">
       <div class="plot">
         <svg id="chart" viewBox="0 0 680 300" role="img" aria-label="Human and model accuracy by difficulty"></svg>
@@ -141,7 +155,7 @@ nav_section: /projects/
     <div class="controls">
       <label>Model <select id="base"></select></label>
       <label>Partner <select id="partner"></select></label>
-      <button id="reset">Reset</button>
+      <button id="reset">Reset team</button>
     </div>
     <div class="teamgrid">
       <div class="panel">
@@ -180,7 +194,7 @@ nav_section: /projects/
   <section id="citation">
     <div class="heading"><h2>References</h2><button id="copy">Copy BibTeX</button></div>
     <details id="entries"><summary>Show BibTeX entries</summary>
-    <pre id="bib">@article{liu2025human,
+    <pre id="bib" tabindex="0" role="region" aria-label="BibTeX citation">@article{liu2025human,
   title   = {Human and AI Perceptual Differences in Image Classification Errors},
   author  = {Liu, Minghao and Wei, Jiaheng and Liu, Yang and Davis, James},
   journal = {Proceedings of the AAAI Conference on Artificial Intelligence},

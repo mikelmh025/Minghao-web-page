@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const {FPS, LAST, scenes, limits, preset, validate, run} = window.Playground;
+  const {FPS, LAST, THRESHOLD, scenes, limits, preset, validate, run} = window.Playground;
   const $ = id => document.getElementById(id);
   const buttons = [...document.querySelectorAll("[data-scene]")];
   const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
@@ -54,6 +54,57 @@
     el.replaceChildren(String(value) + " ", label);
   }
 
+  // Compare forecasts at the same barrier edit. Scrubbing only moves the cursors.
+  const panels = ["frozen", "tilt"].map((mode, i) => {
+    const panel = $("forecastPanel").content.firstElementChild.cloneNode(true);
+    const name = i === 0 ? "Ignore the edit" : "5° tilt error";
+    const select = panel.querySelector(".assumption");
+    select.textContent = name;
+    select.onclick = () => apply({mode});
+    const jumpButton = panel.querySelector(".jump-onset");
+    $("forecastPanel").before(panel);
+    return {mode, name, panel, select, jumpButton};
+  });
+
+  function compareForecasts() {
+    const edit = state.removed ? "Barrier removed" : "Shift (" + state.dx + ", " + state.dy + ") px";
+    $("comparisonScene").textContent = scenes[state.scene].title + " · " + edit;
+    const runs = panels.map(({mode}) => mode === state.mode ? result : run({...state, mode}));
+    const scale = Math.max(1, ...runs.map(r => r.gap[r.peak]));
+    panels.forEach(({mode, name, panel, select, jumpButton}, i) => {
+      const {gap, first, peak} = runs[i];
+      const line = gap.map((v, f) => (360 * f / LAST) + " " + (62 - 60 * v / scale)).join("L");
+      panel.querySelector(".mini-line").setAttribute("d", "M" + line);
+      panel.querySelector(".mini-fill").setAttribute("d", "M" + line + "V62H0Z");
+      panel.querySelector(".peak-value").textContent = gap[peak].toFixed(1) + " px";
+      select.setAttribute("aria-pressed", mode === state.mode);
+      const marker = panel.querySelector(".onset");
+      marker.hidden = jumpButton.disabled = first < 0;
+      const time = first < 0 ? "None" : (first / FPS).toFixed(2) + " s";
+      jumpButton.querySelector("strong").textContent = time;
+      jumpButton.setAttribute("aria-label", name + (first < 0
+        ? ", no divergence of at least " + THRESHOLD + " px"
+        : ", jump to first divergence at " + time + ", frame " + first));
+      if (first >= 0) marker.style.left = (100 * first / LAST) + "%";
+      jumpButton.onclick = first < 0 ? null : () => apply({mode, frame: first});
+    });
+    const [a, b] = runs.map(r => r.first);
+    const frames = Math.abs(b - a);
+    let text;
+    if (a < 0 && b < 0) text = "Neither forecast reaches " + THRESHOLD + " px of error in this run.";
+    else if (a < 0 || b < 0) text = (a < 0 ? "Only the 5° forecast" : "Only the forecast that ignores the edit") +
+      " reaches " + THRESHOLD + " px of error in this run.";
+    else if (a === b) text = "Both forecasts reach " + THRESHOLD + " px of error on frame " + a + ".";
+    else {
+      const difference = document.createElement("strong");
+      difference.textContent = (frames / FPS).toFixed(2) + " s " + (b > a ? "later" : "earlier");
+      $("timing").replaceChildren("The 5° forecast reaches " + THRESHOLD + " px of error ",
+        difference, " (" + frames + (frames === 1 ? " frame)." : " frames)."));
+      return;
+    }
+    $("timing").textContent = text;
+  }
+
   function drawFrame(frame) {
     state.frame = clamp(frame, 0, LAST);
     const f = state.frame;
@@ -67,6 +118,7 @@
     place($("actualDot"), actual[f]);
     place($("forecastDot"), forecast[f]);
     amount($("current"), gap[f].toFixed(1), "px");
+    $("compare").style.setProperty("--playhead", (100 * f / LAST) + "%");
     $("cursor").setAttribute("d", "M" + (f / LAST * 400) + " 0V54");
     $("back").disabled = f === 0;
     $("next").disabled = f === LAST;
@@ -91,6 +143,8 @@
       $("split").replaceChildren(frameLabel, " " + first);
       $("first").title = "Go to frame " + first + " (" + (first / FPS).toFixed(2) + " s)";
       const fraction = first / LAST;
+      $("splitMark").title = $("first").title;
+      $("splitMark").setAttribute("aria-label", "Jump to first divergence at frame " + first);
       $("splitMark").style.left = "calc(" + (fraction * 100) + "% + " + (8 - fraction * 16) + "px)";
     }
     amount($("max"), maximum.toFixed(1), "px");
@@ -150,6 +204,7 @@
     $("launchLabel").textContent = "Launch " + Math.hypot(s.start[2], s.start[3]).toFixed(0) + " px/s";
     $("gravity").textContent = "g = " + s.gravity + " px/s²";
     drawSummary();
+    compareForecasts();
     drawFrame(state.frame);
   }
 
@@ -199,6 +254,11 @@
   for (const b of buttons) b.addEventListener("click", () => {
     if (b.dataset.scene !== state.scene) restore({...preset(b.dataset.scene), mode: state.mode});
   });
+  $("similar").onclick = () => {
+    const example = {...preset("strike"), dx: 85, dy: -37};
+    restore({...example, frame: run(example).first});
+  };
+  $("restore").onclick = () => restore(preset("strike"));
   $("reset").onclick = () => restore(preset(state.scene));
   $("original").onclick = () => apply({dx: 0, dy: 0, removed: false});
   $("moved").onclick = () => apply({dx: lastMove[0], dy: lastMove[1], removed: false});
@@ -210,7 +270,7 @@
   $("back").onclick = () => jump(state.frame - 1);
   $("next").onclick = () => jump(state.frame + 1);
   $("restart").onclick = () => { jump(0); play(); };
-  $("first").onclick = () => jump(result.first);
+  $("splitMark").onclick = $("first").onclick = () => jump(result.first);
   $("peak").onclick = () => jump(result.peak);
   document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
   document.addEventListener("keydown", event => {

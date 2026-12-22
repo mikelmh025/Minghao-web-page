@@ -44,6 +44,7 @@ function formatCost(value) {
   }
   return value.toFixed(3);
 }
+const tagName = (i,v) => names[i]?.[v] ?? v;
 function rank(rows) {
   const query = controls.map(s=>Number(s.value));
   document.querySelectorAll('button[data-preset]').forEach(button=>{
@@ -66,7 +67,7 @@ function rank(rows) {
     li.querySelector('b').append(item);
     li.title = r.group+'/'+r.id;
     li.querySelector('output').textContent = formatCost(r.score);
-    li.querySelector('small').textContent = r.costs.map((c,i)=>c ? labels[i]+' +'+formatCost(c) : '').filter(Boolean).join(' · ') || 'Exact tag match';
+    li.querySelector('small').textContent = r.costs.map((c,i)=>c ? labels[i]+' '+tagName(i,query[i])+' → '+tagName(i,r.tags[i])+' (+'+formatCost(c)+')' : '').filter(Boolean).join(' · ') || 'Exact tag match';
     el('matches').append(li);
   }
 }

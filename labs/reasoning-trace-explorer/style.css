@@ -233,3 +233,14 @@ td.winner{color:var(--ink);font-weight:700}
 #samples button{font-size:12px}
 #method .steps{grid-template-columns:1fr}
 }
+
+.sourceNote,.key label,.presets button,.controls label,.controls select{font-size:14px}
+.key label{min-height:40px;cursor:pointer}
+.trace input[type=checkbox],.key input[type=checkbox]{width:21px;height:21px}
+.trace:has([aria-pressed=true]){box-shadow:inset 3px 0 var(--green)}
+.trace button:hover span:first-child{text-decoration:underline;text-underline-offset:3px}
+.model-row select,.compare select,.controls select,#samples button,.presets button,#reset{min-height:40px}
+#gainHelp{font-size:14px;margin-top:12px}
+.plot .demo-hint{margin-top:8px}
+#evidence .demo-guide{margin-bottom:0}
+@media(max-width:520px){.settings .controls{grid-template-columns:minmax(0,1fr);gap:8px}.controls select{font-size:15px}}

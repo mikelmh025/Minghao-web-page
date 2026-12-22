@@ -5,21 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Move a barrier and compare a forecast with a simulated path across three interactive physics experiments.">
 <title>World Model Playground · Minghao Liu</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23114945'/%3E%3Cpath d='M6 26L18 9L30 26' stroke='%23adf4da' stroke-width='2' fill='none'/%3E%3Ccircle cx='18' cy='9' r='5' fill='%23ffb472'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/site/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/site/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../../assets/site/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/site/apple-touch.png?v=2">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../interaction.css">
 <script defer src="physics.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
 <header>
   <div class="wrap top">
-    <a href="../../projects/#demos" class="brand">
+    <div class="demo-origin"><a href="../../" class="brand">
       <svg viewBox="0 0 34 34" width="32" height="32" aria-hidden="true">
         <rect width="34" height="34" rx="8" fill="currentColor"/>
         <path d="M5 25L17 9L29 25" fill="none" stroke="#b1ebdd" stroke-width="2" stroke-linecap="round"/>
         <circle cx="17" cy="9" r="4.5" fill="#ffb374"/>
       </svg>Minghao Liu
-    </a>
+    </a><a class="demo-return" href="../../projects/#playground"><span aria-hidden="true">←</span> Demos</a></div>
     <div class="actions">
       <a href="#method">Method</a>
       <button id="load" type="button" class="plain">
@@ -35,7 +39,10 @@
 <main class="wrap">
   <div class="intro">
     <h1>World Model Playground</h1>
-    <p>Move a barrier and compare two paths under hand-coded physics. <a href="../../projects/#world">View the P23 model replay</a></p>
+    <p>Hand-coded physics · The solid path uses your barrier. The dashed forecast uses the selected assumption. <a href="../../projects/#world">View the P23 model replay</a></p>
+  </div>
+  <div class="demo-guide"><span>Try Original, then drag the barrier and watch the gap. Switching scenes resets the barrier and frame.</span>
+    <button id="restore" class="demo-reset">↺ Reset all</button>
   </div>
   <div class="experiment">
     <div class="lab">
@@ -108,16 +115,17 @@
           <button id="back" aria-label="Previous frame" title="Previous frame"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M18 5 8 12l10 7z"/></svg></button>
           <button id="next" aria-label="Next frame" title="Next frame"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M6 5l10 7-10 7z"/></svg></button>
           <div class="timeline">
-            <input id="time" type="range" min="0" max="180" value="166" step="1" aria-label="Replay frame">
-            <i id="splitMark" aria-hidden="true"></i>
+            <input id="time" type="range" min="0" max="180" value="166" step="1" aria-label="Replay frame" aria-describedby="steps">
+            <button id="splitMark" aria-label="Jump to first divergence" hidden></button>
           </div>
           <output id="clock" for="time"></output>
           <button id="restart" aria-label="Restart playback" title="Restart playback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button>
         </div>
+        <div id="steps" class="demo-hint">Drag the timeline or use ← → for single frames. ▼ marks the first gap of at least 2 px.</div>
       </section>
     </div>
     <section class="controls" aria-label="Scene configuration">
-      <div class="row"><h2>Barrier position</h2><button id="reset" class="link">Reset</button></div>
+      <div class="row"><h2>Barrier position</h2><button id="reset" class="link">Reset scene</button></div>
       <div class="switch" role="group" aria-label="Barrier state">
         <button id="original">Original</button><button id="moved">Moved</button><button id="removed">Removed</button>
       </div>
@@ -135,14 +143,15 @@
           <option value="exact">Track exactly</option>
         </select>
         <p id="hint"></p>
+        <a class="compare-link" href="#compare">Compare forecasts ↓</a>
       </div>
       <div class="params"><span id="launchLabel"></span><span id="gravity"></span></div>
     </section>
   </div>
   <section class="metrics" aria-label="Position error">
     <div class="metric"><span>Current error</span><strong id="current"></strong></div>
-    <button class="metric" id="first" title="Jump to the first frame with at least two pixels of error"><span>First divergence <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span><strong id="split"></strong></button>
-    <button class="metric" id="peak" title="Jump to the frame with the largest error"><span>Peak error <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span><strong id="max"></strong></button>
+    <button class="metric" id="first" title="Jump to the first frame with at least two pixels of error"><span>Jump to first divergence <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span><strong id="split"></strong></button>
+    <button class="metric" id="peak" title="Jump to the frame with the largest error"><span>Jump to peak error <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span><strong id="max"></strong></button>
     <div class="curve">
       <div><span>Error over time</span><small>0 – 3 s</small></div>
       <svg id="graph" viewBox="0 0 400 54" preserveAspectRatio="none" role="img" aria-label="Position error over three seconds">
@@ -153,11 +162,37 @@
     </div>
   </section>
   <div class="callout"><span aria-hidden="true">↳</span><p id="finding"></p></div>
+  <section id="compare" aria-labelledby="compareTitle">
+    <div class="compare-intro">
+      <h2 id="compareTitle">Compare forecasts</h2>
+      <p id="timing" role="status"></p>
+      <button id="similar" title="Load Glancing strike with a shift of +85 px horizontally and −37 px vertically">Try similar peaks</button>
+    </div>
+    <div class="comparisons">
+      <template id="forecastPanel">
+        <div class="forecast-panel">
+          <button class="assumption" aria-pressed="false"></button>
+          <div class="mini-plot" aria-hidden="true">
+            <svg viewBox="0 0 360 64" preserveAspectRatio="none">
+              <path class="mini-fill"/>
+              <path class="mini-line" fill="none" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <i class="mini-cursor"></i><i class="onset"></i>
+          </div>
+          <div class="comparison-values">
+            <button class="jump-onset"><span>First ≥ 2 px</span><strong></strong></button>
+            <div><span>Peak error</span><strong class="peak-value"></strong></div>
+          </div>
+        </div>
+      </template>
+      <p class="compare-note"><span id="comparisonScene"></span> · Hand-coded physics · Shared scales over 0–3 s. Select a time to jump.</p>
+    </div>
+  </section>
   <section id="method">
     <div><h2>How it works</h2><a href="https://mikelmh025.github.io/Minghao-web-page/decks/world-models.html#p23">P23 slides ↗</a></div>
     <div>
       <h3>One launch, two paths</h3>
-      <p>Every scene runs twice from the same starting position and velocity. The simulation uses the ivory barrier. The forecast uses the geometry selected above. An orange outline marks its assumed barrier whenever that differs from the one you set.</p>
+      <p>The simulation and each forecast start with the same position and velocity. The simulation uses the ivory barrier. The forecast uses the geometry selected above. An orange outline marks its assumed barrier whenever that differs from the one you set.</p>
       <h3>What counts as a split?</h3>
       <p>We measure the straight-line distance between the two centers at 60 frames per second. First divergence is the first frame with at least 2 pixels of error. Click either highlighted metric to jump there. The chart scales to the peak of the current run.</p>
       <h3>What the comparison tells you</h3>

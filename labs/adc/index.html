@@ -5,14 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Automatic Dataset Construction · Clothing-ADC</title>
 <meta name="description" content="Explore how Clothing-ADC collected 1,076,738 images. Inspect example queries, compare curation rates and explore the published benchmarks.">
-<link rel="icon" href="../../assets/site/mark.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/site/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/site/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../../assets/site/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/site/apple-touch.png?v=2">
 <link rel="stylesheet" href="adc.css">
+<link rel="stylesheet" href="../interaction.css">
 <script src="results.js" defer></script>
 </head>
 <body>
 <header>
   <div class="wrap top">
-    <a class="back" href="../../pub/#adc"><span aria-hidden="true">←</span> Minghao Liu</a>
+    <div class="demo-origin"><a class="back" href="../../">Minghao Liu</a><a class="demo-return" href="../../projects/#adc"><span aria-hidden="true">←</span> Demos</a></div>
     <nav aria-label="Page"><a href="#examples">Examples</a><a href="#benchmark">Results</a><a href="#splits">Splits</a></nav>
   </div>
   <div class="wrap hero">
@@ -32,8 +36,8 @@
 </header>
 <main class="wrap">
   <section id="examples">
-    <div class="heading"><h2>From query to image</h2><div class="controls"><span id="count"></span><button id="prev" aria-label="Previous example">←</button><button id="next" aria-label="Next example">→</button></div></div>
-    <p>Choose a sample to see how its class and three attributes form a search query.</p>
+    <div class="heading"><h2>From query to image</h2><div class="controls"><button id="zoom" aria-controls="samples" aria-pressed="false">Enlarge</button><span id="count"></span><button id="prev" aria-label="Previous example">←</button><button id="next" aria-label="Next example">→</button></div></div>
+    <div class="demo-guide"><span>Pick a photo or use ← and → to see how its tags form a search query.</span><button id="restore" class="demo-reset">↺ Reset all</button></div>
     <div id="samples" role="group" aria-label="Examples from the paper"></div>
     <div class="query" aria-live="polite">
       <div><small>Class</small><b id="category"></b></div>
@@ -49,8 +53,8 @@
     <div class="heading"><h2>Which images did we keep?</h2>
       <div class="switch" id="mode"><button aria-pressed="true">Retention</button><button aria-pressed="false">Image count</button></div>
     </div>
-    <p>Search terms give us provisional labels. Filtering kept <strong>562,263 of 1,025,044</strong> training images. Select a class to inspect its counts.</p>
-    <div id="retention" aria-label="Curation by class"></div>
+    <p>Select a row to see the share kept from that class’s original training images. Overall, v3 kept <strong>562,263 of 1,025,044</strong>. The <a href="#splits">paper used different splits</a>.</p>
+    <div id="retention" role="group" aria-label="Curation by class"></div>
     <div id="selection" aria-live="polite"></div>
   </section>
   <section id="benchmark">
@@ -59,7 +63,7 @@
       <div class="tabs switch"><button aria-pressed="true">Detect errors</button><button aria-pressed="false">Noisy labels</button><button aria-pressed="false">Long tail</button></div>
     </div>
     <div class="columns benchmark" aria-live="polite">
-      <div><h3 id="metric"></h3><p id="explain"></p><a id="source" href="https://arxiv.org/pdf/2408.11338"></a></div>
+      <div><h3 id="metric"></h3><p id="explain"></p><div id="protocol" class="demo-hint"></div><a id="source" href="https://arxiv.org/pdf/2408.11338"></a></div>
       <div id="chart"></div>
     </div>
   </section>

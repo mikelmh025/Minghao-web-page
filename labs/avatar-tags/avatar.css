@@ -50,7 +50,8 @@ button{font:inherit;cursor:pointer;background:none;color:inherit;border:none;pad
 .line{min-height:32px;margin-bottom:16px}
 #reset,.links a,summary{color:var(--blue);font-size:15px;font-weight:550;cursor:pointer;text-underline-offset:4px}
 #reset:hover,summary:hover{text-decoration:underline}
-#tags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+/* The Direction selector needs room for “Downward slant”. */
+#tags{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,1fr) minmax(0,1fr);gap:14px}
 label{font-size:14px;color:var(--muted)}
 select{display:block;cursor:pointer;margin-top:4px;background:#fff;border:1px solid #c4cece;border-radius:6px;width:100%;padding:10px 6px;font-size:15px;color:var(--ink);height:42px}
 select:hover{border-color:var(--blue)}
@@ -89,11 +90,20 @@ footer{padding:25px 0 42px;font-size:14px}
  .resources{margin-top:18px}.hero p{font-size:17px}.fine{font-size:13px}
  .stats b{display:block;font-size:27px}.stats{font-size:13px}.columns{gap:30px}
 }
+@media(max-width:450px),(min-width:801px) and (max-width:1010px){
+ #tags{grid-template-columns:minmax(0,1fr) minmax(150px,1fr)}
+ #tags label:last-child{grid-column:span 2}
+}
 @media(max-width:440px){
  .resources svg{display:none}.resources a{padding:7px 12px}
- #tags{grid-template-columns:repeat(2,minmax(0,1fr))}.scope{margin-top:12px}
- #tags label:last-child{grid-column:span 2}.switch button{padding:7px 9px}
+ .scope{margin-top:12px}
+ .switch button{padding:7px 9px}
  .bar{grid-template-columns:89px 1fr 52px;font-size:13px}
  #matches li{grid-template-columns:20px 1fr auto;font-size:15px}
 }
 @media(max-width:360px){.back span{display:none}.top nav{gap:10px}.resources a{padding:7px 8px}.switch button{padding:6px}}
+
+#tags label,#matches small,.scope{font-size:14px;line-height:1.5}
+#tags select,#collection{font-size:15px;min-height:40px}
+.ranked .demo-hint{margin-block:8px 14px}
+#matches small{color:#475562}

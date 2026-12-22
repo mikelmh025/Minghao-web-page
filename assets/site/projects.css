@@ -124,3 +124,40 @@
   .folio { width:92% }
   .demo-index { font-size:12px; gap:3px }
 }
+
+#demos .links a { min-height:40px; text-underline-offset:4px }
+#demos .plate:hover { outline:2px solid var(--green); outline-offset:4px }
+#demos a:focus-visible { outline:3px solid #165ab1; outline-offset:4px }
+#demos .project:has(.plate:hover, .plate:focus-visible) .links a:first-child { text-decoration:underline }
+
+/* P23 anchors the opening. The separate playground has a smaller, linked preview. */
+@media(min-width:960px){
+  .folio #world { grid-template-columns: 36% minmax(0,1fr); gap:4% }
+}
+#world .links .icon { width:1.06em;display:inline-block }
+#world .links a,#world button,#world select { min-height:36px }
+.p-controls input[type=range] { min-height:32px }
+.next-experiment { display:grid;grid-template-columns:154px 1fr auto;align-items:center;gap:24px;border-top:1px solid var(--rule);margin-top:15px;padding-top:26px }
+.next-experiment h3 { font:400 24px/1.25 var(--serif) }
+.next-experiment h3 a { color:var(--green) }
+.next-experiment p { font-size:15px;color:var(--muted);max-width:52ch;margin:6px 0 0 }
+.next-experiment>a:last-child { font-size:15px;padding:10px 0 }
+#demos .project h3 a { text-decoration-thickness:1px;text-underline-offset:4px }
+@media(min-width:901px){
+  #demos .project { grid-template-columns:39% minmax(0,1fr);gap:5%;padding-block:34px }
+}
+@media(max-width:900px){
+  #demos .project { grid-template-columns:minmax(0,1fr);gap:20px;max-width:600px;margin-inline:auto;padding-block:30px }
+  #demos .project .plate { width:100%;margin-inline:auto }
+  #demos .demo-note { max-width:600px;margin-inline:auto }
+  #demos .project h3 { font-size:22px }
+}
+@media(max-width:760px){
+  .next-experiment { grid-template-columns:minmax(90px,26%) 1fr;gap:10px 18px }
+  .next-experiment>a:last-child { grid-column:2 }
+}
+@media(max-width:480px){
+  .next-experiment { grid-template-columns:1fr;gap:8px }
+  .next-experiment>a:first-child { display:none }
+  .next-experiment>a:last-child { grid-column:1 }
+}

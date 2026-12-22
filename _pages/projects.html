@@ -2,27 +2,79 @@
 layout: research
 title: Projects
 permalink: /projects/
-description: Explore work in progress, interactive demos, technical slides, earlier projects and games.
+description: Explore interactive demos, work in progress, technical slides, earlier projects and games.
 ---
 <link rel="stylesheet" href="{{ '/assets/site/projects.css' | relative_url }}">
 <div class="wrap inner folio">
   <div class="heading"><h1>Projects</h1><a href="https://github.com/mikelmh025">GitHub {% include icon.html name="arrow" %}</a></div>
   <div class="demo-index" role="navigation" aria-label="Project categories">
-    <a href="#ongoing" aria-label="Work in progress"><span>Work in progress</span><span class="short">Ongoing</span></a>
     <a href="#demos" aria-label="Interactive demos"><span>Interactive demos</span><span class="short">Demos</span></a>
+    <a href="#ongoing" aria-label="Work in progress"><span>Work in progress</span><span class="short">Ongoing</span></a>
     <a href="#slides">{% include icon.html name="slides" %}Slides</a>
     <a href="#independent" aria-label="Earlier projects"><span>Earlier projects</span><span class="short">Archive</span></a>
     <a href="#games">Games</a>
   </div>
+  <section class="collection" id="demos" aria-labelledby="demos-title">
+    <h2 id="demos-title">Interactive demos</h2>
+    <p class="demo-note">For the papers, original code and datasets, see <a href="{{ '/pub/' | relative_url }}">Publications</a>.</p>
+    <article class="project" id="reasoning">
+      <a class="plate" href="{{ '/labs/reasoning-trace-explorer/' | relative_url }}"><figure><img src="{{ '/assets/research/traces.png' | relative_url }}" width="992" height="400" alt="Mean confidence of correct and incorrect traces on AIME 2025"><figcaption>CDG paper · Fig. 2 (detail)</figcaption></figure></a>
+      <div><span class="venue">Interactive reading guide</span>
+      <h3><a href="{{ '/labs/reasoning-trace-explorer/' | relative_url }}">Reasoning Trace Explorer</a></h3>
+      <p>On four math benchmarks, CDG averaged 74.6% accuracy across four models, versus 69.2% for majority vote. Try changing the weight of a confidence gain on synthetic traces.</p>
+      <div class="links"><a href="{{ '/labs/reasoning-trace-explorer/' | relative_url }}">Explore results {% include icon.html name="arrow" %}</a><a href="{{ '/labs/reasoning-trace-explorer/' | relative_url }}#voting">{% include icon.html name="project" %}Voting sandbox</a><a href="https://github.com/mikelmh025/reasoning-trace-explorer">{% include icon.html name="code" %}Demo source</a></div></div>
+    </article>
+    <article class="project" id="perception">
+      <a class="plate" href="{{ '/labs/human-ai-perception/' | relative_url }}"><img src="{{ '/assets/research/joint-errors.svg' | relative_url }}" alt="Paired errors between humans, between models and across the two groups"></a>
+      <div><span class="venue">AAAI 2025 · Oral</span>
+      <h3><a href="{{ '/labs/human-ai-perception/' | relative_url }}">Human and AI classification errors</a></h3>
+      <p>When both were wrong, two models agreed on 78.75% of errors. A model and a human agreed on 34.96%. Inspect paired votes or test when to defer.</p>
+      <div class="links"><a href="{{ '/labs/human-ai-perception/' | relative_url }}#sources">{% include icon.html name="data" %}Inspect votes</a><a href="{{ '/labs/human-ai-perception/' | relative_url }}#team">Collaboration results {% include icon.html name="arrow" %}</a></div></div>
+    </article>
+    <article class="project" id="genir">
+      <a class="plate samples" href="{{ '/labs/genir-explorer/' | relative_url }}" aria-label="Open the visual search replay">
+      {% assign rounds = '0,3,10' | split: ',' %}
+      {% for round in rounds %}<figure><img src="{{ '/labs/genir-explorer/assets/503420-' | relative_url }}{{ round }}.jpg" alt="Generated search query at round {{ round }}" width="256" height="256"><figcaption>Round {{ round }}</figcaption></figure>{% endfor %}
+      </a>
+      <div><span class="venue">Recorded examples</span>
+      <h3><a href="{{ '/labs/genir-explorer/' | relative_url }}">GenIR Explorer</a></h3>
+      <p>Follow three recorded searches from the public GenIR dataset. The viewer uses a separate 13-photo gallery to illustrate how rankings change as a query evolves.</p>
+      <div class="links"><a href="{{ '/labs/genir-explorer/' | relative_url }}">Replay a search {% include icon.html name="arrow" %}</a><a href="https://github.com/mikelmh025/genir-explorer">{% include icon.html name="code" %}Demo source</a></div></div>
+    </article>
+    <article class="project" id="tags">
+      <a class="plate" href="{{ '/labs/avatar-tags/' | relative_url }}"><img loading="lazy" src="{{ '/assets/research/tags-small.jpg' | relative_url }}" alt="Hairstyles and their avatar matches"></a>
+      <div><span class="venue">NeSy 2025</span><h3><a href="{{ '/labs/avatar-tags/' | relative_url }}">Matching avatar hairstyles</a></h3>
+      <p>Change nine semantic tags and inspect the closest matches across 517 hairstyle profiles.</p>
+      <div class="links"><a href="{{ '/labs/avatar-tags/' | relative_url }}#search">Try a search {% include icon.html name="arrow" %}</a></div></div>
+    </article>
+    <article class="project" id="adc">
+      <a class="plate" href="{{ '/labs/adc/' | relative_url }}"><img loading="lazy" src="{{ '/assets/research/adc-small.jpg' | relative_url }}" alt="Clothing examples with color, material and pattern labels"></a>
+      <div><span class="venue">Preprint · 2024</span><h3><a href="{{ '/labs/adc/' | relative_url }}">Automatic Dataset Construction</a></h3>
+      <p>Follow a clothing query from collection to curation. In archive v3, filtering kept 562,263 of 1,025,044 training images. Compare retention by class.</p>
+      <div class="links"><a href="{{ '/labs/adc/' | relative_url }}#benchmark">Explore benchmarks {% include icon.html name="arrow" %}</a></div></div>
+    </article>
+    <article class="project" id="low">
+      <a class="plate" href="{{ '/labs/chaingan/' | relative_url }}"><img src="{{ '/assets/research/low-small.jpg' | relative_url }}" width="481" height="280" alt="Low-light and enhanced bicycles in the published figure"></a>
+      <div><span class="venue">ICPR 2022</span><h3><a href="{{ '/labs/chaingan/' | relative_url }}">ChainGAN for low-light enhancement</a></h3>
+      <p>Drag the divider across eight low-light scenes from Figure 2. Compare the enhanced image with its reference.</p>
+      <div class="links"><a href="{{ '/labs/chaingan/' | relative_url }}">Compare panels {% include icon.html name="arrow" %}</a></div></div>
+    </article>
+  <article class="project" id="playground">
+    <a class="plate" href="{{ '/labs/world-model-playground/' | relative_url }}"><img loading="lazy" src="{{ '/assets/site/world-frame.svg' | relative_url }}" width="804" height="474" alt="Two trajectories for the same launch with different barrier positions"></a>
+    <div><span class="venue">Hand-coded physics</span><h3><a href="{{ '/labs/world-model-playground/' | relative_url }}">World Model Playground</a></h3>
+    <p>Move a barrier and find the first frame where two paths diverge. Compare two assumptions under the same shift. For recorded model forecasts, see <a href="#world">P23</a>.</p>
+    <div class="links"><a href="{{ '/labs/world-model-playground/' | relative_url }}">Move the barrier {% include icon.html name="arrow" %}</a><a href="https://github.com/mikelmh025/world-model-playground">{% include icon.html name="code" %}Demo code</a></div></div>
+  </article>
+  </section>
   <section class="collection" id="ongoing" aria-labelledby="ongoing-title">
     <h2 id="ongoing-title">Work in progress</h2>
   <section class="paired" id="world">
     <div>
       <small class="venue">P23 · 16 input frames</small>
       <h2>Counterfactual motion prediction</h2>
-      <p>I’m building a code-based world model that predicts two seconds of motion. Here I keep the launch fixed and change the position of a barrier.</p>
-      <p>Compare the recorded forecasts with the simulator. The ball bounces off the original barrier and misses the shifted one.</p>
-      <div class="links"><a href="{{ '/assets/research/p23.mp4' | relative_url }}">{% include icon.html name="video" %}Video (9 s)</a><a href="{{ '/decks/world-models.html' | relative_url }}#p23">{% include icon.html name="slides" %}Method &amp; slides</a></div>
+      <p>Will the ball still hit the barrier if I move it? I’m testing how a code-based world model forecasts the next two seconds of motion.</p>
+      <p>With the launch fixed, the ball hits the original barrier. In <strong>Shifted</strong>, the ball misses the barrier. In <strong>Removed</strong>, there is no barrier. Both edits give the same path in this replay. Drag the timeline to compare forecast and simulation.</p>
+      <div class="links"><a href="{{ '/assets/research/p23.mp4' | relative_url }}">{% include icon.html name="video" %}Video (9 s)</a><a href="{{ '/decks/world-models.html' | relative_url }}#p23">{% include icon.html name="slides" %}Method &amp; slides</a><a href="https://github.com/mikelmh025/Minghao-web-page/blob/master/decks/p23.js">{% include icon.html name="data" %}Trajectory data</a></div>
     </div>
     <figure>
       <div id="p23-view"><img src="{{ '/assets/research/p23-poster.png' | relative_url }}" alt="Original and shifted barriers in the P23 simulation"></div>
@@ -33,60 +85,14 @@ description: Explore work in progress, interactive demos, technical slides, earl
       <figcaption>Recorded P23 replay &nbsp; · &nbsp; <span class="dashed">Forecast</span> &nbsp; <span class="solid">Simulation</span></figcaption>
     </figure>
   </section>
+  <aside class="next-experiment" aria-label="Related interactive demo">
+    <a href="{{ '/labs/world-model-playground/' | relative_url }}"><img src="{{ '/assets/site/world-frame.svg' | relative_url }}" alt="A simulated path and a forecast with a movable barrier"></a>
+    <div><h3><a href="{{ '/labs/world-model-playground/' | relative_url }}">Move the barrier yourself {% include icon.html name="arrow" %}</a></h3>
+    <p>Try the hand-coded physics playground and compare when two forecasts begin to diverge.</p></div>
+    <a href="#demos">All interactive demos {% include icon.html name="arrow" %}</a>
+  </aside>
   <script defer src="{{ '/decks/p23.js' | relative_url }}"></script>
   <script defer src="{{ '/assets/site/paired.js' | relative_url }}"></script>
-  </section>
-  <section class="collection" id="demos" aria-labelledby="demos-title">
-    <h2 id="demos-title">Interactive demos</h2>
-    <p class="demo-note">For the papers, original code and datasets, see <a href="{{ '/pub/' | relative_url }}">Publications</a>.</p>
-    <article class="project" id="reasoning">
-      <a class="plate" href="{{ '/labs/reasoning-trace-explorer/' | relative_url }}"><figure><img src="{{ '/assets/research/traces.png' | relative_url }}" width="992" height="400" alt="Mean confidence of correct and incorrect traces on AIME 2025"><figcaption>CDG paper · Fig. 2 (detail)</figcaption></figure></a>
-      <div><span class="venue">Interactive reading guide</span>
-      <h3>Reasoning Trace Explorer</h3>
-      <p>Compare confidence curves for four models and inspect the published voting results. A separate sandbox shows how CDG combines votes on synthetic traces.</p>
-      <div class="links"><a href="{{ '/labs/reasoning-trace-explorer/' | relative_url }}">Explore results {% include icon.html name="arrow" %}</a><a href="{{ '/labs/reasoning-trace-explorer/' | relative_url }}#voting">{% include icon.html name="project" %}Voting sandbox</a><a href="https://github.com/mikelmh025/reasoning-trace-explorer">{% include icon.html name="code" %}Demo source</a></div></div>
-    </article>
-    <article class="project" id="perception">
-      <a class="plate" href="{{ '/labs/human-ai-perception/' | relative_url }}"><img src="{{ '/assets/research/joint-errors.svg' | relative_url }}" alt="Paired errors between humans, between models and across the two groups"></a>
-      <div><span class="venue">AAAI 2025 · Oral</span>
-      <h3>Human and AI classification errors</h3>
-      <p>Inspect the votes on an image, then adjust the confidence threshold to see when a human partner improves accuracy.</p>
-      <div class="links"><a href="{{ '/labs/human-ai-perception/' | relative_url }}#sources">{% include icon.html name="data" %}Inspect votes</a><a href="{{ '/labs/human-ai-perception/' | relative_url }}#team">Collaboration results {% include icon.html name="arrow" %}</a></div></div>
-    </article>
-    <article class="project" id="genir">
-      <a class="plate samples" href="{{ '/labs/genir-explorer/' | relative_url }}" aria-label="Open the visual search replay">
-      {% assign rounds = '0,3,10' | split: ',' %}
-      {% for round in rounds %}<figure><img src="{{ '/labs/genir-explorer/assets/503420-' | relative_url }}{{ round }}.jpg" alt="Generated search query at round {{ round }}" width="256" height="256"><figcaption>Round {{ round }}</figcaption></figure>{% endfor %}
-      </a>
-      <div><span class="venue">Recorded examples</span>
-      <h3>GenIR Explorer</h3>
-      <p>Follow three recorded searches from the public GenIR dataset. The viewer uses a separate 13-photo gallery to illustrate how rankings change as a query evolves.</p>
-      <div class="links"><a href="{{ '/labs/genir-explorer/' | relative_url }}">Replay a search {% include icon.html name="arrow" %}</a><a href="https://github.com/mikelmh025/genir-explorer">{% include icon.html name="code" %}Demo source</a></div></div>
-    </article>
-    <article class="project" id="tags">
-      <a class="plate" href="{{ '/labs/avatar-tags/' | relative_url }}"><img loading="lazy" src="{{ '/assets/research/tags-small.jpg' | relative_url }}" alt="Hairstyles and their avatar matches"></a>
-      <div><span class="venue">NeSy 2025</span><h3>Matching avatar hairstyles</h3>
-      <p>Change nine semantic tags and inspect the closest matches across 517 hairstyle profiles.</p>
-      <div class="links"><a href="{{ '/labs/avatar-tags/' | relative_url }}">Try a search {% include icon.html name="arrow" %}</a></div></div>
-    </article>
-    <article class="project" id="adc">
-      <a class="plate" href="{{ '/labs/adc/' | relative_url }}"><img loading="lazy" src="{{ '/assets/research/adc-small.jpg' | relative_url }}" alt="Clothing examples with color, material and pattern labels"></a>
-      <div><span class="venue">Preprint · 2024</span><h3>Automatic Dataset Construction</h3>
-      <p>Compare label curation methods and learn how to stream examples from Clothing-ADC.</p>
-      <div class="links"><a href="{{ '/labs/adc/' | relative_url }}">Explore benchmarks {% include icon.html name="arrow" %}</a></div></div>
-    </article>
-    <article class="project" id="low">
-      <a class="plate" href="{{ '/labs/chaingan/' | relative_url }}"><img src="{{ '/assets/research/low-small.jpg' | relative_url }}" width="481" height="280" alt="Low-light and enhanced bicycles in the published figure"></a>
-      <div><span class="venue">ICPR 2022</span><h3>ChainGAN for low-light enhancement</h3>
-      <p>Drag the divider across eight low-light scenes to compare each enhancement with the reference photo.</p>
-      <div class="links"><a href="{{ '/labs/chaingan/' | relative_url }}">Compare panels {% include icon.html name="arrow" %}</a></div></div>
-    </article>
-  <article class="project" id="playground">
-    <a class="plate" href="{{ '/labs/world-model-playground/' | relative_url }}"><img loading="lazy" src="{{ '/assets/site/world-frame.svg' | relative_url }}" width="804" height="474" alt="Two trajectories for the same launch with different barrier positions"></a>
-    <div><h3>World Model Playground</h3>
-    <p>Move a barrier and find the first frame where two paths diverge. These three scenes use hand-coded physics. For the recorded model forecasts, see <a href="#world">P23</a>.</p>
-    <div class="links"><a href="{{ '/labs/world-model-playground/' | relative_url }}">Move the barrier {% include icon.html name="arrow" %}</a><a href="https://github.com/mikelmh025/world-model-playground">{% include icon.html name="code" %}Demo code</a></div></div>
-  </article>
   </section>
   <section class="collection" id="slides" aria-labelledby="slides-title">
     <h2 id="slides-title">Slides</h2>

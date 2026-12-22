@@ -116,3 +116,19 @@ dialog h2{font-size:26px}
 #rankline strong{margin-left:8px}
 #rankline [aria-pressed=true],#rankline [aria-pressed=true]:hover{background:var(--green);color:white}
 @media(max-width:815px){#rankline strong{display:block;margin:0}#rankline button{font-size:10px;padding-inline:0}#rankline{gap:2px}}
+
+.playback{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:10px}
+#speed{font:inherit;padding:6px 8px;border:1px solid #94a69d;border-radius:6px;color:var(--ink);background:white;min-height:38px}
+#rankline button{font-size:13px;min-height:42px;padding-inline:2px}
+#rankline button:is(:hover,[aria-pressed=true]) span{text-decoration:underline;text-underline-offset:3px}
+#strip{padding:7px}
+#strip .thumb{min-width:40px}
+.thumb:hover{outline:2px solid var(--green);outline-offset:2px}
+.thumb[aria-pressed=true]::after{content:"✓";position:absolute;bottom:0;right:0;color:white;background:var(--green);padding-inline:4px}
+.link{min-height:36px}
+@media(max-width:1000px){#rankline strong{display:block;margin:0}}
+@media(max-width:680px){#rankline{grid-template-columns:repeat(6,1fr);gap:4px}}
+
+.intro .cases{flex-shrink:0;max-width:100%}
+#position,#meta,.pair figcaption,#number{font-size:13px}
+@media(max-width:480px){.transport{flex-wrap:wrap}.transport #scrub{min-width:70px}.pair figcaption{font-size:12px;letter-spacing:.035em}}

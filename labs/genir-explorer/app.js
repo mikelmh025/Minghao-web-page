@@ -31,8 +31,9 @@ function preview(src, title, photo) {
   $('reader').showModal();
 }
 function loadPhoto(node,src,title,photo) {
-  node.replaceChildren();
-  node.disabled = !src;
+  node.textContent = 'Loading…';
+  node.setAttribute('aria-busy', Boolean(src));
+  node.disabled = true;
   if(!src) {
     node.textContent='Image missing';
     return;
@@ -42,8 +43,17 @@ function loadPhoto(node,src,title,photo) {
   image.onerror = () => {
     if (node.contains(image)) {
       node.textContent = 'Image unavailable';
+      node.setAttribute('aria-busy', 'false');
       node.disabled = true;
     }
+  };
+  image.hidden = true;
+  image.onload = () => {
+    if (!node.contains(image)) return;
+    image.hidden = false;
+    node.replaceChildren(image);
+    node.setAttribute('aria-busy', 'false');
+    node.disabled = false;
   };
   node.append(image);
   image.src = src;
@@ -54,7 +64,7 @@ function pause(){
   timer = null;
   $('play').textContent='▶ Play';
 }
-function updateText(){
+function updateText(expanded=false){
   const r=current.rounds[index];
   const feedback=textMode==='feedback';
   $('feedback').setAttribute('aria-pressed',feedback);
@@ -63,7 +73,11 @@ function updateText(){
   if(feedback) content=index===0 ? 'The first image comes from the initial query. Step forward to see how feedback from this image guided the next round.' :
       r.comparison ? 'On round '+(index-1)+' → '+index+'\n\n'+r.comparison.replaceAll('**','').replace(/^\* +/gm,'• ') : 'No feedback was supplied for this round.';
   else content=r.caption || 'No caption was supplied for this round.';
-  $('copy').textContent=content;
+  const expandable=feedback && content.length>300;
+  $('expand').hidden=!expandable;
+  $('expand').setAttribute('aria-expanded',expanded);
+  $('expand').textContent=expanded?'Collapse feedback':'Show full feedback';
+  $('copy').textContent=expandable && !expanded ? content.slice(0,300).replace(/\s+\S*$/,'')+'…' : content;
   $('copy').scrollTop=0;
 }
 function updateMatches(){
@@ -107,6 +121,7 @@ function seek(n,playing=false){
   $('prev').disabled=index===0;
   $('next').disabled=index===current.rounds.length-1;
   $('scrub').value=index;
+  $('scrub').setAttribute('aria-valuetext','Round '+index+' of '+(current.rounds.length-1));
   $('position').textContent=pad(index)+' / '+pad(current.rounds.length-1);
   $('number').textContent='R'+pad(index);
   $('roundTitle').textContent=r.missing?'Round '+index+' missing':index ? 'Refinement '+pad(index) : 'Initial query';
@@ -177,11 +192,20 @@ $('next').onclick=()=>seek(index+1);
 $('prev').onclick=()=>seek(index-1);
 $('scrub').oninput=e=>seek(Number(e.target.value));
 $('all').onclick=()=>{showAll=!showAll;updateMatches()};
+$('expand').onclick=()=>{
+  pause();
+  updateText($('expand').getAttribute('aria-expanded')!=='true');
+};
+function startTimer(){
+  clearInterval(timer);
+  timer=setInterval(()=>seek(index+1,true),2200/Number($('speed').value));
+}
+$('speed').onchange=()=>{if(timer)startTimer()};
 $('play').onclick=()=>{
   if(timer)return pause();
   if($('next').disabled)seek(0);
   $('play').textContent='Ⅱ Pause';
-  timer=setInterval(()=>seek(index+1,true),2200);
+  startTimer();
 };
 $('full').onclick=()=>{
   pause();
@@ -243,4 +267,6 @@ document.addEventListener('drop',e=>{
   if(!$('reader').open && e.dataTransfer.files.length)openFiles(e.dataTransfer.files);
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
-choose((location.hash === '#suitcase' && cases.find(c => c.id === '560752')) || cases[0]);
+const initial=(location.hash === '#suitcase' && cases.find(c => c.id === '560752')) || cases[0];
+$('restore').onclick=()=>{ $('speed').value='1'; choose(initial); };
+choose(initial);

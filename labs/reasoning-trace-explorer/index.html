@@ -5,7 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Read the published CDG results and explore voting on separate synthetic examples.">
   <title>Reasoning Trace Explorer · Minghao Liu</title>
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/site/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/site/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="../../assets/site/favicon-48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/site/apple-touch.png?v=2">
   <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../interaction.css">
   <script defer src="scoring.js"></script>
   <script defer src="examples.js"></script>
   <script defer src="app.js"></script>
@@ -13,13 +18,13 @@
 <body>
   <header>
     <nav class="wrap" aria-label="Project">
-      <a class="brand" href="../../projects/#demos">
+      <div class="demo-origin"><a class="brand" href="../../">
         <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
           <rect width="32" height="32" rx="9" fill="currentColor"/>
           <path d="M5 21l7-9 7 6 8-11" stroke="#fbf8e9" stroke-width="2.25" fill="none"/>
           <circle cx="19" cy="18" r="3" fill="#ffad77"/>
         </svg>Minghao Liu
-      </a>
+      </a><a class="demo-return" href="../../projects/#reasoning"><span aria-hidden="true">←</span> Demos</a></div>
       <a href="#method">Method</a>
       <a href="https://arxiv.org/abs/2605.25244" target="_blank" rel="noopener">Paper ↗</a>
     </nav>
@@ -39,6 +44,9 @@
       <button id="votingButton" aria-pressed="false" aria-controls="voting">Voting sandbox</button>
     </div>
     <section id="evidence" aria-label="Published aggregate results">
+      <div class="demo-guide"><span>Switch models and turn on error bars. Compare the two curves with the benchmark scores.</span>
+        <button id="restore" class="demo-reset">↺ Reset results</button>
+      </div>
       <div class="model-row"><label for="model">Model</label>
         <select id="model"><option>DeepSeek-R1-8B</option><option>Gemma-3-27B</option><option>QwQ-32B</option><option>gpt-oss-20B</option></select>
         <span id="params"></span>
@@ -47,11 +55,12 @@
         <section>
           <h2>Confidence along a solution</h2>
           <p class="context">AIME 2025 · 30 questions · 512 traces per question</p>
+          <p class="sourceNote"><strong>Approximate curves.</strong> Means and error bars were read from <a href="https://arxiv.org/pdf/2605.25244#page=4">Figure 2</a>. Raw traces are unavailable here.</p>
           <div class="key"><span>● Correct</span><span>■ Incorrect</span><label><input type="checkbox" id="spread"> Show error bars</label></div>
           <div id="paperPlot" role="img"></div>
           <div class="axis">Position in trace · 10 equal bins</div>
           <p id="gainText" aria-live="polite"></p>
-          <p class="sourceNote">Group means and error bars are approximate, read from <a href="https://arxiv.org/pdf/2605.25244#page=4">Fig. 2</a>. Mean gains come from <a href="https://arxiv.org/pdf/2605.25244#page=19">Table 5</a>.</p>
+          <p class="sourceNote">Mean gains come from <a href="https://arxiv.org/pdf/2605.25244#page=19">Table 5</a>.</p>
         </section>
         <section>
           <h2>Answer accuracy</h2>
@@ -74,7 +83,8 @@
     </section>
     <section id="voting" hidden aria-label="Illustrative voting">
     <div class="sandbox-row">
-      <p>Built-in problems and confidence values are synthetic. Use the controls to test the rule on these examples.</p>
+      <p>Try Stationery and lower β to 0. Watch the CDG answer change. Built-in traces are synthetic. Switching questions resets settings and votes.</p>
+      <button id="restoreVote" class="demo-reset">↺ Reset sandbox</button>
       <button id="dataButton" class="outline">Import / export JSON</button>
     </div>
     <div class="bar">
@@ -100,19 +110,19 @@
       <div class="controls">
         <div>
           <label for="beta">Gain weight β <output for="beta" id="betaValue"></output></label>
-          <input type="range" min="0" max="30" step="1" value="3" id="beta">
+          <input type="range" min="0" max="30" step="1" value="3" id="beta" aria-describedby="gainHelp">
 
         </div>
         <div>
           <label for="alpha">Vote exponent α</label>
-          <select id="alpha">
+          <select id="alpha" aria-describedby="gainHelp">
             <option value="0.5">0.5 · Square root of votes</option>
             <option value="1">1 · Full vote count</option>
           </select>
         </div>
         <div>
           <label for="window">Window size P</label>
-          <select id="window">
+          <select id="window" aria-describedby="gainHelp">
             <option value="10">First and last 10%</option>
             <option value="20">First and last 20%</option>
             <option value="30">First and last 30%</option>
@@ -122,10 +132,12 @@
         </div>
         <button id="reset">Reset settings</button>
       </div>
+      <p id="gainHelp"><strong>β</strong> weights the gain in confidence (last P% minus first P%). <strong>α</strong> sets how strongly the number of votes affects each answer’s score. The first answer wins an exact tie.</p>
     </section>
     <div class="workbench">
       <section class="plot">
         <div class="row"><h2>Confidence by position</h2><span id="traceLabel"></span></div>
+        <p class="demo-hint">Confidence is the mean negative log probability of the top 20 next tokens. Select a line or trace row to inspect it.</p>
         <div id="chart"></div>
         <div class="axis">Position in trace</div>
         <div id="detail"></div>

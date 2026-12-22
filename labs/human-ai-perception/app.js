@@ -32,25 +32,41 @@ function chooseVariant(name) {
 $("variant").onchange = () => {
   const name = $("variant").value;
   if (study[name]) return chooseVariant(name);
-  $("variant").disabled = true;
+  $("restore").disabled = $("variant").disabled = true;
   $("status").textContent = "Loading experiment…";
   const script = document.createElement("script");
   script.src = "data/" + name + ".js";
   script.onload = () => {
     chooseVariant(name);
-    $("variant").disabled = false;
+    $("restore").disabled = $("variant").disabled = false;
   };
   script.onerror = () => {
     alert("Experiment could not be loaded. Returning to the primary experiment.");
     $("variant").value = "rand1";
     chooseVariant("rand1");
-    $("variant").disabled = false;
+    $("restore").disabled = $("variant").disabled = false;
   };
   document.head.append(script);
 };
 
 let selectedCell = 33;
 let pinnedCell = selectedCell;
+for (const id of ["row-class", "col-class"]) {
+  options($(id), classes);
+  $(id).value = 3;
+  $(id).onchange = () => pinCell(10 * Number($("row-class").value) + Number($("col-class").value));
+}
+function pinCell(k) {
+  const previous = pinnedCell;
+  pinnedCell = k;
+  $("row-class").value = Math.floor(k / 10);
+  $("col-class").value = k % 10;
+  inspect(k);
+  for (const f of figures) f.pin(previous, k);
+  $("cell-status").textContent = figures.map(f =>
+    f.title + ", " + f.card.querySelector(".cellinfo span").innerText
+  ).join(". ");
+}
 let matching = [];
 const compact = window.matchMedia("(max-width: 780px)");
 // Matched relative luminance at each row percentage, from light to dark.
@@ -85,7 +101,7 @@ function figure(title, a, b) {
   const config = { card, pair, a, b, title };
   card.querySelector(".group-title").onclick = () => selectGroup(config);
   card.querySelector(".cellinfo a").onclick = () => {
-    pinnedCell = selectedCell;
+    pinCell(selectedCell);
     matching = [...config.examples[selectedCell]].sort((x, y) => x - y);
     $("subset-name").textContent =
       card.querySelector(".group-title").firstChild.textContent.trim() + " · " + cellLabel(selectedCell);
@@ -175,23 +191,21 @@ function drawMatrix(config) {
     if (last === k) return;
     if (last !== undefined) {
       cells[last].classList.remove("active");
-      cells[last].tabIndex = -1;
       labels[Math.floor(last / 10)].classList.remove("axis-active");
       grid.children[(last % 10) + 1].classList.remove("axis-active");
     }
     last = k;
     cells[k].classList.add("active");
-    cells[k].tabIndex = 0;
     const row = Math.floor(k / 10);
     labels[row].classList.add("axis-active");
     grid.children[(k % 10) + 1].classList.add("axis-active");
     const detail = note.querySelector("span");
     detail.innerHTML = "<b>" + cellLabel(k) + "</b> · " + (sums[row] ? pct(counts[k] / sums[row]) : "—");
-    detail.title = fmt(counts[k]) + " of " + fmt(sums[row]) + " pairs in this row";
+    detail.append(document.createElement("br"), fmt(counts[k]) + " of " + fmt(sums[row]) + " pairs");
     const link = note.querySelector("a"),
       count = examples[k].size;
     link.hidden = !count;
-    link.textContent = fmt(count) + (count === 1 ? " sample" : " samples") + " ↓";
+    link.textContent = "View " + fmt(count) + (count === 1 ? " sample" : " samples") + " ↓";
     link.setAttribute("aria-label", config.title + ", " + cellLabel(k) + ", " + link.textContent);
   };
   counts.forEach((n, k) => {
@@ -208,22 +222,30 @@ function drawMatrix(config) {
       "aria-label",
       title + " " + classes[row] + " to " + classes[col] + ", " + n + " of " + sums[row],
     );
+    el.tabIndex = k === pinnedCell ? 0 : -1;
+    el.setAttribute("aria-pressed", k === pinnedCell);
     el.onmouseenter = () => inspect(k);
     el.onclick = el.onfocus = () => {
-      pinnedCell = k;
-      inspect(k);
+      pinCell(k);
     };
     el.title = classes[row] + " × " + classes[col] + " · " + fmt(n) + " of " + fmt(sums[row]) + " pairs";
     el.onkeydown = (e) => {
       const step = { ArrowUp: -10, ArrowDown: 10, ArrowLeft: -1, ArrowRight: 1 }[e.key];
       if (step) {
         e.preventDefault();
+        if ((step === -1 && col === 0) || (step === 1 && col === 9)) return;
         cells[k + step]?.focus();
       }
     };
     grid.append(el);
     cells.push(el);
   });
+  config.pin = (prev, next) => {
+    cells[prev].tabIndex = -1;
+    cells[prev].setAttribute("aria-pressed", false);
+    cells[next].tabIndex = 0;
+    cells[next].setAttribute("aria-pressed", true);
+  };
   config.highlight(selectedCell);
 }
 options($("focus"), methods, "All models");
@@ -468,6 +490,20 @@ function defaults() {
 $("reset").onclick = () => {
   defaults();
   scoreTeam();
+};
+$("restore").onclick = () => {
+  defaults();
+  $("variant").value = "rand1";
+  $("row").value = 2798;
+  $("metric").value = "confidence";
+  $("focus").value = -1;
+  for (const f of figures) for (const sel of f.pair) sel.value = -1;
+  if ($("filters").getAttribute("aria-expanded") === "true") $("filters").click();
+  selectGroup(figures[1]);
+  $("individual").open = false;
+  pinCell(33);
+  chooseVariant("rand1");
+  $("cell-status").textContent = "Default experiment and selections restored.";
 };
 defaults();
 chooseVariant("rand1");

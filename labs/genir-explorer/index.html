@@ -5,22 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Replay eleven rounds of visual feedback and inspect which photograph a small retrieval system finds.">
 <title>GenIR Explorer · Minghao Liu</title>
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/site/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/site/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../../assets/site/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/site/apple-touch.png?v=2">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../interaction.css">
 <script defer src="samples.js"></script>
 <script defer src="core.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
 <header><div class="wrap top">
-  <a class="brand" href="../../projects/#demos">Minghao Liu · Projects</a>
+  <div class="demo-origin"><a class="brand" href="../../">Minghao Liu</a><a class="demo-return" href="../../projects/#genir"><span aria-hidden="true">←</span> Demos</a></div>
   <nav><a href="https://arxiv.org/abs/2506.06220">Paper ↗</a><a href="https://github.com/mikelmh025/generative_ir">Original code ↗</a>
     <button id="openImport" class="outline">Import replay</button></nav>
 </div></header>
 <main class="wrap">
   <div class="intro">
     <div><p class="eyebrow">Interactive demo &nbsp; / &nbsp; Visual retrieval</p><h1>GenIR Explorer</h1>
-      <p class="lead">Replay three public GenIR examples. This standalone viewer recomputes rankings on a separate 13-photo gallery.</p></div>
+      <p class="lead"><strong>Recorded replay · 13-photo gallery.</strong> These examples use a local ranking, independent of the paper’s benchmark. No live generation.</p></div>
     <div class="cases" role="group" aria-label="Select a replay" id="cases"></div>
+  </div>
+  <div class="demo-guide">
+    <span>Pick a replay to start at round 00. Try round 03, then open Feedback to see what changed.</span>
+    <button id="restore" class="demo-reset">↺ Reset</button>
   </div>
   <section class="workspace" aria-label="Visual feedback replay">
     <div class="visual">
@@ -38,9 +47,12 @@
       <div class="transport">
         <button id="play">▶ Play</button>
         <button id="prev" class="step" aria-label="Previous round">←</button>
-        <input aria-label="Round" type="range" min="0" max="10" value="0" id="scrub">
+        <input aria-label="Round" type="range" min="0" max="10" value="0" id="scrub" aria-describedby="steps">
         <button id="next" class="step" aria-label="Next round">→</button>
         <output for="scrub" id="position"></output>
+      </div>
+      <div class="playback demo-hint"><span id="steps">Drag or step with ← →.</span>
+        <label>Speed <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
       </div>
     </div>
     <aside>
@@ -52,6 +64,7 @@
         <button id="feedback" aria-pressed="false">Feedback</button>
       </div>
       <div id="copy" tabindex="0"></div>
+      <button class="link" id="expand" aria-controls="copy" aria-expanded="false" hidden>Show full feedback</button>
       <button class="link" id="full">Read full dialogue ↗</button>
     </aside>
   </section>

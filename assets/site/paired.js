@@ -11,7 +11,8 @@
     const seconds = ((frame-15)/30).toFixed(2) + ' s';
     el('time').textContent = seconds;
     step.setAttribute('aria-valuetext', seconds);
-    svg.setAttribute('aria-label', 'P23 at ' + seconds + '. At left the original barrier deflects the ball. At right the ball passes through the gap.');
+    const right = edit.value === 'move' ? 'shifted' : 'removed';
+    svg.setAttribute('aria-label', 'P23 at ' + seconds + '. Original barrier at left, ' + right + ' barrier at right. Dashed forecasts and solid simulated paths.');
     svg.innerHTML = ['on',edit.value].map((key,j) => {
       const {rail,ref,pred} = sceneP23[key];
       const line = (pts,color,w,dash='none') => '<polyline points="'+pts.map(p=>p.join(',')).join(' ')+'" stroke="'+color+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';

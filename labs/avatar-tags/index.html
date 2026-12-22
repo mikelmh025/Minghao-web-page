@@ -5,21 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interpretable avatar creation · NeSy 2025</title>
 <meta name="description" content="Explore how nine editable tags guide a search across 517 avatar hairstyles. Inspect the cost of each mismatch and try different collections.">
-<link rel="icon" href="../../assets/site/mark.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/site/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/site/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../../assets/site/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/site/apple-touch.png?v=2">
 <link rel="stylesheet" href="avatar.css">
+<link rel="stylesheet" href="../interaction.css">
 <script defer src="search.js"></script>
 </head>
 <body>
 <header>
   <div class="wrap top">
-    <a class="back" href="../../pub/#tags"><span aria-hidden="true">←</span> Minghao Liu</a>
+    <div class="demo-origin"><a class="back" href="../../">Minghao Liu</a><a class="demo-return" href="../../projects/#tags"><span aria-hidden="true">←</span> Demos</a></div>
     <nav aria-label="Page"><a href="#search">Search</a><a href="#results">Results</a><a href="#paper">Paper</a></nav>
   </div>
   <div class="wrap hero">
     <div>
       <div class="eyebrow">NeSy <span>/</span> 2025</div>
       <h1>Interpretable<br>avatar creation</h1>
-      <p>What if the curls look right but the part is wrong? Change one tag to find a closer hairstyle.</p>
+      <p>Search 517 hairstyles by tag. The portraits illustrate the presets. Catalog results have labels and scores only, with no renders.</p>
       <div class="resources">
         <a href="#search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Try it</a>
         <a href="https://github.com/mikelmh025/Tag-based-avatar"><svg viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg>Code</a>
@@ -48,10 +52,10 @@
         <button data-preset="2" aria-pressed="false">Twin braids</button>
       </div>
     </div>
-    <p>Change nine attributes to see which hairstyles match and how much each difference costs.</p>
+    <p>Try Short curls, then change Direction and watch the top five reorder. A preset replaces all nine tags.</p>
     <div class="workspace">
       <div>
-        <div class="line"><h3>Your tags</h3><button id="reset">Reset tags</button></div>
+        <div class="line"><h3>Your tags</h3><button id="reset" class="demo-reset">↺ Reset</button></div>
         <div id="tags"></div>
         <label class="scope">Search within<select id="collection"><option value="">All collections</option></select></label>
         <details><summary>How the score works</summary>
@@ -61,8 +65,9 @@
       </div>
       <div class="ranked">
         <div class="line"><h3>Closest matches</h3><span id="size"></span></div>
+        <div class="demo-hint">Your tag → catalog tag (+cost). Lower totals are closer. Zero means all nine tags match.</div>
         <ol aria-live="polite" id="matches"><li>Loading catalog…</li></ol>
-        <p class="fine">Lower scores mean closer matches. The demo searches the <a href="catalog.csv" download>tag catalog</a> in your browser. The portraits above illustrate the presets. The catalog contains no renders.</p>
+        <p class="fine">Download the <a href="catalog.csv" download>tag catalog (CSV)</a>.</p>
       </div>
     </div>
     <noscript>Interactive search requires JavaScript. <a href="catalog.csv" download>Download the catalog</a> to search offline.</noscript>
