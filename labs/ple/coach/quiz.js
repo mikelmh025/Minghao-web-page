@@ -1,37 +1,69 @@
-const $=q=>document.querySelector(q),panel=$('aside'),slider=$('input')
-const views=['原片 · 侧面','侧面 · 半速','正面 · 双手','背面 · 双手']
-const takes=[[40,54],[48,48],[56,41]]
-let reference=false,round=0,cam=0,frame=0,playing=false,start,done=false,score=0,handle
-function paint(f){
- frame=f;slider.value=f;$('#time').textContent='F'+String(f).padStart(2,'0')+' / 95'
- $('#view').textContent=views[cam];if(reference)$("#view").textContent="对照 · 同步推举"; const first=Math.min(...takes[round]);drawMotion(f,cam,reference?[first,first]:takes[round],done)
+const $=q=>document.querySelector(q),v=$('video'),bar=$('input'),layers=$('svg')
+const motions={
+ bar:{h:'翻上去了，这次算吗？',intro:'两次都撑到了杠上。找出摆动时脚超过横杠的那次，标出越线的一帧。',views:['斜前方','正侧面','横杠特写'],prompt:'哪一组的鞋尖高过了横杠？',peak:49,rule:'按 <a href="https://games.crossfit.com/workouts/open/2025/2" target="_blank" rel="noopener">CrossFit Open 25.2</a> 的单杠双力臂标准，摆动中脚的任何部分都不能高过横杠。这题用鞋尖最高处与杠高比较。'},
+ snatch:{h:'接住了，还是又推了一下？',intro:'两次最后都举稳了。找出蹲到底之后还在伸肘的那次，标出继续伸肘的一帧。',views:['斜前方','正面','接杠特写'],prompt:'哪一组在最低点之后还有推举动作？',peak:64,rule:'按 <a href="https://iwf.sport/wp-content/uploads/downloads/2026/10/IWF-TCRR-2026.pdf#page=6" target="_blank" rel="noopener">IWF 技术规则 2.5.1.4</a>，到达下蹲最低点后仍继续伸臂属于 press-out。这里用模拟髋部最低点作为时间参照。'}}
+let lift,cfg,take=0,cam=0,f=0,mark=null,review=false,bad,rate=.5,token=0
+const name=i=>'AB'[i],pad=i=>'F'+String(i).padStart(3,'0'),file=()=>lift+Number(take===bad)+cam
+const pressed=(selector,k)=>document.querySelectorAll(selector+' button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k))
+function display(i){
+ f=Math.max(0,Math.min(119,i));bar.value=f;$('#stamp').textContent=name(take)+' · '+pad(f)
+ layers.innerHTML=''
+ $('#note').textContent=review?'':'切换机位不会改变进度。拖动进度条，或用左右方向键逐帧看。'
+ if(!review)return
+ const row=tracking[file()][f],isBar=lift==='bar',wrong=take===bad
+ const [x,y,h,qty]=row
+ const active=isBar?qty>0:(f>62&&f<=71&&wrong)
+ let color=active?'#ff464b':'#cafb64'
+ if(isBar)layers.innerHTML='<path d="M0 '+h+'H960" stroke="white" stroke-width="3" stroke-dasharray="11 6" opacity=".85"/>'
+ if(cam!==0&&isBar)$('#note').textContent='白线为横杠高度。鞋尖'+(qty>0?'高出':'低于')+'约 '+Math.abs(qty).toFixed(1)+' cm。'
+ else if(isBar)$('#note').textContent='斜机位存在视差。切到正侧面或特写核对鞋尖高度。'
+ else $('#note').textContent=(f<62?'尚未到达':'已到达')+'最低点 F062　·　肘关节距伸直还差 '+Math.round(qty)+'°'
+ if((isBar&&cam===0))layers.innerHTML=''
+ if(isBar?f>39&&f<58:f>=55&&f<80)layers.innerHTML+='<rect x="'+(x-47)+'" y="'+(y-42)+'" width="94" height="84" rx="4" fill="none" stroke="'+color+'" stroke-width="6"/>'
 }
-function pause(){playing=false;cancelAnimationFrame(handle);$('#play').textContent='播放'}
-function run(){
- pause();if(frame>=95)paint(0);playing=true;$('#play').textContent='暂停'
- const speed=cam===1?12:24;start=performance.now()-frame*1000/speed
- function tick(t){if(!playing)return;paint(Math.min(95,Math.max(0,Math.floor((t-start)*speed/1000))));if(frame===95)pause();else handle=requestAnimationFrame(tick)}
- handle=requestAnimationFrame(tick)
+function go(i){v.pause();display(i);if(v.readyState>=1)v.currentTime=(f+.1)/30}
+function load(){
+ if(review&&$('#diff'))$('#diff').textContent=take===bad?'同帧切换到合格组':'同帧切换到失误组';const ticket=++token;v.pause();$('#status').textContent='载入录像…'
+ pressed('#takes',take);pressed('#angles',cam);display(f)
+ v.onloadedmetadata=()=>{if(ticket===token){v.playbackRate=rate;v.currentTime=(f+.1)/30}}
+ v.onloadeddata=()=>{if(ticket===token)$('#status').textContent=''}
+ v.onerror=()=>$('#status').textContent='录像未载入，请刷新重试。'
+ v.src='film/'+file()+'.mp4'
 }
-slider.oninput=()=>{pause();paint(+slider.value)}
-$('#prev').onclick=()=>{pause();paint(Math.max(0,frame-1))}
-$('#next').onclick=()=>{pause();paint(Math.min(95,frame+1))}
-$('#play').onclick=()=>playing?pause():run()
-function options(title,note,items,fn){
- panel.innerHTML='<small>第 '+(round+1)+' / 3 组</small><h2>'+title+'</h2><p>'+note+'</p><div class="actions">'+items.map((v,i)=>'<button><b>'+'ABCD'[i]+'</b>'+v+'</button>').join('')+'</div>'
- panel.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>fn(i))
+function reset(id){
+ lift=id;cfg=motions[id];bad=id==='bar'?1:0;take=0;cam=0;review=false;mark=null;f=id==='bar'?40:48
+ history.replaceState(null,'','#'+id)
+ pressed('.lifts',Number(id==='snatch'))
+ $('h1').textContent=cfg.h;$('#intro').textContent=cfg.intro;$('#prompt').textContent=cfg.prompt;$('#rule').innerHTML=cfg.rule
+ $('#angles').innerHTML=cfg.views.map(x=>'<button>'+x+'</button>').join('')
+ document.querySelectorAll('#angles button').forEach((b,i)=>b.onclick=()=>{cam=i;load()})
+ $('#result').hidden=true;$('#answer').hidden=false;$('#judge').disabled=true;$('#event').textContent='';load()
 }
-function reset(){reference=false;cam=0;done=false;paint(0)
- options('你想看哪段？','橙色这一只挡住了蓝色那只。两台备用相机拍的是同一次推举。',['侧面慢放','正面全景','背面全景'],i=>{
- cam=i+1;paint(0);run();options('哪一只先到顶？','可以暂停逐帧看。两侧小图记录各自的高度。',['橙色先到','蓝色先到','同时','这个角度看不出来'],decide)
- });if(!matchMedia('(prefers-reduced-motion: reduce)').matches)run()
+function toggle(){if(v.paused){if(f===119)go(0);v.playbackRate=rate;v.play().catch(()=>{})}else v.pause()}
+v.onplay=()=>{$('#play').textContent='暂停';const t=token;function tick(){if(!v.paused&&t===token){display(Math.floor(v.currentTime*30));requestAnimationFrame(tick)}}tick()}
+v.onpause=()=>$('#play').textContent='播放';v.onended=()=>display(119)
+$('#bar').onclick=()=>reset('bar');$('#snatch').onclick=()=>reset('snatch')
+$('#play').onclick=toggle;$('.view').onclick=toggle;$('#back').onclick=()=>go(f-1);$('#forward').onclick=()=>go(f+1)
+bar.oninput=()=>go(+bar.value)
+$('#speed').onclick=()=>{rate=rate===.5?.25:rate===.25?1:.5;v.playbackRate=rate;$('#speed').textContent=rate+'×'}
+document.querySelectorAll('#takes button').forEach((b,i)=>b.onclick=()=>{take=i;load()})
+$('#flag').onclick=()=>{go(f);mark={take,f};$('#judge').disabled=false;$('#event').textContent='已标记 '+name(take)+' 组 · '+pad(f)}
+$('#judge').onclick=()=>{
+ const barLift=lift==='bar',match=mark.take===bad,proof=barLift?tracking.bar11[mark.f][3]>0:mark.f>62&&mark.f<=71
+ review=true;take=bad;cam=2;f=cfg.peak;load()
+ $('#answer').hidden=true;$('#result').hidden=false
+ const why=barLift?'B 组的鞋尖在 F048 至 F051 高过杠。A 组最接近时仍在杠下。':'两组都在 F062 到底。A 组此时还差约 40°，直到 F071 才伸直。B 组在 F060 已经伸直。'
+ $('#result').innerHTML='<h2>'+(match?(proof?'这一帧能证明。':'组别对了，再看时间。'):'再看 '+name(bad)+' 组。')+'</h2><p>你的标记　'+name(mark.take)+' · '+pad(mark.f)+'</p><p>'+why+'</p><div class="actions"><button id="diff">同帧切换到合格组</button><button id="point">回到我的标记</button><button id="focus">回看判定帧</button><button class="primary" id="talkStart">回到场边，听选手说 →</button><button id="other">'+(barLift?'看抓举':'看双力臂')+' →</button></div>'
+ $('#diff').onclick=()=>{take=1-take;load()};$('#point').onclick=()=>{take=mark.take;f=mark.f;load()};$('#focus').onclick=()=>{take=bad;cam=2;f=cfg.peak;load()}
+ $('#talkStart').onclick=talk
+ $('#other').onclick=()=>{reset(barLift?'snatch':'bar');window.scrollTo(0,0)}
 }
-function decide(ans){
- pause();const [a,b]=takes[round],result=a===b?2:a<b?0:1,ok=cam!==1&&ans===result
- if(ok)score++
- const blind=cam===1;done=true;cam=2;paint(Math.min(a,b))
- panel.innerHTML='<small>正面回放　·　答对 '+score+' / '+(round+1)+'</small><h2>'+['橙色早了 '+(b-a)+' 帧','蓝色早了 '+(a-b)+' 帧','两边同时到顶'][result]+'</h2><p class="feedback">'+(blind?'侧面确实看不见蓝色。选能看见双手的镜头，再判断先后才能得分。':ok?'判断正确。':'再看一眼两只哑铃到顶的时刻。')+'</p><p>橙色 F'+a+'，蓝色 F'+b+'。'+(a===b?'两条曲线一起到顶。':'停在先到顶的这一帧，红框里那只还在往上走。')+'</p><div class="actions"><button id="compare">看同时到顶的对照</button><button class="primary" id="again">'+(round===2?'再来一遍':'下一组 →')+'</button></div>'
- $('#compare').onclick=()=>{pause();reference=!reference;paint(frame);$('#compare').textContent=reference?'回到学员原片':'看同时到顶的对照'}
- $('#again').onclick=()=>{round=(round+1)%3;if(!round)score=0;reset()}
+document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(f+(e.key==='ArrowRight'?1:-1))}})
+function talk(){
+ v.pause();review=true;take=bad;cam=2;f=cfg.peak;load()
+ $('#answer').hidden=true;$('#result').hidden=false
+ history.replaceState(null,'','#'+lift+'-talk');corner(lift,lift==='bar'?'看抓举 →':'看双力臂 →')
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});reset()
+$('#skip').onclick=talk
+const start=location.hash;reset(start.includes('snatch')?'snatch':'bar')
+if(start.endsWith('-talk'))talk()

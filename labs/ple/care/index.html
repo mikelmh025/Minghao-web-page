@@ -1,18 +1,15 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>让我自己来 · 居家陪护</title><link rel="stylesheet" href="../scene.css">
-<style>
-:root{--panel:#262620;--accent:#ffcb75;--muted:#c1bfb3;--line:#424038}body{background:#171712}
-figure{position:relative;margin:0}figcaption{padding:17px 19px;font-size:clamp(16px,1.5vw,20px);background:#36342a}figcaption small{display:block;margin-bottom:5px}
-#phone{display:flex;align-items:center;gap:12px;padding:16px 18px;font-size:14px}#avatar{background:#9dd9ba;color:#24352f;display:grid;place-items:center;width:39px;height:39px;border-radius:50%;flex-shrink:0}
-#phone svg{width:26px;margin-left:auto;color:#9dd9ba}#record{display:flex;gap:7px}#record span{width:28px;height:5px;background:var(--line);border-radius:3px}#record .pass{background:#9dd9ba}#record .miss{background:#fa817b}
-#path{display:grid;gap:7px;font-size:14px;margin-bottom:18px}#path div{padding:10px 12px;background:#ffffff0b;border-radius:7px}#path strong{font-size:13px;color:#aee2bb;display:block}
-#path .miss strong{color:#ff918e}#path .miss{box-shadow:inset 0 0 0 1px #c65652}
-</style></head><body><main>
-<header><a href="../#care">← 回到选题</a><span class="tag">VIDEO CALL　/　居家陪护</span></header>
-<h1>这通电话，谁来拨？</h1><p class="sub">陈阿姨想跟外孙女视频。陪她试三次，每次都从同一个通讯录开始。</p>
-<article><section>
-<div class="strip"><span id="day"></span><div id="record"></div></div>
-<figure><img src="call.webp" alt="陈阿姨坐在窗边看手机，陪护员坐在她身旁"><figcaption><small>陈阿姨</small><span id="words"></span></figcaption></figure>
-<div id="phone"><span id="avatar">宁</span><span id="screen"></span><svg viewBox="0 0 24 24" fill="currentColor"><rect x="1" y="5" width="14" height="14" rx="3"/><path d="M17 9l6-4v14l-6-4z"/></svg></div>
-</section><aside aria-live="polite"></aside></article>
-<footer><span>虚构对话与合成照片。每次选择都能重试。</span><a class="next" href="../photo/">下一题 · 合影 →</a></footer>
-</main><script src="call.js"></script></body></html>
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>听另一边怎么说</title>
+<link rel="stylesheet" href="../scene.css"><style>
+:root{color-scheme:light;--accent:#953818;--muted:#635e54;--line:#dbd5c8;--panel:#fffcf5}
+body{background:#f5f2eb;color:#28251e}main{width:min(1130px,93%)}article{grid-template-columns:minmax(0,1.15fr) minmax(360px,1fr);gap:28px}h1,blockquote{font-family:'Songti SC','Noto Serif CJK SC',serif}blockquote{font-weight:600;font-size:clamp(18px,1.5vw,21px);line-height:1.63;margin:7px 0 0}h1{margin:25px 0 8px}#art{aspect-ratio:1.54;background-color:#d5c7b5}button,.next,textarea{border:1px solid #d5cebf;font-size:15px}button:hover,.next:hover{background:#fff3e7}button.primary,button.primary:hover{color:#fff7ec;background:#953818}.response{padding:18px 23px 23px}.actions button{text-align:left}
+h2{margin:8px 0 17px}aside p{margin:10px 0 16px}small{font:600 13px/1.6 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.04em}
+textarea{font:inherit;display:block;width:100%;padding:12px;margin:10px 0;border-radius:8px;background:#fffefa;resize:vertical}summary{cursor:pointer;font-size:14px}details{margin-top:12px}details p{font-size:14px}#rail{margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}#rail button{font-size:14px;padding:8px 12px}.tag{font-size:13px}.sub{max-width:53em}.note{border-left:3px solid #debb85;padding-left:14px;white-space:pre-wrap;overflow-wrap:anywhere}footer{align-items:center}a:focus-visible,button:focus-visible,textarea:focus-visible{outline-color:#ae5220}
+@media(max-width:860px){.response{padding:14px 17px}aside{padding:17px}h1{font-size:27px;margin-top:16px}#art{aspect-ratio:1.88}.tag{font-size:12px}blockquote{font-size:17px}header{padding:12px 0}article{margin:15px 0}h2{font-size:18px;margin-bottom:10px}.actions button{padding:10px 12px;font-size:14px}}
+</style></head>
+<body><main>
+<header><a id="home">← 回到选题</a><span class="tag"></span></header>
+<h1></h1><p class="sub"></p>
+<article><section><div id="art" role="img"></div><div class="response" aria-live="polite"><small id="who"></small><blockquote></blockquote></div></section>
+<aside><small id="phase"></small><h2></h2><div id="choices" class="actions"></div><div id="rail"></div></aside>
+</article><footer><span>虚构情境，回应为预写分支。没有标准答案。笔记只留在当前页面。</span><a class="next" id="next"></a></footer>
+</main><script src="../stories/cases.js"></script><script src="../stories/story.js"></script></body></html>
