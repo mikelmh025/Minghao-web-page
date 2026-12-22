@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LAST LEG · 只有一次通话</title>
+<link rel="stylesheet" href="style.css">
+<style>.backlink{display:block;width:fit-content;margin:auto;padding:10px 16px 5px;color:inherit;text-decoration:none;font-size:13px;letter-spacing:.04em;opacity:.82}.backlink:hover{text-decoration:underline}</style>
+<body data-compare="false"><a class="backlink" href="../#relay">← 回到选题</a><main>
+<header><div class="logo"><i></i><i></i><i></i>LAST LEG</div><span>接力赛回放台</span><button id="compareOpen">Bad / Good 对照</button><button id="pairExit">返回答题 →</button><div id="progress"></div></header>
+<div class="title splitOnly"><h1>同一棒，两个剪法</h1><p>左边看错误，右边看正确回放。两侧显示的是同一播出时刻对应的比赛帧号。</p></div><div class="title quizOnly"><h1>你只有一次通话机会</h1><p>红旗挡住了交棒。你是导播，要把<strong>四道橙队</strong>最后一次交棒完整播出，不能漏帧或重复。</p></div>
+<div class="layout">
+<section class="monitor">
+ <div class="toolbar"><div class="led"></div><b>4 × 100 m</b><em>最后一棒</em>
+ <label class="splitOnly toggle"><input id="zoom" type="checkbox" checked> 放大交棒区</label><div class="tabs quizOnly"><button id="mainView" aria-pressed="true">主机位</button><button id="myView" hidden>我的剪辑</button><button id="refView" hidden>正确回放</button></div></div>
+ <div class="frame">
+ <canvas id="display" width="1024" height="576" aria-label="接力赛录像"></canvas>
+ <div class="splitOnly pairTags"><b>BAD</b><b>GOOD</b><span id="mismatch" hidden></span><samp id="posLeft"></samp><samp id="posRight"></samp></div><div class="tag" id="cam"></div><div class="tag" id="src"></div>
+ <div id="warn" hidden></div><div id="wait">载入赛道…</div>
+ </div>
+ <div class="bar">
+ <button id="play" aria-label="播放或暂停"><svg viewBox="0 0 20 20"><path id="playIcon" d="M5 2L18 10 5 18Z"/></svg></button>
+ <button id="prev" aria-label="上一帧">◀Ⅰ</button><button id="next" aria-label="下一帧">Ⅰ▶</button>
+ <samp id="counter"></samp><button id="full">↺ 从头播</button>
+ <button id="speed">1×</button><button id="audio" aria-pressed="true">语音开</button>
+ </div>
+ <div class="edit">
+ <div class="row"><b>播出时间线</b><span id="elabel"></span></div>
+ <div id="strip">
+ <div class="segments"><div>01</div><div id="insert">替换 36 帧</div><div>01</div></div>
+ <div id="cursor"></div><input aria-label="定位到播出帧" id="scrub" type="range" min="0" max="95" step="1" value="32">
+ </div>
+ <div class="axis"><span>F00</span><span>F30</span><span>F66</span><span>F95</span></div>
+ </div>
+ <div id="jumps" hidden><span>定格检查</span><button data-f="30">切入 F30</button><button data-f="47">交棒 F47</button><button data-f="66">切回 F66</button></div>
+ <div class="sync">
+ <div class="row"><b>同一次同步闪光</b><span>各机位记录的本地帧号</span></div>
+ <div id="clocks"></div>
+ </div>
+</section>
+<aside class="splitOnly pairPanel">
+<div class="steps"><strong>BAD / GOOD</strong>选择一种失误</div>
+<div id="pairButtons" class="choices"></div>
+<h2 id="pairTitle"></h2><p id="pairNote"></p>
+<div id="pairStats"></div>
+<button class="primary" id="pairJump"></button>
+<p class="hint">按空格播放，左右键逐帧检查。</p>
+</aside>
+<aside class="quizOnly">
+ <div class="steps" id="steps"></div>
+ <div id="panel"></div>
+</aside>
+</div>
+<footer><span>APEX / REPLAY DESK &nbsp; · &nbsp; 96 FRAMES</span>
+<details><summary>模拟说明和快捷键</summary><p>同一场虚构比赛的两次独立推演。运动用 96 帧采样，默认以每秒 24 帧慢放。语音由系统合成，对话为预写脚本。特写画面提交前不回传，通话不改变录像。上下两端帧号都算在片段内。</p><p>空格播放或暂停，左右键逐帧。交棒是否完整，按指定跑道、交接时双手可见和时间连续三项检查。红框用于提示遮挡、错道或时间跳变位置。</p></details></footer>
+</main>
+<script src="media.js"></script><script src="model.js"></script><script src="app.js"></script>
+<script src="compare.js"></script></body></html>

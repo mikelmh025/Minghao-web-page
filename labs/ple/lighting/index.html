@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ORBIT · 夜间调频 | 灯位试拍</title>
+<link rel="stylesheet" href="rig.css">
+<style>.backlink{display:block;width:fit-content;margin:auto;padding:10px 16px 5px;color:inherit;text-decoration:none;font-size:13px;letter-spacing:.04em;opacity:.82}.backlink:hover{text-decoration:underline}</style>
+<body data-start="before"><a class="backlink" href="../#lighting">← 回到选题</a>
+<main>
+<header><div class="logo"><i></i>ORBIT</div><span>夜间调频</span><small>LIGHTING LAB &nbsp; / &nbsp; 01</small></header>
+<div class="brief"><h1>让灯退出镜头</h1><p>拖动灯架或调整高度，让收音机背后的镜子和桌面在整段运镜里都看不到灯具。</p></div>
+<div class="desk">
+<section class="monitor">
+<div class="takes" aria-label="灯位方案">
+<button id="before" aria-pressed="true">初拍</button>
+<button id="good" aria-pressed="false">Good<span> · 右侧补光</span></button>
+<button id="fixed" aria-pressed="false">Fixed<span> · 左移修复</span></button>
+<label class="check"><input id="split" type="checkbox"><span id="splitLabel">同帧对照</span></label>
+</div>
+<div class="screen" id="viewer">
+<div id="leftBadge">初拍</div>
+<canvas width="1024" height="576" id="shot" aria-label="收音机广告画面"></canvas>
+<div id="loading">正在载入镜头…</div>
+<div id="frameBadge"><i></i><span id="where"></span></div>
+<div class="tc" id="tc"></div>
+</div>
+<div class="transport">
+<button id="play" aria-label="播放或暂停" title="播放或暂停 (空格)"><svg viewBox="0 0 20 20"><path id="playIcon" d="M5 2L18 10 5 18Z"/></svg></button>
+<button id="prev" aria-label="上一帧" title="上一帧 (←)"><svg viewBox="0 0 20 20"><path d="M4 3H6V17H4ZM16 3V17L7 10Z"/></svg></button>
+<button id="next" aria-label="下一帧" title="下一帧 (→)"><svg viewBox="0 0 20 20"><path d="M14 3H16V17H14ZM4 3L13 10 4 17Z"/></svg></button>
+<strong id="counter"></strong>
+<button id="replay"><span>↺</span> 从头<span class="wide">试拍</span></button>
+<label class="check"><input type="checkbox" id="loop">循环</label>
+<label class="check"><input type="checkbox" id="mark" checked>红框标注</label>
+</div>
+<div class="timeline">
+<div class="sub"><b>全片检查</b><span id="status"></span><button id="peak"></button></div>
+<div class="graph">
+<div id="history" aria-hidden="true"></div>
+<div id="bars" aria-hidden="true"></div>
+<div id="cursor"></div>
+<input id="seek" type="range" min="0" max="95" step="1" aria-label="逐帧检查">
+</div>
+<div class="axis"><span>0 s</span><span>1 s</span><span>2 s</span><span>3 s</span><span>4 s</span></div>
+<div id="ranges"></div>
+</div>
+</section>
+<section class="control">
+<div class="sub"><b>灯位</b><small>俯视图</small><button id="reset">复位 ↺</button></div>
+<svg id="map" viewBox="0 0 380 230" xmlns="http://www.w3.org/2000/svg" aria-label="片场俯视图，拖动橙色灯具或点按虚线框内任意位置">
+<defs>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse" x="284" y="62"><circle r="1" cx="1" cy="1" fill="#44474d"/></pattern>
+<linearGradient id="beam" x1="0" x2="0" y1="1" y2="0"><stop stop-color="#ff984a" stop-opacity=".3"/><stop offset="1" stop-color="#ff984a" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="380" height="230" fill="url(#dots)"/>
+<path id="lightBeam" fill="url(#beam)"/>
+<path d="M210 31L258 31 258 26 210 26Z" fill="#8ac5e4"/><path d="M211 34H258" stroke="#5d91a9"/>
+<text x="200" y="34" text-anchor="end">镜子</text>
+<circle cx="284" cy="62" r="24" stroke="#515459" fill="#27292b"/>
+<rect x="269" y="56" width="30" height="12" rx="3" fill="#d64535"/><text x="315" y="66">收音机</text>
+<path id="track" fill="none" stroke="#aab3c2" stroke-width="1.25" stroke-dasharray="4 3"/>
+<text x="202" y="119" text-anchor="end">相机轨迹</text>
+<g id="cam"><path d="M0 0L-37 -64H37Z" fill="#bcd2ec" opacity=".11"/><path fill="#e0ecfc" d="M-8 -3H8v10H-8ZM-5 -9H5L3 -4H-3Z"/></g>
+<rect x="32" y="140" width="312" height="52.8" rx="4" fill="#ff8826" fill-opacity=".055" stroke="#be7f50" stroke-dasharray="4 4"/>
+<text x="188" y="216" text-anchor="middle" style="fill:#e5ad80">拖动灯架，或点按虚线框内任意位置</text>
+<g id="route" pointer-events="none">
+<path id="shift" stroke="#ffbf8c" stroke-dasharray="3 3" opacity=".8"/>
+<rect x="148" y="136" width="54" height="14" rx="4" fill="#262326" stroke="#a0a1a5" stroke-dasharray="4 2"/>
+<text x="175" y="147" text-anchor="middle" style="font-size:10px">初拍</text>
+</g>
+<g id="lamp">
+<rect x="-27" y="-8" width="54" height="15" rx="4" fill="#ff984f" stroke="#ffb778"/>
+<rect x="-22" y="-6" width="44" height="3" rx="1.5" fill="#fff0c9"/>
+<path d="M-8 2h16M-4 5h8" stroke-width="1.7" stroke="#80401e" stroke-linecap="round"/>
+<rect x="-31" y="-22" width="62" height="44" fill="transparent"/>
+</g>
+</svg>
+<div id="note"></div>
+<div class="sliders">
+<label>左右 <output for="x"></output><input type="range" id="x" min="-10.5" max="2.5" step="0.01"></label>
+<label>前后 <output for="z"></output><input type="range" id="z" min="3.25" max="5.45" step="0.01"></label>
+<label>灯心高度 <output for="h"></output><input type="range" id="h" min="1.25" max="3.85" step="0.01"></label>
+</div>
+<div class="criteria"><span>穿帮判定</span><div class="switch"><button id="normal" aria-pressed="true">明显 ≥ 1%</button><button id="strict" aria-pressed="false">细查 ≥ 0.03%</button></div></div>
+<div class="compare"><button id="save">记住灯位</button><button id="swap" disabled>切换对比</button></div>
+<div id="memory">可保存一个灯位，在同一帧来回比较。</div>
+<div class="challenge"><div><b>这一帧没露灯，能收工吗？</b><p>换个灯位，从 F53 继续播放试试。</p></div><button id="try">试一下 →</button></div>
+</section>
+</div>
+<footer><span>04 SEC &nbsp; / &nbsp; 24 FPS &nbsp; / &nbsp; 76° ARC</span><details><summary>如何判断穿帮？</summary>
+<p>同帧对照展示左右两版画面各自的左半幅，方便观察镜面与桌面。切换灯位时保留播放进度，时间线细线对应初拍，实心柱对应所选灯位。</p><p>每帧沿镜子和桌面、底座的反射路径检查灯面、边框与支架，按命中采样点占整幅画面的比例绘图。橙色表示达到阈值，灰色表示低于阈值。点击色条可逐帧查看，红框分别跟踪镜子和桌面上的灯具倒影，取消勾选可看原画。帧号从 0 开始。</p>
+<p>使用原片的相机轨迹、固定主光和场景遮挡。灯具朝向固定，前后位置以收音机为原点。浏览器近似计算灯具投影、虚焦和补光，检查时每 4 × 4 像素采一点。细小反光可能漏检，结果仅用于这个虚拟片场。</p></details></footer>
+</main>
+<script src="assets.js"></script>
+<script src="optics.js"></script>
+<script src="takes.js"></script>
+<script src="rig.js"></script>
+</body></html>
