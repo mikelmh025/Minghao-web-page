@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neurosymbolic Tag-Based Annotation for Interpretable Avatar Creation · NeSy 2025</title>
+<link rel="stylesheet" href="../paper.css"></head>
+<body>
+<header><a href="../../pub/#tags">← Minghao Liu / Publications</a><span>NeSy 2025 · PMLR 284</span></header>
+<main>
+<div class="hero"><div>
+<div class="kicker">Interpretable avatar creation</div>
+<h1>Matching hairstyles with semantic tags</h1>
+<p class="lead">Describe the length, direction and texture of hair. A neural network predicts nine attributes. A weighted search explains which avatar hairstyles come closest.</p>
+<nav><a href="#search">Try a search ↓</a><a href="https://proceedings.mlr.press/v284/liu25a.html">Paper</a><a href="https://github.com/mikelmh025/Tag-based-avatar">Code</a><a href="https://huggingface.co/datasets/mikelmh025/avatar-hairstyle-tags">Dataset</a></nav>
+</div><figure><img src="../../assets/research/tags.jpg" alt="Six portraits and the avatar hairstyles predicted for them"><figcaption>Figure 1 from the paper. Compare the part and outline of each hairstyle with the avatar below it.</figcaption></figure></div>
+<section id="search"><div class="kicker">Interactive retrieval · Appendix A</div><h2>What changes the closest match?</h2>
+<p>Switch from a center part to swept back, or change braid presence. Each row shows the attributes that add to its distance. Lower scores mean closer matches.</p>
+<div class="columns"><div><div class="controls" id="tags"></div>
+<div class="row" style="margin-top:18px"><label>Search within<select id="collection"><option value="">All collections</option></select></label><button id="reset">Reset tags</button></div>
+<p class="note">Length and curl levels run from low to high. Braid details use the original category IDs. Each mismatch counts independently, even when braid presence is set to No.</p></div>
+<div class="panel"><div class="row"><strong>Closest matches</strong><span class="chip" id="size"></span></div><ol aria-live="polite" id="matches"><li>Loading catalog…</li></ol></div></div>
+<p class="note">This demo ranks <a href="catalog.csv" download>517 recovered avatar tag profiles</a> locally. The IDs refer to catalog rows. No face photo or avatar rendering is required.</p></section>
+<section class="columns"><div><div class="kicker">Figure 4 · paper results</div><h2>When did annotators agree?</h2><p>Picking a single asset directly gave 31.0% agreement. With the tag method, the top choice agreed 52.0% of the time. Allowing four alternatives raised agreement to 80.3%.</p></div>
+<div class="panel" id="chart"></div></section>
+<section><h2>Neurosymbolic Tag-Based Annotation for Interpretable Avatar Creation</h2>
+<p>Minghao Liu, Zeyu Cheng, Shen Sang, Jing Liu and James Davis · 2025</p>
+<p class="note">The paper describes a ResNet-50 predictor and a separate search over tagged assets. This demo reconstructs only the search step. It uses a filtered 2023 catalog, which can differ from the final study. The paper figures report the original experiments.</p></section>
+</main><footer><a href="../../projects/">More projects</a><a href="https://proceedings.mlr.press/v284/liu25a.html">Proceedings and citation ↗</a></footer>
+<script src="search.js"></script></body></html>

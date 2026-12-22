@@ -78,7 +78,11 @@
     "title": "Neurosymbolic Tag-Based Annotation for Interpretable Avatar Creation",
     "authors": "Minghao Liu, Zeyu Cheng, Shen Sang, Jing Liu, James Davis",
     "url": "https://proceedings.mlr.press/v284/liu25a.html",
-    "role": "First author"
+    "role": "First author",
+    "project": "/labs/avatar-tags/",
+    "dataset": "https://huggingface.co/datasets/mikelmh025/avatar-hairstyle-tags",
+    "dataset_label": "Tags",
+    "code": "https://github.com/mikelmh025/Tag-based-avatar"
   },
   {
     "id": "perception",
@@ -103,7 +107,10 @@
     "title": "Automatic Dataset Construction (ADC): Sample Collection, Data Curation, and Beyond",
     "authors": "Minghao Liu, Zonglin Di, Jiaheng Wei, Zhongruo Wang, Hengxiang Zhang, Ruixuan Xiao, Haoyu Wang, Jinlong Pang, Hao Chen, Ankit Shah, Hongxin Wei, Xinlei He, Zhaowei Zhu, Haobo Wang, Lei Feng, Jindong Wang, James Davis, Yang Liu",
     "url": "https://arxiv.org/abs/2408.11338",
-    "role": "First author"
+    "role": "First author",
+    "project": "/labs/adc/",
+    "dataset": "https://huggingface.co/datasets/mikelmh025/ClothingADC",
+    "dataset_label": "Clothing-ADC"
   },
   {
     "id": "math",
@@ -143,7 +150,8 @@
     "authors": "Jiaheng Wei, Minghao Liu, Jiahao Luo, Andrew Zhu, James Davis, Yang Liu",
     "url": "https://arxiv.org/abs/2101.07524",
     "code": "https://github.com/UCSC-REAL/DuelGAN",
-    "role": "Co-first author"
+    "role": "Co-first author",
+    "reproduction": "https://github.com/mikelmh025/DuelGAN"
   },
   {
     "id": "input",
@@ -152,7 +160,9 @@
     "group": "Data & vision",
     "title": "How Much Does Input Data Type Impact Final Face Model Accuracy?",
     "authors": "Jiahao Luo, Fahim Hasan Khan, Issei Mori, Akila de Silva, Eric Sandoval Ruezga, Minghao Liu, Alex Pang, James Davis",
-    "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Luo_How_Much_Does_Input_Data_Type_Impact_Final_Face_Model_CVPR_2022_paper.pdf"
+    "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Luo_How_Much_Does_Input_Data_Type_Impact_Final_Face_Model_CVPR_2022_paper.pdf",
+    "code": "https://github.com/mikelmh025/face-input-study",
+    "code_label": "Partial reproduction"
   },
   {
     "id": "low",

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automatic Dataset Construction (ADC) · Clothing-ADC</title>
+<link rel="stylesheet" href="../paper.css"></head>
+<body>
+<header><a href="../../pub/#adc">← Minghao Liu / Publications</a><span>Data &amp; vision · 2024</span></header>
+<main>
+<div class="hero"><div>
+<div class="kicker">Sample collection, data curation, and beyond</div>
+<h1>Automatic Dataset Construction</h1>
+<p class="lead">A search for “dress” can miss a brown velvet dress with polka dots. ADC combines clothing types with color, material and pattern to collect more specific examples, then checks their labels.</p>
+<nav><a href="https://huggingface.co/datasets/mikelmh025/ClothingADC">Clothing-ADC ↗</a><a href="https://arxiv.org/abs/2408.11338">Paper</a><a href="#tools">Code</a><a href="#benchmark">Results</a></nav>
+</div><figure><img src="../../assets/research/adc.jpg" alt="Eight Clothing-ADC examples with clothing type, color, material and pattern"><figcaption>Clothing-ADC · 1,076,738 images across 12 clothing classes and 12,000 fine-grained subclasses.</figcaption></figure></div>
+<section id="benchmark"><div class="kicker">Published benchmarks · Tables 3–5</div><h2>How do methods handle imperfect labels?</h2>
+<div class="tabs"><button aria-pressed="true">Detect errors</button><button aria-pressed="false">Learn with noise</button><button aria-pressed="false">Long tail</button></div>
+<div class="columns" aria-live="polite"><div><h3 id="metric"></h3><p id="explain"></p><p class="note" id="source"></p>
+<a href="https://arxiv.org/pdf/2408.11338">Read the full experimental protocol ↗</a></div>
+<div class="panel" id="chart"></div></div></section>
+<section class="columns"><div><div class="kicker">Data access</div><h2>Stream one example</h2>
+<p>The paper used 1,036,738 training images and two clean sets of 20,000 each. The <a href="https://datasets-server.huggingface.co/info?dataset=mikelmh025/ClothingADC">Hub viewer metadata</a> currently lists a single train split containing all 1,076,738 examples.</p>
+<p class="note">Keep the paper split separate from the storage layout. The public row order alone cannot identify the original clean test examples. Training on all rows could leak evaluation data.</p></div>
+<div><pre><code>from datasets import load_dataset
+
+rows = load_dataset(
+    "mikelmh025/ClothingADC",
+    split="train", streaming=True
+)
+row = next(iter(rows))
+print(row["id"], row["class"])
+print(row["color"], row["material"],
+      row["pattern"])</code></pre>
+<p class="note">Install <code>datasets</code> and Pillow. Streaming reads the first example without fetching the entire collection.</p></div></section>
+<section id="tools" class="columns"><div><div class="kicker">Related implementations</div><h2>Code for individual steps</h2>
+<p>These repositories implement methods discussed or evaluated in ADC. Reproducing the complete collection process also requires the original search results and curation decisions.</p></div>
+<div><ol>
+<li><a href="https://github.com/Docta-ai/docta">Docta</a> · Algorithm 1 describes data curation using estimated label noise and sample features.</li>
+<li><a href="https://github.com/UCSC-REAL/SimiFeat">Simi-Feat</a> · Find suspect labels using similar examples in feature space.</li>
+<li><a href="https://github.com/UCSC-REAL/cores">CORES</a> · Compare a sample filtering baseline from Table 3.</li>
+<li><a href="https://github.com/cleanlab/cleanlab">Cleanlab</a> · Check labels using predicted class probabilities.</li></ol></div></section>
+<section><h2>Automatic Dataset Construction (ADC): Sample Collection, Data Curation, and Beyond</h2><p class="note" id="authors">Minghao Liu, Zonglin Di, Jiaheng Wei, Zhongruo Wang, Hengxiang Zhang, Ruixuan Xiao, Haoyu Wang, Jinlong Pang, Hao Chen, Ankit Shah, Hongxin Wei, Xinlei He, Zhaowei Zhu, Haobo Wang, Lei Feng, Jindong Wang, James Davis, Yang Liu</p></section>
+</main><footer><a href="../../projects/">More projects</a><a href="https://huggingface.co/papers/2408.11338">Hugging Face Papers ↗</a></footer>
+<script src="results.js"></script></body></html>
