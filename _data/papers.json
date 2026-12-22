@@ -161,6 +161,7 @@
     "code_label": "Original code",
     "reproduction_label": "PyTorch modernization",
     "project": "/labs/duelgan/",
+    "weights": "https://huggingface.co/mikelmh025/DuelGAN",
     "project_label": "Benchmarks"
   },
   {
