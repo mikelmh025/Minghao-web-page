@@ -82,7 +82,8 @@
     "project": "/labs/avatar-tags/",
     "dataset": "https://huggingface.co/datasets/mikelmh025/avatar-hairstyle-tags",
     "dataset_label": "Tags",
-    "code": "https://github.com/mikelmh025/Tag-based-avatar"
+    "code": "https://github.com/mikelmh025/Tag-based-avatar",
+    "weights": "https://huggingface.co/mikelmh025/avatar-hairstyle-resnet50"
   },
   {
     "id": "perception",
@@ -151,7 +152,11 @@
     "url": "https://arxiv.org/abs/2101.07524",
     "code": "https://github.com/UCSC-REAL/DuelGAN",
     "role": "Co-first author",
-    "reproduction": "https://github.com/mikelmh025/DuelGAN"
+    "reproduction": "https://github.com/mikelmh025/DuelGAN",
+    "code_label": "Original code",
+    "reproduction_label": "PyTorch modernization",
+    "project": "/labs/duelgan/",
+    "project_label": "Benchmarks"
   },
   {
     "id": "input",

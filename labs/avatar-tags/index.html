@@ -9,7 +9,7 @@
 <div class="kicker">Interpretable avatar creation</div>
 <h1>Matching hairstyles with semantic tags</h1>
 <p class="lead">Describe the length, direction and texture of hair. A neural network predicts nine attributes. A weighted search explains which avatar hairstyles come closest.</p>
-<nav><a href="#search">Try a search ↓</a><a href="https://proceedings.mlr.press/v284/liu25a.html">Paper</a><a href="https://github.com/mikelmh025/Tag-based-avatar">Code</a><a href="https://huggingface.co/datasets/mikelmh025/avatar-hairstyle-tags">Dataset</a></nav>
+<nav><a href="#search">Try a search ↓</a><a href="https://proceedings.mlr.press/v284/liu25a.html">Paper</a><a href="https://github.com/mikelmh025/Tag-based-avatar">Code</a><a href="https://huggingface.co/datasets/mikelmh025/avatar-hairstyle-tags">Dataset</a><a href="https://huggingface.co/mikelmh025/avatar-hairstyle-resnet50">Weights</a></nav>
 </div><figure><img src="../../assets/research/tags.jpg" alt="Six portraits and the avatar hairstyles predicted for them"><figcaption>Figure 1 from the paper. Compare the part and outline of each hairstyle with the avatar below it.</figcaption></figure></div>
 <section id="search"><div class="kicker">Interactive retrieval · Appendix A</div><h2>What changes the closest match?</h2>
 <p>Switch from a center part to swept back, or change braid presence. Each row shows the attributes that add to its distance. Lower scores mean closer matches.</p>
@@ -18,6 +18,14 @@
 <p class="note">Length and curl levels run from low to high. Braid details use the original category IDs. Each mismatch counts independently, even when braid presence is set to No.</p></div>
 <div class="panel"><div class="row"><strong>Closest matches</strong><span class="chip" id="size"></span></div><ol aria-live="polite" id="matches"><li>Loading catalog…</li></ol></div></div>
 <p class="note">This demo ranks <a href="catalog.csv" download>517 recovered avatar tag profiles</a> locally. The IDs refer to catalog rows. No face photo or avatar rendering is required.</p></section>
+<section class="columns"><div><div class="kicker">Retrained model · 2,563 validation portraits</div>
+<h2>From a portrait to a shortlist</h2>
+<p>A ResNet-50 trained on 14,610 photos predicts the nine attributes above. Its first five suggestions include a closest match to the human tags for 36.95% of validation portraits.</p>
+<nav><a href="https://huggingface.co/mikelmh025/avatar-hairstyle-resnet50">Download model ↗</a><a href="https://github.com/mikelmh025/Tag-based-avatar/blob/main/results/validation.csv">All eight epochs</a></nav></div>
+<div><div class="panel"><strong>Top-five retrieval</strong>
+<div class="bar"><span>Constant tags</span><i style="width:2.11%"></i><span>2.11%</span></div>
+<div class="bar"><span>ResNet-50</span><i style="width:36.95%"></i><span>36.95%</span></div></div>
+<p class="note">The baseline uses the training median or most frequent label for each attribute. We removed six matches to training photos. This evaluation measures agreement with a tag-based search. The paper’s human study below asked a different question.</p></div></section>
 <section class="columns"><div><div class="kicker">Figure 4 · paper results</div><h2>When did annotators agree?</h2><p>Picking a single asset directly gave 31.0% agreement. With the tag method, the top choice agreed 52.0% of the time. Allowing four alternatives raised agreement to 80.3%.</p></div>
 <div class="panel" id="chart"></div></section>
 <section><h2>Neurosymbolic Tag-Based Annotation for Interpretable Avatar Creation</h2>
