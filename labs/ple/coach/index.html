@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>临界一帧 · 训练录像复核</title><link rel="stylesheet" href="../scene.css">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../brief.css"><title>临界一帧 · 训练录像复核</title><link rel="stylesheet" href="../scene.css">
 <style>
 body{--accent:#d0fb64}header{gap:4px}.lifts,.row{display:flex;gap:6px}.lifts{margin:24px 0 16px}.lifts button{flex:1;padding:12px;text-align:center;font-size:16px}.lifts span{font:12px Menlo,monospace;opacity:.78}h1{margin-top:20px}article{grid-template-columns: minmax(0,1.85fr) minmax(315px,1fr)}.row button,.strip button{flex:1;text-align:center;font-size:14px;padding:8px}.row{margin-bottom:13px}.view{position:relative;aspect-ratio:1.6;background:#111926}.view video,.view svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.strip{gap:6px}.strip span{margin-right:10px}.tools{flex-wrap:wrap;gap:8px}.tools input{flex-basis:26%}#stamp{color:var(--accent);font-size:12px}#event{color:var(--accent);margin-top:10px}#note{padding:0 14px 12px;color:#bcc5cb;font-size:13px}summary{cursor:pointer}details{font-size:13px;color:#bac1c8;margin-top:16px}details a{color:var(--accent);text-decoration:underline}#status{position:absolute;top:8%;left:4%;font-size:13px}#status:empty{display:none}button.primary{width:100%}#result{font-size:15px}.small{font-size:13px;color:#adb7bf}
 @media(max-width:860px){.lifts span{display:block;font-size:11px}.lifts button{font-size:14px;padding:8px}.strip button{font-size:13px;padding:7px 4px}.tools input{order:-1;flex-basis:100%}#stamp{margin-left:auto}h1{font-size:25px}.tag{font-size:10px}.lifts{margin:14px 0}article{margin-top:12px}.strip span{margin:0}aside p{margin-bottom:9px}}
@@ -7,6 +7,7 @@ textarea{display:block;margin:9px 0;width:100%;border-radius:7px;font:inherit;pa
 <header><a href="../#coach">← 回到选题</a><span class="tag">REPLAY DESK　/　健身教练</span></header>
 <div class="lifts"><button id="bar">单杠双力臂　<span>BAR MUSCLE-UP</span></button><button id="snatch">抓举　<span>SNATCH</span></button></div>
 <h1></h1><p id="intro" class="sub"></p>
+<div class="night" data-brief="coach"></div>
 <article>
 <section><div class="strip" id="angles"></div>
 <div class="view"><video muted playsinline preload="auto"></video><svg viewBox="0 0 960 600" aria-hidden="true"></svg><span id="status"></span></div>
@@ -19,4 +20,4 @@ textarea{display:block;margin:9px 0;width:100%;border-radius:7px;font:inherit;pa
 <details><summary>本题采用的规则</summary><p id="rule"></p></details></aside>
 </article>
 <footer><span>模拟录像。判完动作后，回到场边听听选手怎么说。</span><a href="../#coach" class="next">选别的职业 →</a></footer>
-</main><script src="evidence.js"></script><script src="corner.js"></script><script src="quiz.js?v=2"></script></body></html>
+</main><script src="evidence.js"></script><script src="corner.js?v=3"></script><script src="quiz.js?v=3"></script><script src="../brief.js"></script></body></html>

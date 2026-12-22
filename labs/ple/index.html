@@ -7,13 +7,13 @@
 <meta property="og:title" content="换你上场 · 十六个可以动手试的职业小题">
 <meta property="og:description" content="复核抓举录像，替夜班工人算一笔通勤账，听听老照片里没来得及讲的故事。">
 <meta property="og:image" content="https://mikelmh025.github.io/Minghao-web-page/labs/ple/preview/coach.jpg">
-<link href="site.css?v=2" rel="stylesheet">
+<link href="site.css?v=3" rel="stylesheet">
 </head>
 <body>
 <main>
 <header>
 <div class="brand"><svg width="33" height="30" viewBox="0 0 34 30" aria-hidden="true"><path d="M11 2H2v8m21-8h9v8M2 20v8h9m21-8v8h-9" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="17" cy="15" r="7.3" fill="#f4472a"/></svg>换你上场</div>
-<span class="ple">PLE　/　PLAYABLE STUDIES</span>
+<span class="ple">AI 给了线索，哪一步还得你来？</span>
 <a class="author" href="../../">Minghao Liu <span>↗</span></a>
 </header>
 <section class="feature" aria-label="当前选题">
@@ -25,14 +25,18 @@
 </div></div>
 <div class="story">
 <div id="meta"></div>
-<h1></h1><p id="text"></p>
+<h1></h1>
+<div class="assist"><div class="label">AI 摘要 <small>模拟</small></div><p id="ai"></p></div>
+<div class="human"><div class="label"><span id="speaker"></span><button id="change"></button></div>
+<div aria-live="polite"><p id="quote"></p><p id="call"></p></div></div>
 <div class="go"><a id="enter"></a><a id="compare">看对照</a></div>
 </div>
 </section>
 <section class="shelf">
-<div class="line"><div class="filters"></div><span></span><button id="prev" aria-label="上一题">←</button><button id="next" aria-label="下一题">→</button></div>
+<div class="line"><h2>你来做哪一步？</h2><span></span><button id="prev" aria-label="上一题">←</button><button id="next" aria-label="下一题">→</button></div>
+<div class="filters" aria-label="按判断类型选择"></div>
 <nav aria-label="十六个职业"></nav>
 </section>
-<footer><span>为 Professionals’ Last Exam 准备的个人提案，场景均为模拟。</span><span>影像含 AI 生成素材</span></footer>
+<footer><span>为 Professionals’ Last Exam 准备的个人提案。每题的 AI 摘要与现场对话均为预写示例。</span><span>影像含 AI 生成素材</span></footer>
 </main>
-<script src="stories/cases.js"></script><script src="site.js?v=2"></script></body></html>
+<script src="stories/cases.js"></script><script src="roles.js"></script><script src="site.js?v=3"></script></body></html>

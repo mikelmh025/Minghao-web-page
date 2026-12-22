@@ -1,10 +1,11 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>起锅那一秒 · 糖葫芦</title><link rel="stylesheet" href="../scene.css">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../brief.css"><title>起锅那一秒 · 糖葫芦</title><link rel="stylesheet" href="../scene.css">
 <style>
 :root{--accent:#ffbd54;--panel:#281c18;--line:#4d342a;--muted:#dac2ad}body{background:#190f0e}label{display:block;margin:16px 0 5px}output{float:right;color:var(--accent)}input{width:100%;accent-color:var(--accent)}.row{display:flex;align-items:center;gap:8px}.row button{flex:1;padding:9px 6px;text-align:center;font-size:14px}.primary{width:100%;margin-top:20px}.tools input{width:0}#read{padding:1px 18px 16px;color:#f7d6aa;font-size:14px}summary{cursor:pointer}details{font-size:14px;color:var(--muted);margin-top:15px}small{letter-spacing:0}article{grid-template-columns:minmax(0,1.85fr) minmax(300px,1fr)}
 </style>
 </head><body><main><header><a href="../#candy">← 回到选题</a><span class="tag">糖葫芦　/　试蘸台</span></header>
 <h1>串提起来了，糖还没断。</h1>
 <p class="sub">五颗山楂一起下锅。想把背面也裹上，又不想让两颗黏成一块，什么时候该收手？</p>
+<div class="night" data-brief="candy"></div>
 <article><section><div class="strip"><span id="step"></span><samp id="time"></samp></div>
 <canvas width="1040" height="650" aria-label="五颗山楂转动时，糖丝从果面拉向锅里"></canvas>
 <div class="tools"><button id="play">播放</button><input type="range" min="0" max="180" aria-label="试蘸回放" id="seek"><button id="slow">慢放</button></div>
@@ -16,4 +17,4 @@
 <label>糖浆黏度 <output></output><input aria-label="糖浆黏度" type="range" min="15" max="100" value="70"></label>
 <button class="primary" id="run">重新蘸一次 →</button>
 <details><summary>这口锅怎么算的？</summary><p>每颗果子分成 72 个角度，看哪些位置转进过糖面。糖丝用一串相连的质点模拟，受重力、阻尼和拉伸限制。糖太稠时，邻近果面之间还会牵丝。超过拉伸限度后，断头自由回落。</p><p>这是简化的二维模拟。裹糖比例只沿一圈估算，黏度为相对值。未模拟实际配方、温度和凝固过程。</p></details></aside></article>
-<footer><span>模拟试蘸 · 拖动滑杆可在同一时刻比较。</span><a class="next" href="../coach/">下一题 · 健身教练 →</a></footer></main><script src="dip.js"></script></body></html>
+<footer><span>模拟试蘸 · 拖动滑杆可在同一时刻比较。</span><a class="next" href="../coach/">下一题 · 健身教练 →</a></footer></main><script src="dip.js"></script><script src="../brief.js"></script></body></html>

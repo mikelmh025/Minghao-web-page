@@ -1,0 +1,7 @@
+[data-brief]{display:flex;flex-wrap:wrap;gap:4px 24px;margin:10px 0 15px;padding:9px 0;border-block:1px solid #8a888638;font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+[data-brief] div{display:flex;align-items:baseline;gap:9px}
+[data-brief] b{font-size:12px;white-space:nowrap;color:#365f75}
+[data-brief] div+div b{color:#a13e24}
+[data-brief].night b{color:#9bcdf3}
+[data-brief].night div+div b{color:#ffd188}
+@media(max-width:820px){[data-brief]{display:grid;font-size:13px;gap:4px;margin:9px 0 12px}[data-brief] div{display:grid;grid-template-columns:82px 1fr;gap:4px}}

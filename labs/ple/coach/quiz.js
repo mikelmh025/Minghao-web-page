@@ -59,11 +59,11 @@ $('#judge').onclick=()=>{
  $('#other').onclick=()=>{reset(barLift?'snatch':'bar');window.scrollTo(0,0)}
 }
 document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(f+(e.key==='ArrowRight'?1:-1))}})
-function talk(){
+function talk(person=0){
  v.pause();review=true;take=bad;cam=2;f=cfg.peak;load()
  $('#answer').hidden=true;$('#result').hidden=false
- history.replaceState(null,'','#'+lift+'-talk');corner(lift,lift==='bar'?'看抓举 →':'看双力臂 →')
+ history.replaceState(null,'','#'+lift+'-talk');corner(lift,lift==='bar'?'看抓举 →':'看双力臂 →',person===1?1:0)
 }
 $('#skip').onclick=talk
 const start=location.hash;reset(start.includes('snatch')?'snatch':'bar')
-if(start.endsWith('-talk'))talk()
+if(start.includes('-talk'))talk(start.endsWith('-2')?1:0)

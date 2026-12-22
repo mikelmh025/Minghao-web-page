@@ -20,10 +20,11 @@ const corners={
  ['“你想自己拖进度条，还是我帮你停在那儿？”','“你帮我停一下。别让旁边的人也看见。”','怎样把回放交还给他？'],
  ['“我只说我看见的。你到最低点以后，肘还在伸。”','“跟我感觉的一样。你赛后能发我两段对比吗？”','当下和赛后，他分别需要什么？']]]
  ]}
-function corner(id,other){
+function corner(id,other,first=0){
  const panel=document.querySelector('#result')
- let persona=0,pick=-1
+ let persona=first,pick=-1
  function paint(){
+ history.replaceState(null,'','#'+id+'-talk'+(persona?'-2':''))
  const [line,context,options]=corners[id][persona]
  panel.innerHTML='<small>场边　/　没有标准答案</small><h2>'+line+'</h2><p>'+context+'</p><div id="talk" class="actions"></div><p id="reply"></p><div class="actions"><button id="swap">同一段录像，换个选手</button><button id="return">重新判这次动作</button><button id="other" class="primary">'+other+'</button></div>'
  const list=panel.querySelector('#talk')
