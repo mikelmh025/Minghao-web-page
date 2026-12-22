@@ -25,7 +25,7 @@
 <header class="mast">
 <nav class="wrap" aria-label="Main">
 {% for pair in site.data.navigation %}
-<a href="{{ pair[1] | relative_url }}"{% if page.url == pair[1] %} aria-current="page"{% endif %}>{% if pair[0] == "CV" %}{% include icon.html name="cv" %}{% endif %}{{ pair[0] }}</a>
+<a href="{{ pair[1] | relative_url }}"{% if page.url == pair[1] %} aria-current="page"{% elsif page.nav_section == pair[1] %} aria-current="location"{% endif %}>{% if pair[0] == "CV" %}{% include icon.html name="cv" %}{% endif %}{{ pair[0] }}</a>
 {% endfor %}
 </nav>
 </header>

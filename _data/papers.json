@@ -87,7 +87,11 @@
     "group": "Human–AI interaction",
     "title": "Human and AI Perceptual Differences in Image Classification Errors",
     "authors": "Minghao Liu, Jiaheng Wei, Yang Liu, James Davis",
-    "url": "https://arxiv.org/abs/2304.08733",
+    "url": "https://doi.org/10.1609/aaai.v39i13.33568",
+    "preprint": "https://arxiv.org/abs/2304.08733",
+    "project": "/labs/human-ai-perception/",
+    "code": "https://github.com/mikelmh025/human-ai-classification-errors",
+    "dataset": "https://huggingface.co/datasets/mikelmh025/human-ai-classification-errors",
     "role": "First author",
     "video": "https://youtu.be/ANbgSWtnYOc"
   },

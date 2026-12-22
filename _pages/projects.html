@@ -46,6 +46,13 @@ description: Explore work in progress, interactive demos, technical slides, earl
       <p>Compare confidence curves for four models and inspect the published voting results. A separate sandbox shows how CDG combines votes on synthetic traces.</p>
       <div class="links"><a href="{{ '/labs/reasoning-trace-explorer/' | relative_url }}">Explore results {% include icon.html name="arrow" %}</a><a href="{{ '/labs/reasoning-trace-explorer/' | relative_url }}#voting">Voting sandbox</a><a href="https://arxiv.org/abs/2605.25244">Paper</a><a href="https://github.com/mikelmh025/reasoning-trace-explorer">Demo source</a></div></div>
     </article>
+    <article class="project" id="perception">
+      <a class="plate" href="{{ '/labs/human-ai-perception/' | relative_url }}"><img src="{{ '/assets/research/joint-errors.svg' | relative_url }}" alt="Paired errors between humans, between models and across the two groups"></a>
+      <div><span class="venue">AAAI 2025 · Oral</span>
+      <h3><a href="{{ '/labs/human-ai-perception/' | relative_url }}">Human and AI classification errors</a></h3>
+      <p>We compare classification errors on 10,000 images and measure how accuracy changes when a model defers to a human. The analysis pairs our predictions with annotations from <a href="https://github.com/UCSC-REAL/cifar-10-100n">CIFAR-N</a>.</p>
+      <div class="links"><a href="{{ '/labs/human-ai-perception/' | relative_url }}#team">Collaboration results {% include icon.html name="arrow" %}</a><a href="https://doi.org/10.1609/aaai.v39i13.33568">Paper</a><a href="https://github.com/mikelmh025/human-ai-classification-errors">Code</a><a href="https://huggingface.co/datasets/mikelmh025/human-ai-classification-errors">Paired votes</a></div></div>
+    </article>
     <article class="project" id="genir">
       <a class="plate samples" href="{{ '/labs/genir-explorer/' | relative_url }}" aria-label="Open the visual search replay">
       {% assign rounds = '0,3,10' | split: ',' %}

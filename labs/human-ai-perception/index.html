@@ -1,0 +1,211 @@
+---
+layout: research
+title: Human and AI Perceptual Differences in Image Classification Errors
+description: A comparison of human and model errors on CIFAR-10N, with paired predictions, confidence analysis and human–AI collaboration results from AAAI 2025.
+nav_section: /projects/
+---
+<link rel="stylesheet" href="style.css">
+<script defer src="data/study.js"></script>
+<script defer src="data/rand1.js"></script>
+<script defer src="app.js"></script>
+
+<article class="wrap inner paper">
+  <header class="paper-head">
+    <div class="citation">AAAI 2025 · Oral presentation <small>CIFAR-10N · 10,000 images · 13 models</small></div>
+    <h1>Human and AI Perceptual Differences<br> in Image Classification Errors</h1>
+    <p class="authors">
+      <span><strong>Minghao Liu</strong><sup>1</sup>,</span>
+      <span>Jiaheng Wei<sup>2</sup>,</span>
+      <span>Yang Liu<sup>1</sup>,</span>
+      <span>James Davis<sup>1</sup></span>
+    </p>
+    <p class="affiliations"><span><sup>1</sup>University of California, Santa Cruz</span>
+      <span><sup>2</sup>Hong Kong University of Science and Technology (Guangzhou)</span></p>
+    <div class="links">
+      <a href="https://doi.org/10.1609/aaai.v39i13.33568">Paper</a>
+      <a href="https://arxiv.org/abs/2304.08733">arXiv</a>
+      <a href="https://github.com/mikelmh025/human-ai-classification-errors">Code</a>
+      <a href="https://huggingface.co/mikelmh025/human-ai-classification-errors">Models</a>
+      <a href="https://huggingface.co/datasets/mikelmh025/human-ai-classification-errors">Paired predictions</a>
+      <a href="https://youtu.be/ANbgSWtnYOc">Talk</a>
+      <a href="slides.pdf">Slides</a>
+      <a href="poster.pdf">Poster</a>
+      <a href="#citation">BibTeX</a>
+    </div>
+  </header>
+
+  <noscript>JavaScript is required to recalculate the figures. The paper, slides and data sources remain available above.</noscript>
+  <div class="study-nav">
+    <div class="anchors" role="navigation" aria-label="Sections">
+      <a href="#errors">Agreement</a><a href="#sources">Votes</a>
+      <a href="#difficulty">Difficulty</a><a href="#team">Collaboration</a><a href="#credits">Data</a>
+    </div>
+    <label>Experiment
+      <select id="variant" aria-describedby="status">
+        <option value="rand1">ResNet · Annotation 1</option>
+        <option value="rand2">ResNet · Annotation 2</option>
+        <option value="rand3">ResNet · Annotation 3</option>
+        <option value="vgg">VGG · Annotation 1</option>
+        <option value="inception">Inception · Annotation 1</option>
+      </select>
+    </label>
+  </div>
+  <div id="status" role="status"></div>
+
+  <section id="errors">
+    <div class="section-title">
+      <h2>Agreement on joint errors</h2>
+      <button id="filters" aria-expanded="false" aria-controls="matrices">Filter pairs</button>
+    </div>
+    <div id="matrices"></div>
+    <div class="matrix-footer">
+      <div class="legend"><span>0%</span><div class="scales" aria-hidden="true"></div><span>100%</span><span>of row</span></div>
+      <span>Select a cell to keep it highlighted.</span>
+    </div>
+    <details>
+      <summary>How to read the matrices</summary>
+      <p>Agreement is the fraction of times both classifiers chose the same wrong label when both were incorrect. The rows give the first prediction and the columns give the second. The diagonal marks matching labels. Cell percentages are conditional on the row.</p>
+      <p>We pool ordered pairs. Each image contributes once per pair that misclassified it. We exclude self-pairs within each group. Human 1–3 refer to the three annotation columns in CIFAR-10N. The worker associated with each column can vary across images.</p>
+      <p>This analysis includes all 39 model–human pairs. The archived analysis omitted three pairs, giving 35.06% agreement instead of 34.96% in the primary experiment. The <a href="https://github.com/mikelmh025/human-ai-classification-errors/blob/main/REPRODUCTION.md">reproduction notes</a> document the original calculation.</p>
+    </details>
+  </section>
+
+  <section id="sources">
+    <div class="samplebox">
+      <div class="samplehead">
+        <h2>Votes by image</h2>
+        <div class="pager" id="pager">
+          <button id="prev" aria-label="Previous row">Previous</button>
+          <label>Row <input id="row" type="number" min="1" max="10000" value="2798"> of 10,000</label>
+          <button id="next" aria-label="Next row">Next</button>
+        </div>
+      </div>
+      <div id="subset" hidden>
+        <span id="subset-name"></span>
+        <button id="back-match" aria-label="Previous matching row">←</button>
+        <span id="match-number"></span>
+        <button id="next-match" aria-label="Next matching row">→</button>
+        <button id="clear-match">Clear filter</button>
+      </div>
+      <p id="ref" aria-live="polite"></p>
+      <div id="votechart"></div>
+      <details id="individual"><summary>Individual predictions and confidence</summary>
+      <div class="prediction-tables">
+        <div>
+        <table aria-label="CIFAR-10N annotations">
+          <thead><tr><th>Annotation</th><th>Class</th></tr></thead>
+          <tbody id="humanvotes"></tbody>
+        </table>
+        <div class="observed">
+          <h4>Correct classifications</h4>
+          <div>Human annotations <span id="human-count"></span></div>
+          <div>Model predictions <span id="model-count"></span></div>
+        </div>
+        </div>
+        <table aria-label="Model predictions and confidence">
+          <thead><tr><th>Model</th><th>Class</th><th>Confidence</th></tr></thead>
+          <tbody id="modelvotes"></tbody>
+        </table>
+      </div>
+        <p>The aggregate combines the three CIFAR-10N annotations and is excluded from the vote counts. Model confidence is the maximum softmax probability. The VGG runs for CE and F-Div predict identical classes with slightly different confidence scores.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="difficulty">
+    <h2>Accuracy by image difficulty</h2>
+    <div class="controls">
+      <label>Difficulty measure <select id="metric"><option value="confidence">Model confidence</option><option value="agreement">Other models correct</option></select></label>
+      <label>Classifier <select id="focus"></select></label>
+    </div>
+    <div class="curve">
+      <div class="plot">
+        <svg id="chart" viewBox="0 0 680 300" role="img" aria-label="Human and model accuracy by difficulty"></svg>
+        <div id="axis"></div>
+      </div>
+      <div class="readout">
+        <div id="binlabel"></div>
+        <div class="series model">Model accuracy <strong id="ma"></strong></div>
+        <div class="series human">Human accuracy <strong id="ha"></strong></div>
+        <p id="sample"></p>
+        <input type="range" aria-label="Selected difficulty bin" id="bin" min="0" step="1" value="0">
+      </div>
+    </div>
+    <details><summary>How we group the images</summary>
+      <p>For each classifier, human and model accuracy use the same images. Each point averages classifiers with more than 30 images in the bin. Confidence bins have width 0.1, with a separate bin for exactly 1.0. The alternative measure counts correct predictions among the other 12 models.</p>
+    </details>
+  </section>
+
+  <section id="team">
+    <h2>Human–AI collaboration</h2>
+    <div class="controls">
+      <label>Model <select id="base"></select></label>
+      <label>Partner <select id="partner"></select></label>
+      <button id="reset">Reset</button>
+    </div>
+    <div class="teamgrid">
+      <div class="panel">
+        <label for="threshold">Defer at confidence ≤ <output id="value" for="threshold"></output></label>
+        <svg id="frontier" viewBox="0 0 480 174" role="img" aria-label="Team accuracy by confidence threshold"></svg>
+        <input type="range" min="0" max="100" value="60" id="threshold">
+        <div class="ends"><span>0 · Model only</span><span>1 · Partner only</span></div>
+        <p><b id="handoffs"></b> of 10,000 decisions deferred</p>
+        <div class="meter"><i></i><i></i><i></i></div>
+        <div id="counts"></div>
+      </div>
+      <table class="scores" aria-label="Classification accuracy by decision rule">
+        <thead><tr><th>Decision rule</th><th>Accuracy</th></tr></thead>
+        <tbody id="scores" aria-live="polite"></tbody>
+      </table>
+    </div>
+    <details><summary>Decision rule and oracle upper bound</summary>
+      <p>The partner supplies the prediction at or below the chosen confidence threshold. The dashed line shows model accuracy. The change in percentage points is relative to the model alone. The oracle selects a correct answer whenever either classifier is correct.</p>
+    </details>
+  </section>
+
+  <section id="credits">
+    <div class="credits">
+      <h2>Data and attribution</h2>
+      <dl>
+        <dt><a href="https://www.cs.toronto.edu/~kriz/cifar.html">CIFAR-10</a></dt>
+        <dd>Krizhevsky, Nair and Hinton · Image indices, reference labels and class order.</dd>
+        <dt><a href="https://openreview.net/forum?id=TBWA6PLJZQm">CIFAR-N</a> <small>ICLR 2022</small></dt>
+        <dd>Wei, Zhu, Cheng, Liu, Niu and Liu · Three human votes per image and the aggregate label from <a href="https://github.com/UCSC-REAL/cifar-10-100n/tree/49df7d8a69e355470c77c1c2f2424916325a394b">their release</a> under <a href="data/CIFAR-N-LICENSE.txt">CC BY-NC 4.0</a>.</dd>
+        <dt><a href="https://doi.org/10.1609/aaai.v39i13.33568">Liu et al.</a> <small>AAAI 2025</small></dt>
+        <dd>Our split of the CIFAR-10 training set (40,000 train, 10,000 held out), training runs and analysis. The <a href="https://huggingface.co/datasets/mikelmh025/human-ai-classification-errors">paired dataset</a> combines 650,000 model predictions with 30,000 human annotations.</dd>
+      </dl>
+    </div>
+    <p class="caption">All figures here use the same evaluation split. Some human baselines and one oracle example differ from the published text. See the <a href="https://github.com/mikelmh025/human-ai-classification-errors/blob/main/REPRODUCTION.md">comparison with the paper</a>.</p>
+  </section>
+  <section id="citation">
+    <div class="heading"><h2>References</h2><button id="copy">Copy BibTeX</button></div>
+    <details id="entries"><summary>Show BibTeX entries</summary>
+    <pre id="bib">@article{liu2025human,
+  title   = {Human and AI Perceptual Differences in Image Classification Errors},
+  author  = {Liu, Minghao and Wei, Jiaheng and Liu, Yang and Davis, James},
+  journal = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume  = {39},
+  number  = {13},
+  pages   = {14318--14326},
+  year    = {2025},
+  doi     = {10.1609/aaai.v39i13.33568}
+}
+
+@inproceedings{wei2022learning,
+  title = {Learning with Noisy Labels Revisited: A Study Using Real-World Human Annotations},
+  author = {Wei, Jiaheng and Zhu, Zhaowei and Cheng, Hao and Liu, Tongliang and Niu, Gang and Liu, Yang},
+  booktitle = {International Conference on Learning Representations},
+  year = {2022},
+  url = {https://openreview.net/forum?id=TBWA6PLJZQm}
+}
+
+@techreport{krizhevsky2009learning,
+  title = {Learning Multiple Layers of Features from Tiny Images},
+  author = {Krizhevsky, Alex},
+  institution = {University of Toronto},
+  year = {2009}
+}</pre>
+    </details>
+    <div class="links"><a href="{{ '/pub/' | relative_url }}#perception">All publications</a><a href="#main">Back to top</a></div>
+  </section>
+</article>

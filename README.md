@@ -8,6 +8,8 @@ I work on self-improving AI agents, language model reasoning, and world models. 
 
 The [P23 replay](https://mikelmh025.github.io/Minghao-web-page/projects/#world) shows work in progress. The [interactive demos](https://mikelmh025.github.io/Minghao-web-page/projects/#demos) are separate browser implementations created for the website. See [Publications](https://mikelmh025.github.io/Minghao-web-page/pub/) for the original research code and results. Each demo in [labs](labs/) runs in the browser. The image retrieval example uses a 13-photo gallery. The reasoning examples are synthetic. The playground compares deterministic forecasts against simulated trajectories.
 
+[Human and AI classification errors](https://mikelmh025.github.io/Minghao-web-page/labs/human-ai-perception/) recomputes results on 10,000 held-out training images. [Study code](https://github.com/mikelmh025/human-ai-classification-errors) · [Paired votes](https://huggingface.co/datasets/mikelmh025/human-ai-classification-errors). The human annotations come from [CIFAR-N](https://github.com/UCSC-REAL/cifar-10-100n), licensed under [CC BY-NC 4.0](labs/human-ai-perception/data/CIFAR-N-LICENSE.txt). The project page credits the data sources and describes how the answers were paired. The generated vote files and conference materials retain their respective terms.
+
 ## Explore
 
 - [Recursive Self-Improvement](https://mikelmh025.github.io/Minghao-web-page/decks/rsi.html) covers harness search, policy optimization and research infrastructure in 42 slides with 12 interactive experiments.
