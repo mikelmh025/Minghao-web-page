@@ -1,35 +1,102 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Neurosymbolic Tag-Based Annotation for Interpretable Avatar Creation · NeSy 2025</title>
-<link rel="stylesheet" href="../paper.css"></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interpretable avatar creation · NeSy 2025</title>
+<meta name="description" content="Explore how nine editable tags guide a search across 517 avatar hairstyles. Inspect the cost of each mismatch and try different collections.">
+<link rel="icon" href="../../assets/site/mark.svg">
+<link rel="stylesheet" href="avatar.css">
+<script defer src="search.js"></script>
+</head>
 <body>
-<header><a href="../../pub/#tags">← Minghao Liu / Publications</a><span>NeSy 2025 · PMLR 284</span></header>
-<main>
-<div class="hero"><div>
-<div class="kicker">Interpretable avatar creation</div>
-<h1>Matching hairstyles with semantic tags</h1>
-<p class="lead">Describe the length, direction and texture of hair. A neural network predicts nine attributes. A weighted search explains which avatar hairstyles come closest.</p>
-<nav><a href="#search">Try a search ↓</a><a href="https://proceedings.mlr.press/v284/liu25a.html">Paper</a><a href="https://github.com/mikelmh025/Tag-based-avatar">Code</a><a href="https://huggingface.co/datasets/mikelmh025/avatar-hairstyle-tags">Dataset</a><a href="https://huggingface.co/mikelmh025/avatar-hairstyle-resnet50">Weights</a></nav>
-</div><figure><img src="../../assets/research/tags.jpg" alt="Six portraits and the avatar hairstyles predicted for them"><figcaption>Figure 1 from the paper. Compare the part and outline of each hairstyle with the avatar below it.</figcaption></figure></div>
-<section id="search"><div class="kicker">Interactive retrieval · Appendix A</div><h2>What changes the closest match?</h2>
-<p>Switch from a center part to swept back, or change braid presence. Each row shows the attributes that add to its distance. Lower scores mean closer matches.</p>
-<div class="columns"><div><div class="controls" id="tags"></div>
-<div class="row" style="margin-top:18px"><label>Search within<select id="collection"><option value="">All collections</option></select></label><button id="reset">Reset tags</button></div>
-<p class="note">Length and curl levels run from low to high. Braid details use the original category IDs. Each mismatch counts independently, even when braid presence is set to No.</p></div>
-<div class="panel"><div class="row"><strong>Closest matches</strong><span class="chip" id="size"></span></div><ol aria-live="polite" id="matches"><li>Loading catalog…</li></ol></div></div>
-<p class="note">This demo ranks <a href="catalog.csv" download>517 recovered avatar tag profiles</a> locally. The IDs refer to catalog rows. No face photo or avatar rendering is required.</p></section>
-<section class="columns"><div><div class="kicker">Retrained model · 2,563 validation portraits</div>
-<h2>From a portrait to a shortlist</h2>
-<p>A ResNet-50 trained on 14,610 photos predicts the nine attributes above. Its first five suggestions include a closest match to the human tags for 36.95% of validation portraits.</p>
-<nav><a href="https://huggingface.co/mikelmh025/avatar-hairstyle-resnet50">Download model ↗</a><a href="https://github.com/mikelmh025/Tag-based-avatar/blob/main/results/validation.csv">All eight epochs</a></nav></div>
-<div><div class="panel"><strong>Top-five retrieval</strong>
-<div class="bar"><span>Constant tags</span><i style="width:2.11%"></i><span>2.11%</span></div>
-<div class="bar"><span>ResNet-50</span><i style="width:36.95%"></i><span>36.95%</span></div></div>
-<p class="note">The baseline uses the training median or most frequent label for each attribute. We removed six matches to training photos. This evaluation measures agreement with a tag-based search. The paper’s human study below asked a different question.</p></div></section>
-<section class="columns"><div><div class="kicker">Figure 4 · paper results</div><h2>When did annotators agree?</h2><p>Picking a single asset directly gave 31.0% agreement. With the tag method, the top choice agreed 52.0% of the time. Allowing four alternatives raised agreement to 80.3%.</p></div>
-<div class="panel" id="chart"></div></section>
-<section><h2>Neurosymbolic Tag-Based Annotation for Interpretable Avatar Creation</h2>
-<p>Minghao Liu, Zeyu Cheng, Shen Sang, Jing Liu and James Davis · 2025</p>
-<p class="note">The paper describes a ResNet-50 predictor and a separate search over tagged assets. This demo reconstructs only the search step. It uses a filtered 2023 catalog, which can differ from the final study. The paper figures report the original experiments.</p></section>
-</main><footer><a href="../../projects/">More projects</a><a href="https://proceedings.mlr.press/v284/liu25a.html">Proceedings and citation ↗</a></footer>
-<script src="search.js"></script></body></html>
+<header>
+  <div class="wrap top">
+    <a class="back" href="../../pub/#tags"><span aria-hidden="true">←</span> Minghao Liu</a>
+    <nav aria-label="Page"><a href="#search">Search</a><a href="#results">Results</a><a href="#paper">Paper</a></nav>
+  </div>
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow">NeSy <span>/</span> 2025</div>
+      <h1>Interpretable<br>avatar creation</h1>
+      <p>What if the curls look right but the part is wrong? Change one tag to find a closer hairstyle.</p>
+      <div class="resources">
+        <a href="#search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Try it</a>
+        <a href="https://github.com/mikelmh025/Tag-based-avatar"><svg viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg>Code</a>
+        <a href="https://huggingface.co/mikelmh025/avatar-hairstyle-resnet50"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>Model</a>
+        <a href="https://huggingface.co/datasets/mikelmh025/avatar-hairstyle-tags"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg>Data</a>
+      </div>
+    </div>
+    <div class="portraits">
+      <img src="portraits.svg" width="660" height="312" alt="Three illustrated examples. Choose a hairstyle to edit its tags.">
+      <a href="#search" data-preset="0" aria-label="Try a center part"></a>
+      <a href="#search" data-preset="1" aria-label="Try short curls"></a>
+      <a href="#search" data-preset="2" aria-label="Try twin braids"></a>
+    </div>
+  </div>
+  <div class="wrap stats">
+    <div><b>9</b> editable tags</div><div><b>517</b> hairstyles</div><div><b>6</b> collections</div><div><b>14,610</b> training portraits</div>
+  </div>
+</header>
+<main class="wrap">
+  <section id="search">
+    <div class="heading">
+      <h2>Find a hairstyle</h2>
+      <div class="switch" role="group" aria-label="Example hairstyles">
+        <button data-preset="0" aria-pressed="true">Center part</button>
+        <button data-preset="1" aria-pressed="false">Short curls</button>
+        <button data-preset="2" aria-pressed="false">Twin braids</button>
+      </div>
+    </div>
+    <p>Change nine attributes to see which hairstyles match and how much each difference costs.</p>
+    <div class="workspace">
+      <div>
+        <div class="line"><h3>Your tags</h3><button id="reset">Reset tags</button></div>
+        <div id="tags"></div>
+        <label class="scope">Search within<select id="collection"><option value="">All collections</option></select></label>
+        <details><summary>How the score works</summary>
+          <p>Length and curl increase with the number. The search divides each gap by the full range. Other tags use category IDs and charge the full weight for a mismatch. Braid tags are scored independently.</p>
+          <a href="https://github.com/mikelmh025/Tag-based-avatar/blob/main/docs/catalog.md">See all nine weights ↗</a>
+        </details>
+      </div>
+      <div class="ranked">
+        <div class="line"><h3>Closest matches</h3><span id="size"></span></div>
+        <ol aria-live="polite" id="matches"><li>Loading catalog…</li></ol>
+        <p class="fine">Lower scores mean closer matches. The demo searches the <a href="catalog.csv" download>tag catalog</a> in your browser. The portraits above illustrate the presets. The catalog contains no renders.</p>
+      </div>
+    </div>
+    <noscript>Interactive search requires JavaScript. <a href="catalog.csv" download>Download the catalog</a> to search offline.</noscript>
+  </section>
+  <section id="results">
+    <div class="eyebrow">NeSy 2025 <span>/</span> Figure 1</div>
+    <h2>From a portrait to an avatar</h2>
+    <p>Follow the hairline, part and outline from each portrait to the avatar below it.</p>
+    <figure><img loading="lazy" src="../../assets/research/tags.jpg" alt="Six portraits with the corresponding hairstyle predictions from the original paper."></figure>
+    <div class="columns">
+      <div>
+        <div class="eyebrow">Paper <span>/</span> Figure 4</div>
+        <h3>When did annotators agree?</h3>
+        <p>Choosing an asset directly gave 31.0% agreement. Describing the hairstyle with tags raised agreement to 52.0% for the first match and 80.3% for the top four.</p>
+        <div class="chart" id="chart"></div>
+      </div>
+      <div>
+        <div class="eyebrow">Retrained model <span>/</span> 2,563 validation portraits</div>
+        <h3>How often is a match in the top five?</h3>
+        <p>A retrained ResNet-50 predicts the nine tags. Its shortlist contains an optimal match to the annotated tags for 36.95% of validation portraits.</p>
+        <div class="chart" id="validation"></div>
+        <p class="fine">The baseline uses the median or most frequent training label. We excluded six training matches. This measures tag retrieval separately from annotator agreement.</p>
+        <div class="links"><a href="https://huggingface.co/mikelmh025/avatar-hairstyle-resnet50">Model ↗</a><a href="https://github.com/mikelmh025/Tag-based-avatar/blob/main/docs/results/validation.csv">All eight epochs ↗</a></div>
+      </div>
+    </div>
+  </section>
+  <section id="paper">
+    <div class="eyebrow">NeSy 2025 <span>/</span> PMLR 284</div>
+    <h2>Neurosymbolic Tag-Based Annotation for Interpretable Avatar Creation</h2>
+    <p>Minghao Liu, Zeyu Cheng, Shen Sang, Jing Liu and James Davis</p>
+    <div class="links"><a href="https://proceedings.mlr.press/v284/liu25a.html">Proceedings ↗</a><a href="https://raw.githubusercontent.com/mlresearch/v284/main/assets/liu25a/liu25a.pdf">PDF ↗</a><a href="https://github.com/mikelmh025/Tag-based-avatar/blob/main/docs/citation.bib">BibTeX ↗</a></div>
+    <p class="fine">This demo reconstructs the search step from Appendix A. The filtered 2023 catalog and retrained model can differ from those in the paper.</p>
+  </section>
+</main>
+<footer class="wrap"><a href="../../pub/#tags">← Publications</a><a href="../../projects/#demos">More demos →</a></footer>
+</body>
+</html>
