@@ -25,7 +25,7 @@ td.best{color:var(--ac);font-weight:700}
     <h1>DuelGAN</h1>
     <p class="lead">Two discriminators learn from each other. What if one becomes too confident?</p>
     <p>In our first reconstruction, two runs produced nearly identical images across different inputs. We limited the influence of extreme predictions and averaged over pairs in each batch. Soft Duel climbed from <b>8th to 3rd</b> among ten methods.</p>
-    <nav aria-label="Project resources"><a href="#samples">Samples ↓</a><a href="https://arxiv.org/abs/2101.07524">Paper</a><a href="https://github.com/mikelmh025/DuelGAN">GitHub</a><a href="https://huggingface.co/mikelmh025/DuelGAN">Weights</a></nav>
+    <nav aria-label="Project resources"><a href="#samples">Samples ↓</a><a href="#ablation">Ablation ↓</a><a href="https://arxiv.org/abs/2101.07524">Paper</a><a href="https://github.com/mikelmh025/DuelGAN">GitHub</a><a href="https://huggingface.co/mikelmh025/DuelGAN">Weights</a></nav>
     <p class="note">New experiments by co-first author Minghao Liu. The <a href="https://github.com/UCSC-REAL/DuelGAN">original code</a> and ECCV results use a different protocol.</p>
   </div>
   <figure>
@@ -225,6 +225,32 @@ td.best{color:var(--ac);font-weight:700}
   <table id="ranking"><thead><tr><th>Method</th><th><button data-sort="rebuild">Rebuild</button></th><th><button data-sort="bounded">Bounded</button></th><th><button data-sort="ema">EMA</button></th></tr></thead><tbody></tbody></table>
   <p class="note">The first column uses our reconstruction. The second bounds the peer logits and averages over pairs. The final column uses an exponential moving average of generator weights for all ten methods. Each method has the same update budget. WGAN-GP uses one critic step per generator step.</p>
 </section>
+<section id="ablation" aria-labelledby="ablation-title">
+  <div class="kicker">Soft Duel · 2 × 2 ablation · STL-10</div>
+  <h2 id="ablation-title">Which change helped Soft Duel?</h2>
+  <p>Bounding the student logits lowered FID for all three seeds with either pairing rule. Once we bounded the logits, averaging over pairs improved mean FID by just <b>0.29</b> with the final weights and <b>3.11</b> with the moving average (EMA).</p>
+  <div class="factor-tools">
+    <div role="group" aria-label="Training seed"><span>Seed</span>
+      <button type="button" data-run="0" aria-pressed="true">0</button>
+      <button type="button" data-run="1" aria-pressed="false">1</button>
+      <button type="button" data-run="2" aria-pressed="false">2</button>
+    </div>
+    <div role="group" aria-label="Generator weights"><span>Weights</span>
+      <button type="button" data-stage="raw" aria-pressed="true">Raw</button>
+      <button type="button" data-stage="ema" aria-pressed="false">EMA</button>
+    </div>
+    <a href="https://github.com/mikelmh025/DuelGAN/tree/main/modern/studies/factorial">Protocol &amp; scores ↗</a>
+  </div>
+  <div id="factor-grids"></div>
+  <noscript>Enable JavaScript to switch samples. The protocol link above includes all three seeds.</noscript>
+  <p id="factor-observation" aria-live="polite"></p>
+  <p class="note">FID-5k ↓ · Each grid shows the first 64 images from the same noise inputs. The small numbers give the mean and sample SD over three seeds. Select a grid for the full image.</p>
+  <details>
+    <summary>Why do these scores differ from the leaderboard?</summary>
+    <p>This follow-up used Deep32 for 250 epochs. We trained ten runs and rescored two archived runs with both changes (seeds 0 and 2). We retrained seed 1 because the source version was uncertain. The original baseline lacked EMA, so we retrained all three baseline seeds. This gives 56.73 with both changes and EMA, versus 56.60 in the earlier ranking.</p>
+    <p>Seed 0 with neither change shows repeated stripes. Its effective feature dimension was 10.7% of the real data with raw weights, just above our 10% cutoff. No run crossed that cutoff. At 20%, only this run did, with both weight choices. Three seeds cannot establish a failure rate.</p>
+  </details>
+</section>
 <section>
   <div class="kicker">Ablation · STL-10</div>
   <h2>Does a different view help?</h2>
@@ -294,4 +320,5 @@ function show(i){
 }
 controls.forEach((b,i)=>b.onclick=()=>show(i));show(2);
 </script>
+<script src="factorial/data.js"></script><script src="factorial/viewer.js"></script>
 <script src="scores.js"></script><script src="compare.js"></script><script src="motion.js"></script></body></html>
