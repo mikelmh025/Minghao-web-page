@@ -183,6 +183,8 @@
     "title": "Low-light Image Enhancement Using Chain-consistent Adversarial Networks",
     "authors": "Minghao Liu, Jiahao Luo, Xiaohan Zhang, Yang Liu, James Davis",
     "url": "https://ieeexplore.ieee.org/document/9956704",
+    "preprint": "https://arxiv.org/abs/2612.36108",
+    "hf_paper": "https://huggingface.co/papers/2612.36108",
     "project": "/labs/chaingan/",
     "code": "https://github.com/mikelmh025/ICPR22_ChianGAN",
     "weights": "https://huggingface.co/mikelmh025/ChainGAN",

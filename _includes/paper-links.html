@@ -1,6 +1,7 @@
 <div class="links">
 {% if include.paper.url != '' %}<a data-paper href="{{ include.paper.url }}">{% include icon.html name="paper" %}Paper</a>{% endif %}
 {% if include.paper.preprint and include.compact != true %}<a href="{{ include.paper.preprint }}">{% include icon.html name="preprint" %}arXiv</a>{% endif %}
+{% if include.paper.hf_paper and include.compact != true %}<a href="{{ include.paper.hf_paper }}">{% include icon.html name="notes" %}HF Papers</a>{% endif %}
 {% if include.paper.project %}<a href="{{ include.paper.project | relative_url }}">{% include icon.html name="project" %}{{ include.paper.project_label | default: "Project" | escape }}</a>{% endif %}
 {% if include.paper.dataset and include.compact != true %}<a href="{{ include.paper.dataset }}">{% include icon.html name="data" %}{{ include.paper.dataset_label | default: "Paired votes" | escape }}</a>{% endif %}
 {% if include.paper.code %}<a href="{{ include.paper.code }}">{% include icon.html name="code" %}{{ include.paper.code_label | default: "Code" | escape }}</a>{% endif %}
