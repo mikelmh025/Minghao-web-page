@@ -9,4 +9,5 @@
 {% if include.paper.video and include.compact != true %}<a href="{{ include.paper.video }}">{% include icon.html name="video" %}Talk</a>{% endif %}
 {% if include.paper.summary and include.compact and include.paper.project == nil %}<a href="{{ '/research/' | relative_url }}#{{ include.paper.id }}">{% include icon.html name="notes" %}Research notes</a>{% endif %}
 {% if include.paper.reproduction %}<a href="{{ include.paper.reproduction }}">{% include icon.html name="replay" %}{{ include.paper.reproduction_label | default: "Reproduction" | escape }}</a>{% endif %}
+{% include bibtex.html id=include.paper.id %}
 </div>

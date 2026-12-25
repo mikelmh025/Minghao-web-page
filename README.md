@@ -30,6 +30,7 @@ bundle exec jekyll serve --config _config.yml,_config.dev.yml --port 4173
 Open [the local site](http://127.0.0.1:4173/Minghao-web-page/). The public pages use the research layout in `_layouts`. The standalone decks and games keep their own styles and scripts.
 
 - Edit the publication list in `_data/papers.json` and demo descriptions in `_data/demos.yml`.
+- Add a matching entry in `_data/bibtex.yml` for each paper ID. The paper links, demos and [complete bibliography](https://mikelmh025.github.io/Minghao-web-page/publications.bib) share those entries. Use `{% include bibtex.html id="cdg" %}` to cite a paper in a Jekyll page.
 - Add optional illustrations in `_data/figures.yml` using the paper ID, with image files in `assets/research/`. The preview can show a detail. Use `secondary: true` in a paper record to place it in the collapsed preprint section.
 - Edit the public CV and its selected bibliography in `_tools/public_cv.tex`. Run `python3 _tools/public_cv.py` with pdfLaTeX, Source Serif Pro and Source Sans Pro installed to rebuild `files/Minghao_Liu_Public_CV.pdf`.
 - Keep private CVs outside this repository. Check the generated sitemap and download links before publishing.

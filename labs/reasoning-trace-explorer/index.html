@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -14,6 +17,8 @@
   <script defer src="scoring.js"></script>
   <script defer src="examples.js"></script>
   <script defer src="app.js"></script>
+<link rel="stylesheet" href="{{ '/assets/site/bibtex.css' | relative_url }}">
+<script defer src="{{ '/assets/site/bibtex.js' | relative_url }}"></script>
 </head>
 <body>
   <header>
@@ -172,7 +177,8 @@
       <p>A positive gain alone does not guarantee a correct answer. Setting β to zero removes the gain term, while mean confidence and vote count still affect the score. The paper reports benchmark results separately in <a href="https://arxiv.org/pdf/2605.25244#page=6">Table 1</a>.</p>
       <p>See <a href="https://arxiv.org/pdf/2605.25244#page=3">Wang, Liu et al., ICML 2026</a> and the authors’ <a href="https://github.com/Accenture/CDG/blob/40ce40c7b1084187fe799f9fbb52a2ab4e4e6ffb/scripts/eval/exp_voting_methods.py#L101-L154">voting code</a>. The defaults follow the <a href="https://github.com/Accenture/CDG/blob/40ce40c7b1084187fe799f9fbb52a2ab4e4e6ffb/scripts/eval/config.py#L82-L90">Gemma and QwQ settings</a>.</p>
     </section>
-  </main>
+    {% include bibtex.html id="cdg" %}
+</main>
   <footer class="wrap"><a href="https://github.com/mikelmh025/reasoning-trace-explorer">Demo source ↗</a> · All calculations run in this tab.</footer>
   <dialog id="dataDialog" aria-labelledby="dataTitle">
     <div class="row"><h2 id="dataTitle">Your trace data</h2><button id="close">Close</button></div>

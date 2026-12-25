@@ -1,0 +1,180 @@
+# One BibTeX entry per ID in papers.json. Shared by the site and its .bib export.
+cdg: |-
+  @inproceedings{wang2026cdg,
+    title     = {Inference Time Optimization with Confidence Dynamics},
+    author    = {Wang, Yu and Liu, Minghao and Wang, Jiayun and Huang, Jinrui and Shah, Ankit and Wei, Wei},
+    booktitle = {International Conference on Machine Learning (ICML)},
+    year      = {2026}
+  }
+
+agents: |-
+  @misc{liu2026rewardfree,
+    title = {{Reward-Free Evolving Agents via Pairwise Validator}},
+    author = {Minghao Liu and Yu Wang and Jiayun Wang and Wei Wei},
+    year = {2026},
+    eprint = {2607.14408},
+    archivePrefix = {arXiv},
+    primaryClass = {cs.AI},
+    url = {https://arxiv.org/abs/2607.14408}
+  }
+
+ranking-pe: |-
+  @misc{xia2026rankingaware,
+    title = {{Ranking-PE: Ranking-Aware Prompt Evolution for Clinical Vision-Language Models}},
+    author = {Tian Xia and Minghao Liu and Yiqing Liang and Laixi Shi and Jiayun Wang},
+    year = {2026},
+    eprint = {2609.40361},
+    archivePrefix = {arXiv},
+    primaryClass = {cs.LG},
+    url = {https://arxiv.org/abs/2609.40361}
+  }
+
+physical: |-
+  @misc{shah2026physical,
+    title = {{Physical AI: The Next Frontier in AI and Robotics to Build Truly Autonomous Machines}},
+    author = {Ankit Parag Shah and Minghao Liu and Jinrui Huang and Bhavya Pranav Tandra and Yu Wang and Sakshi Agarwal and Paul Wu and Aishik Konwer and Rhett Rozga and Selli P. Kondamuri and Alper Halbutogullari and Qin Zhang and Wei Wei},
+    year = {2026},
+    howpublished = {Preprints.org},
+    doi = {10.20944/preprints202604.0549.v1},
+    url = {https://www.preprints.org/manuscript/202604.0549}
+  }
+
+survey: |-
+  @article{vats2026survey,
+    title = {{A Survey on Human-AI Collaboration with Large Foundation Models}},
+    author = {Vanshika Vats and Marzia Binta Nizam and Minghao Liu and Ziyuan Wang and Richard Ho and Mohnish Sai Prasad and Vincent Titterton and Sai Venkat Malreddy and Riya Aggarwal and Yanwen Xu and Lei Ding and Jay Mehta and Nathan Grinnell and Li Liu and Sijia Zhong and Devanathan Nallur Gandamani and Xinyi Tang and Rohan Ghosalkar and Celeste Shen and Rachel Shen and Nafisa Hussain and Kesav Ravichandran and James Davis},
+    year = {2026},
+    journal = {ACM Transactions on Intelligent Systems and Technology},
+    volume = {18},
+    number = {1},
+    pages = {1--36},
+    doi = {10.1145/3841472}
+  }
+
+genir: |-
+  @inproceedings{yang2025genir,
+   author = {Yang, Diji and Liu, Minghao and Lo, Chung-Hsiang and Zhang, Yi and Davis, James},
+   booktitle = {Advances in Neural Information Processing Systems},
+   doi = {10.52202/085713-4579},
+   editor = {D. Belgrave and C. Zhang and H. Lin and R. Pascanu and P. Koniusz and M. Ghassemi and N. Chen},
+   pages = {137210--137239},
+   publisher = {Curran Associates, Inc.},
+   title = {{GenIR}: Generative Visual Feedback for Mental Image Retrieval},
+   url = {https://proceedings.neurips.cc/paper_files/paper/2025/file/c87da7d6ba0fb37236df181db9c2b8ff-Paper-Conference.pdf},
+   volume = {38, Main Conference},
+   year = {2025}
+  }
+
+faces: |-
+  @article{liu2025controllable,
+    title = {{Controllable Biophysical Human Faces}},
+    author = {Minghao Liu and St{\'e}phane Grabli and S{\'e}bastien Speierer and Nikolaos Sarafianos and Lukas Bode and Matt Chiang and Christophe Hery and James Davis and Carlos Aliaga},
+    year = {2025},
+    journal = {Computer Graphics Forum},
+    volume = {44},
+    number = {4},
+    pages = {e70170},
+    doi = {10.1111/cgf.70170}
+  }
+
+tags: |-
+  @InProceedings{pmlr-v284-liu25a,
+    title = {Neurosymbolic Tag-Based Annotation for Interpretable Avatar Creation},
+    author = {Liu, Minghao and Cheng, Zeyu and Sang, Shen and Liu, Jing and Davis, James},
+    booktitle = {Proceedings of The 19th International Conference on Neurosymbolic Learning and Reasoning},
+    pages = {589--624},
+    year = {2025},
+    editor = {H. Gilpin, Leilani and Giunchiglia, Eleonora and Hitzler, Pascal and van Krieken, Emile},
+    volume = {284},
+    series = {Proceedings of Machine Learning Research},
+    month = {08--10 Sep},
+    publisher = {PMLR},
+    pdf = {https://raw.githubusercontent.com/mlresearch/v284/main/assets/liu25a/liu25a.pdf},
+    url = {https://proceedings.mlr.press/v284/liu25a.html}
+  }
+
+perception: |-
+  @article{liu2025human,
+    title   = {Human and {AI} Perceptual Differences in Image Classification Errors},
+    author  = {Liu, Minghao and Wei, Jiaheng and Liu, Yang and Davis, James},
+    journal = {Proceedings of the AAAI Conference on Artificial Intelligence},
+    volume  = {39},
+    number  = {13},
+    pages   = {14318--14326},
+    year    = {2025},
+    doi     = {10.1609/aaai.v39i13.33568}
+  }
+
+adc: |-
+  @article{liu2024adc,
+    title   = {Automatic Dataset Construction ({ADC}): Sample Collection, Data Curation, and Beyond},
+    author  = {Minghao Liu and Zonglin Di and Jiaheng Wei and Zhongruo Wang and
+               Hengxiang Zhang and Ruixuan Xiao and Haoyu Wang and Jinlong Pang and
+               Hao Chen and Ankit Shah and Hongxin Wei and Xinlei He and
+               Zhaowei Zhu and Haobo Wang and Lei Feng and Jindong Wang and
+               James Davis and Yang Liu},
+    journal = {arXiv preprint arXiv:2408.11338},
+    year    = {2024}
+  }
+
+math: |-
+  @misc{chen2023assessing,
+    title = {{Assessing the Impact of Prompting Methods on ChatGPT's Mathematical Capabilities}},
+    author = {Yuhao Chen and Chloe Wong and Hanwen Yang and Juan Aguenza and Sai Bhujangari and Benthan Vu and Xun Lei and Amisha Prasad and Manny Fluss and Eric Phuong and Minghao Liu and Raja Kumar and Vanshika Vats and James Davis},
+    year = {2023},
+    eprint = {2312.15006},
+    archivePrefix = {arXiv},
+    primaryClass = {cs.AI},
+    url = {https://arxiv.org/abs/2312.15006}
+  }
+
+annotation: |-
+  @misc{ngo2023tagbased,
+    title = {{Tag-Based Annotation for Avatar Face Creation}},
+    author = {An Ngo and Daniel Phelps and Derrick Lai and Thanyared Wong and Lucas Mathias and Anish Shivamurthy and Mustafa Ajmal and Minghao Liu and James Davis},
+    year = {2023},
+    eprint = {2308.12642},
+    archivePrefix = {arXiv},
+    primaryClass = {cs.CV},
+    url = {https://arxiv.org/abs/2308.12642}
+  }
+
+avatar: |-
+  @inproceedings{sang2022agileavatar,
+    title = {{AgileAvatar: Stylized 3D Avatar Creation via Cascaded Domain Bridging}},
+    author = {Shen Sang and Tiancheng Zhi and Guoxian Song and Minghao Liu and Chunpong Lai and Jing Liu and Xiang Wen and James Davis and Linjie Luo},
+    year = {2022},
+    booktitle = {SIGGRAPH Asia 2022 Conference Papers},
+    pages = {1--8},
+    doi = {10.1145/3550469.3555402}
+  }
+
+duel: |-
+  @inproceedings{wei2022duelgan,
+    title = {{DuelGAN: A Duel Between Two Discriminators Stabilizes the GAN Training}},
+    author = {Jiaheng Wei and Minghao Liu and Jiahao Luo and Andrew Zhu and James Davis and Yang Liu},
+    year = {2022},
+    booktitle = {Computer Vision -- ECCV 2022},
+    pages = {290--317},
+    doi = {10.1007/978-3-031-20050-2_18}
+  }
+
+input: |-
+  @InProceedings{Luo_2022_CVPR,
+      author    = {Luo, Jiahao and Khan, Fahim Hasan and Mori, Issei and de Silva, Akila and Ruezga, Eric Sandoval and Liu, Minghao and Pang, Alex and Davis, James},
+      title     = {How Much Does Input Data Type Impact Final Face Model Accuracy?},
+      booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+      month     = {June},
+      year      = {2022},
+      pages     = {18985--18994}
+  }
+
+low: |-
+  @inproceedings{liu2022chaingan,
+    title={Low-light Image Enhancement Using Chain-consistent Adversarial Networks},
+    author={Liu, Minghao and Luo, Jiahao and Zhang, Xiaohan and Liu, Yang and Davis, James},
+    booktitle={2022 26th International Conference on Pattern Recognition (ICPR)},
+    year={2022},
+    pages={713--719},
+    doi={10.1109/ICPR56361.2022.9956704}
+  }

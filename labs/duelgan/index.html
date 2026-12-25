@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DuelGAN · ECCV 2022 · PyTorch modernization and benchmarks</title>
@@ -15,7 +18,9 @@ th:first-child,td:first-child{text-align:left}
 td.best{color:var(--ac);font-weight:700}
 .hero img{border:1px solid var(--line)}
 @media(max-width:600px){#examples{gap:8px} #examples figcaption,td,th{font-size:13px}}
-</style></head>
+</style><link rel="stylesheet" href="{{ '/assets/site/bibtex.css' | relative_url }}">
+<script defer src="{{ '/assets/site/bibtex.js' | relative_url }}"></script>
+</head>
 <body>
 <header><div class="demo-origin"><a href="../../">Minghao Liu</a><a class="demo-return" href="../../projects/#duelgan"><span aria-hidden="true">←</span> Demos</a></div><span>ECCV 2022 · Generative models</span></header>
 <main>
@@ -297,6 +302,7 @@ td.best{color:var(--ac);font-weight:700}
 <p>Jiaheng Wei and Minghao Liu (equal contribution), Jiahao Luo, Andrew Zhu, James Davis and Yang Liu · ECCV 2022</p>
 <p class="note">The co-author fork restores gradient flow through the duel loss in the public training code and uses modern PyTorch. The runs shown here are new experiments. The original paper and repository remain available above.</p>
 <nav><a href="https://github.com/mikelmh025/DuelGAN/releases/tag/v1.0.0">Get v1.0.0</a><a href="https://huggingface.co/mikelmh025/DuelGAN">18 generators</a><a href="../../pub/#duel">Publication</a></nav></section>
+  {% include bibtex.html id="duel" %}
 </main>
 <footer><a href="../../projects/">More projects</a><a href="https://github.com/mikelmh025/DuelGAN/blob/main/modern/protocol.md">Experimental protocol ↗</a></footer>
 <script>

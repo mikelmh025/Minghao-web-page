@@ -15,12 +15,22 @@
   {
     "id": "agents",
     "year": 2026,
-    "venue": "Manuscript",
+    "venue": "Preprint",
     "group": "Agents & reasoning",
     "title": "Reward-Free Evolving Agents via Pairwise Validator",
-    "authors": "Minghao Liu, Yu Wang, Jiayu Wang, Wei Wei",
-    "url": "",
+    "authors": "Minghao Liu, Yu Wang, Jiayun Wang, Wei Wei",
+    "url": "https://arxiv.org/abs/2607.14408",
     "role": "First author"
+  },
+  {
+    "id": "ranking-pe",
+    "year": 2026,
+    "venue": "Preprint",
+    "group": "Agents & reasoning",
+    "title": "Ranking-PE: Ranking-Aware Prompt Evolution for Clinical Vision-Language Models",
+    "authors": "Tian Xia, Minghao Liu, Yiqing Liang, Laixi Shi, Jiayun Wang",
+    "url": "https://arxiv.org/abs/2609.40361",
+    "project": "https://ranking-pe.github.io/"
   },
   {
     "id": "physical",

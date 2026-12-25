@@ -5,7 +5,7 @@ permalink: /pub/
 redirect_from: [/publications/]
 ---
 <div class="wrap inner bibliography">
-<div class="heading"><h1>Publications</h1><a href="{{ site.author.scholar | escape }}">Google Scholar</a></div>
+<div class="heading"><h1>Publications</h1><div class="links"><a href="{{ site.author.scholar | escape }}">Google Scholar</a><a href="{{ '/publications.bib' | relative_url }}" download>{% include icon.html name="download" %}All BibTeX</a></div></div>
 
 <div class="filter" hidden>
 <label>{% include icon.html name="search" %}<input aria-label="Search publications" placeholder="Search titles, authors, or venues" type="search" id="query"></label>

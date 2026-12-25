@@ -1,0 +1,13 @@
+{% assign bibtex_record = site.data.bibtex[include.id] %}{% if bibtex_record %}
+<details class="bibtex" data-paper-id="{{ include.id }}">
+<summary>{% include icon.html name="quote" %}BibTeX</summary>
+<div class="bibtex-body">
+<pre tabindex="0">{{ bibtex_record | escape }}</pre>
+<div class="bibtex-actions" hidden>
+<button type="button">Copy BibTeX</button>
+<a download="{{ include.id }}.bib">Download .bib</a>
+<span role="status"></span>
+</div>
+</div>
+</details>
+{% endif %}

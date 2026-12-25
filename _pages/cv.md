@@ -18,5 +18,5 @@ description: Public research CV of Minghao Liu. Experience, education, selected 
 <p>At UC Santa Cruz, I co-taught CMPM 118 and mentored undergraduate researchers working on mathematical reasoning and avatar annotation. I was a teaching assistant for AI, machine learning, and graphics courses.</p>
 <p>I’ve reviewed for NeurIPS, ICML, ICLR, AAAI, CVPR, ECCV, SIGGRAPH, KDD, and The Web Conference.</p>
 <h2>Honors</h2><p>Dissertation-Year Fellowship, UC Santa Cruz, 2024–25. An undergraduate team I mentored also received a campus research award in 2024.</p>
-<div class="links"><a href="{{ '/pub/' | relative_url }}">Publications {% include icon.html name="arrow" %}</a></div>
+<div class="links"><a href="{{ '/pub/' | relative_url }}">Publications {% include icon.html name="arrow" %}</a><a download href="{{ '/publications.bib' | relative_url }}">Download BibTeX</a></div>
 </div>

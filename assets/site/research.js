@@ -4,6 +4,12 @@ if (filter) {
   const field = document.getElementById('query');
   const topic = document.getElementById('topic');
   const works = [...document.querySelectorAll('[data-topic]')];
+  // Citation fields (e.g. editors) should not change title and author searches.
+  const labels = new Map(works.map(el => {
+    const text = el.cloneNode(true);
+    text.querySelector('.bibtex')?.remove();
+    return [el, [text.textContent, el.dataset.year, el.dataset.topic].join(' ').toLowerCase()];
+  }));
   const other = document.querySelector('.other');
   let wasOpen = other.open;
   let filtering = false;
@@ -11,7 +17,7 @@ if (filter) {
     const words = field.value.toLowerCase().trim().split(/\s+/);
     let n = 0;
     for (const el of works) {
-      const label = [el.textContent, el.dataset.year, el.dataset.topic].join(' ').toLowerCase();
+      const label = labels.get(el);
       el.hidden = (topic.value !== '' && topic.value !== el.dataset.topic) || !words.every(word => label.includes(word));
       if (!el.hidden) n++;
     }

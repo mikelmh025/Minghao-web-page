@@ -507,18 +507,6 @@ $("restore").onclick = () => {
 };
 defaults();
 chooseVariant("rand1");
-$("copy").onclick = async () => {
-  try {
-    await navigator.clipboard.writeText($("bib").textContent);
-    $("copy").textContent = "Copied";
-  } catch {
-    $("entries").open = true;
-    window.getSelection().selectAllChildren($("bib"));
-    $("copy").textContent = "Selected";
-  }
-  setTimeout(() => ($("copy").textContent = "Copy BibTeX"), 2000);
-};
-
 function clearMatches() {
   matching = [];
   $("subset").hidden = true;

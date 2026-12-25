@@ -39,13 +39,13 @@
   {\fontsize{12.3}{14}\selectfont\bfseries #1}\hfill{\detail #2}\par\vspace{1.6pt}
   {\sffamily\fontsize{10.5}{12.5}\selectfont\bfseries #3}\hfill{\detail #4}\par}
 \newcommand{\lead}[1]{\item\textbf{#1.}\hspace{.46em}\ignorespaces}
-\newcommand{\group}[1]{\par\addvspace{9pt}{\sffamily\bfseries\fontsize{11}{13}\selectfont\color{teal}#1\par}}
+\newcommand{\group}[1]{\par\addvspace{6pt}{\sffamily\bfseries\fontsize{11}{13}\selectfont\color{teal}#1\par}}
 \newcommand{\paper}[4]{%
-  \par\addvspace{6pt}%
+  \par\addvspace{4pt}%
   \begingroup
   \hypersetup{urlcolor=ink}%
   \if\relax\detokenize{#1}\relax\textbf{#2}\else\href{#1}{\textbf{#2}}\fi
-  \hfill\mbox{\detail\bfseries #3}\par\vspace{1pt}
+  \hfill\mbox{\detail\bfseries #3}\par\vspace{0pt}
   {\fontsize{9.2}{11.7}\selectfont\color{muted}#4\par}%
   \endgroup}
 \newcommand{\me}{\textbf{Minghao Liu}}
@@ -130,10 +130,13 @@ My research at Accenture focuses on \textbf{self-improving agents and world mode
 \paper{https://openaccess.thecvf.com/content/CVPR2022/papers/Luo_How_Much_Does_Input_Data_Type_Impact_Final_Face_Model_CVPR_2022_paper.pdf}
   {How Much Does Input Data Type Impact Final Face Model Accuracy?}{CVPR 2022 (Oral)}
   {Jiahao Luo, Fahim Hasan Khan, Issei Mori, Akila de Silva, Eric Sandoval Ruezga, \me, Alex Pang, James Davis}
-\group{Current Manuscript}
-\paper{}
-  {Reward-Free Evolving Agents via Pairwise Validator}{Manuscript}
-  {\me, Yu Wang, Jiayu Wang, Wei Wei}
+\group{Current Preprints}
+\paper{https://arxiv.org/abs/2607.14408}
+  {Reward-Free Evolving Agents via Pairwise Validator}{arXiv 2026}
+  {\me, Yu Wang, Jiayun Wang, Wei Wei}
+\paper{https://arxiv.org/abs/2609.40361}
+  {Ranking-PE: Ranking-Aware Prompt Evolution for Clinical Vision-Language Models}{arXiv 2026}
+  {Tian Xia, \me, Yiqing Liang, Laixi Shi, Jiayun Wang}
 
 \heading{Academic Experience}\vspace{-3pt}
 \academic{UC Santa Cruz, VIS Lab \normalfont\textperiodcentered\ Graduate Student Researcher}{Sep 2019 -- Jun 2025}

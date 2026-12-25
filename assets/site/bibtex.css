@@ -1,0 +1,58 @@
+details.bibtex {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #096351;
+  font: inherit;
+}
+details.bibtex > summary {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: .33em;
+  cursor: pointer;
+  list-style: none;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+}
+details.bibtex > summary::-webkit-details-marker { display: none }
+details.bibtex > summary::after { content: none }
+details.bibtex > summary:hover { text-decoration: underline; text-underline-offset: .23em }
+details.bibtex .icon { width: 1em; height: 1em; fill: currentColor }
+details.bibtex[open] { flex-basis: 100%; width: 100% }
+details.bibtex .bibtex-body {
+  margin-top: 8px;
+  border: 1px solid #dce7e2;
+  background: #f6faf8;
+  border-radius: 8px;
+  text-align: left;
+  padding: 14px 16px;
+  color: #22403a;
+}
+details.bibtex pre {
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: 13px/1.55 ui-monospace, Menlo, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.bibtex-actions:not([hidden]) { display: flex; align-items: center; gap: 6px 18px; flex-wrap: wrap; margin-top: 10px }
+details.bibtex .bibtex-actions :is(button,a,span) {
+  display: inline-flex;
+  align-items: center;
+  color: #096351;
+  font: 500 14px/1.5 system-ui, sans-serif;
+  background: none;
+  border: 0;
+  min-height: 32px;
+  width: auto;
+  padding: 0;
+}
+.bibtex-actions :is(button,a) { cursor: pointer }
+.bibtex-actions :is(button,a):hover { text-decoration: underline }
+main > details.bibtex { margin: 24px 0; font: 500 15px/1.6 system-ui, sans-serif }

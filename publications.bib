@@ -1,0 +1,7 @@
+---
+layout: null
+sitemap: false
+---
+{% for item in site.data.papers %}{{ site.data.bibtex[item.id] }}
+
+{% endfor -%}

@@ -10,10 +10,11 @@ description: Self-improving agents, world models and selected work on reasoning,
 <a class="study-media" href="{{ '/assets/research/pairwise.jpg' | relative_url }}" aria-label="Open Figure 1 of the Pairwise Validator manuscript">
 <img src="{{ '/assets/research/pairwise.jpg' | relative_url }}" alt="The full-reward baseline, Adaptive Focus and Soft Elo differ in how they decide which candidate to keep." width="1498" height="665">
 </a>
-<small>Pairwise Validator · Manuscript, Fig. 1</small>
+<small><a href="https://arxiv.org/abs/2607.14408">Pairwise Validator · arXiv 2026</a>, Fig. 1</small>
 <h2>Self-improving agents</h2>
 <p>Can an agent improve its own code without a reward for every attempt? We use pairwise judgments to decide which changes to keep.</p>
 <a class="study-link" href="{{ '/decks/rsi.html' | relative_url }}">Recursive self-improvement slides {% include icon.html name="arrow" %}</a>
+{% include bibtex.html id="agents" %}
 </section>
 <section id="worlds">
 <div class="study-media replay">
@@ -45,6 +46,7 @@ description: Self-improving agents, world models and selected work on reasoning,
 {% when 'genir' %}<h3>Can a search engine show you what it understood?</h3><p>When you can picture an image but struggle to describe it, GenIR shows you its best guess. You can correct that picture as you search.</p>
 {% when 'avatar' %}<h3>What can you edit after a portrait becomes an avatar?</h3><p>At ByteDance, we built a system that turns a single portrait into a 3D avatar and leaves the facial features editable.</p>
 {% endcase %}
-<a class="study-link" href="{{ '/pub/' | relative_url }}#{{ key }}">{{ p.venue }} {{ p.year }} {% include icon.html name="arrow" %}</a></div>
+<a class="study-link" href="{{ '/pub/' | relative_url }}#{{ key }}">{{ p.venue }} {{ p.year }} {% include icon.html name="arrow" %}</a>
+{% include bibtex.html id=key %}</div>
 </article>{% endfor %}
 </div>

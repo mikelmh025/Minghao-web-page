@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -12,6 +15,8 @@
 <link rel="stylesheet" href="avatar.css">
 <link rel="stylesheet" href="../interaction.css">
 <script defer src="search.js"></script>
+<link rel="stylesheet" href="{{ '/assets/site/bibtex.css' | relative_url }}">
+<script defer src="{{ '/assets/site/bibtex.js' | relative_url }}"></script>
 </head>
 <body>
 <header>
@@ -98,7 +103,7 @@
     <div class="eyebrow">NeSy 2025 <span>/</span> PMLR 284</div>
     <h2>Neurosymbolic Tag-Based Annotation for Interpretable Avatar Creation</h2>
     <p>Minghao Liu, Zeyu Cheng, Shen Sang, Jing Liu and James Davis</p>
-    <div class="links"><a href="https://proceedings.mlr.press/v284/liu25a.html">Proceedings ↗</a><a href="https://raw.githubusercontent.com/mlresearch/v284/main/assets/liu25a/liu25a.pdf">PDF ↗</a><a href="https://github.com/mikelmh025/Tag-based-avatar/blob/main/docs/citation.bib">BibTeX ↗</a></div>
+    <div class="links"><a href="https://proceedings.mlr.press/v284/liu25a.html">Proceedings ↗</a><a href="https://raw.githubusercontent.com/mlresearch/v284/main/assets/liu25a/liu25a.pdf">PDF ↗</a>{% include bibtex.html id="tags" %}</div>
     <p class="fine">This demo reconstructs the search step from Appendix A. The filtered 2023 catalog and retrained model can differ from those in the paper.</p>
   </section>
 </main>

@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -49,7 +52,9 @@ nav button,select{min-height:40px}
 #keys{margin-top:7px}
 @media(max-width:410px){#tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
-<link rel="stylesheet" href="../interaction.css"></head>
+<link rel="stylesheet" href="../interaction.css"><link rel="stylesheet" href="{{ '/assets/site/bibtex.css' | relative_url }}">
+<script defer src="{{ '/assets/site/bibtex.js' | relative_url }}"></script>
+</head>
 <body><header><div class="demo-origin"><a href="../../">Minghao Liu</a><a class="demo-return" href="../../projects/#low"><span aria-hidden="true">←</span> Demos</a></div><span>ICPR 2022 · Fig. 2</span></header>
 <main>
 <h1>ChainGAN in low light</h1>
@@ -71,6 +76,7 @@ nav button,select{min-height:40px}
 <div id="compare"></div>
 </aside>
 </section>
+  {% include bibtex.html id="low" %}
 </main>
 <footer>
   <a href="figure-2.jpg">View the full figure</a>

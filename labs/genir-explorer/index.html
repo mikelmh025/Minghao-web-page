@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -14,6 +17,8 @@
 <script defer src="samples.js"></script>
 <script defer src="core.js"></script>
 <script defer src="app.js"></script>
+<link rel="stylesheet" href="{{ '/assets/site/bibtex.css' | relative_url }}">
+<script defer src="{{ '/assets/site/bibtex.js' | relative_url }}"></script>
 </head>
 <body>
 <header><div class="wrap top">
@@ -85,6 +90,7 @@
       <ul id="credits"></ul>
     </div>
   </details>
+  {% include bibtex.html id="genir" %}
 </main>
 <footer class="wrap"><span>Local replay</span><a href="https://github.com/mikelmh025/genir-explorer">Viewer source ↗</a></footer>
 <dialog id="reader" aria-labelledby="readerTitle">
