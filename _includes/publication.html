@@ -1,6 +1,7 @@
 {% assign paper = include.item %}
 {% assign fig = site.data.figures[paper.id] %}
 {% assign names = paper.authors | split: ', ' %}
+{% assign full_list_limit = 10 %}
 {% assign byline = paper.authors | escape | replace: "Minghao Liu", "<strong>Minghao Liu</strong>" %}
 <article id="{{ paper.id }}" data-topic="{{ paper.group | escape }}" data-year="{{ paper.year }}"{% if fig %} class="illustrated"{% endif %}>
 {% if fig %}
@@ -12,17 +13,21 @@
 <div>
 <div class="citation"><span>{{ paper.venue | escape }}{% if paper.secondary %} · {{ paper.year }}{% endif %}</span>{% if paper.role %}<small>{{ paper.role }}</small>{% endif %}</div>
 <h3>{{ paper.title | escape }}</h3>
-{% if names.size > 4 %}
+{% if names.size > full_list_limit %}
+{% assign preview = names | slice: 0, 4 %}
+{% assign short_byline = preview | join: ", " %}
+{% unless preview contains "Minghao Liu" %}
+{% if names contains "Minghao Liu" %}{% assign short_byline = short_byline | append: ", …, Minghao Liu" %}{% endif %}
+{% endunless %}
 <details class="byline">
 <summary><span class="short-list">
-{% assign first_two = names | slice: 0, 2 %}
-{% if first_two contains "Minghao Liu" %}{{ first_two | join: ", " | escape | replace: "Minghao Liu", "<strong>Minghao Liu</strong>" }} <span>+ {{ names.size | minus: 2 }} authors</span>
-{% else %}{{ names.first | escape }}, …, <strong>Minghao Liu</strong>, … <span>All {{ names.size }} authors</span>{% endif %}
-</span><span class="fold">Hide authors</span></summary>
+{{ short_byline | escape | replace: "Minghao Liu", "<strong>Minghao Liu</strong>" }}
+<span>All {{ names.size }} authors</span>
+</span><span class="fold">Show fewer authors</span></summary>
+{% endif %}
 <p>{{ byline }}</p>
-{% if paper.note %}<small>{{ paper.note }}</small>{% endif %}
-</details>
-{% else %}<p>{{ byline }}</p>{% endif %}
+{% if paper.note %}<small>{{ paper.note | escape }}</small>{% endif %}
+{% if names.size > full_list_limit %}</details>{% endif %}
 {% include paper-links.html paper=paper %}
 </div>
 </article>
