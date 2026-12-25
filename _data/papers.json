@@ -67,6 +67,8 @@
     "title": "Controllable Biophysical Human Faces",
     "authors": "Minghao Liu, Stéphane Grabli, Sébastien Speierer, Nikolaos Sarafianos, Lukas Bode, Matt Chiang, Christophe Hery, James Davis, Carlos Aliaga",
     "url": "https://diglib.eg.org/items/f95d7007-d09e-4302-a6db-0a9e952d6713",
+    "preprint": "https://arxiv.org/abs/2612.40133",
+    "hf_paper": "https://huggingface.co/papers/2612.40133",
     "role": "First author",
     "image": "faces.png",
     "alt": "A 3D face progresses from base geometry to detailed skin and a shaded render.",
